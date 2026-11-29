@@ -30,7 +30,7 @@ pub struct BridgeClient {
 }
 
 impl BridgeClient {
-    /// `addr` such as `127.0.0.1:9886` (loopback only). Reads `FILMCRAFT_CONTROL_TOKEN`
+    /// `addr` such as `127.0.0.1:9886` (loopback only). Reads `ADD_FILM_CONTROL_TOKEN`
     /// from the environment; the desktop app requires this credential on every request.
     pub fn new(addr: impl Into<String>) -> Result<Self, AutomationError> {
         let addr = addr.into();
@@ -38,7 +38,7 @@ impl BridgeClient {
         if !matches!(host, "127.0.0.1" | "localhost" | "[::1]" | "::1") {
             return Err(AutomationError::BadRequest(format!("bridge address must be loopback, got `{addr}`")));
         }
-        Ok(Self { addr, token: std::env::var("FILMCRAFT_CONTROL_TOKEN").ok(), idle: Mutex::new(Vec::new()), next_id: AtomicU64::new(1) })
+        Ok(Self { addr, token: std::env::var("ADD_FILM_CONTROL_TOKEN").ok(), idle: Mutex::new(Vec::new()), next_id: AtomicU64::new(1) })
     }
 
     /// Run engine command `id` in the app. A blocking export (`file.exportMedia` with
@@ -150,7 +150,7 @@ impl BridgeClient {
     /// program owns the port. The classic case is a different tool's server, which used to
     /// surface as a bare JSON parse error (#3313).
     fn wrong_server(addr: &str) -> String {
-        format!("{addr} is not a FilmCraft control server: something else is listening on this port")
+        format!("{addr} is not an ADD Film control server: something else is listening on this port")
     }
 
     async fn connect(&self) -> Result<Conn, AutomationError> {
@@ -158,7 +158,7 @@ impl BridgeClient {
             .await
             .map_err(|_| AutomationError::Bridge(format!("timed out connecting to {}", self.addr)))?
             .map_err(|e| AutomationError::Bridge(format!(
-                "cannot connect to {} ({e}); start the app with `filmcraft --control <port>` and set FILMCRAFT_CONTROL_TOKEN to the same 64-hex-character value on both sides (see docs/control-protocol.md)",
+                "cannot connect to {} ({e}); start the app with `add-film --control <port>` and set ADD_FILM_CONTROL_TOKEN to the same 64-hex-character value on both sides (see docs/control-protocol.md)",
                 self.addr
             )))?;
         let (r, w) = s.into_split();
@@ -223,7 +223,7 @@ mod tests {
         let b = BridgeClient::new(addr.as_str()).unwrap();
         let err = b.call("ui.inspect", json!({})).await.unwrap_err().to_string();
         assert!(err.contains("--control"), "{err}");
-        assert!(err.contains("FILMCRAFT_CONTROL_TOKEN"), "{err}");
+        assert!(err.contains("ADD_FILM_CONTROL_TOKEN"), "{err}");
     }
 
     /// A blocking bridge export runs as an app job (#91, #92): the app never sees `wait: true` (it
@@ -346,7 +346,7 @@ mod tests {
         addr
     }
 
-    /// A non-FilmCraft reply used to surface as `bad reply: …` (a JSON parse error) or a bare
+    /// A non-ADD Film reply used to surface as `bad reply: …` (a JSON parse error) or a bare
     /// `app: error`; the port's real owner is named instead (#3313).
     #[tokio::test]
     async fn a_reply_from_another_program_is_named() {
@@ -361,7 +361,7 @@ mod tests {
             let b = BridgeClient::new(addr.clone()).unwrap();
             let e = b.call("ui.inspect", json!({})).await.unwrap_err();
             let e = e.to_string();
-            assert!(e.contains("not a FilmCraft control server") && e.contains(&addr), "{reply}: {e}");
+            assert!(e.contains("not an ADD Film control server") && e.contains(&addr), "{reply}: {e}");
         }
     }
 

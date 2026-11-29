@@ -1,30 +1,30 @@
 //! The wgpu compositor.
 //!
-//! Executes a [`FramePlan`](filmcraft_render::plan::FramePlan) on the GPU: every layer's source is
+//! Executes a [`FramePlan`](add_film_render::plan::FramePlan) on the GPU: every layer's source is
 //! uploaded as textures (Y/Cb/Cr planes stay YUV — conversion to linear RGB happens per pixel in
 //! the shader), drawn as a transformed quad with premultiplied "over" blending into a Rgba16Float
 //! accumulator, then resolved over black into an sRGB `Rgba8UnormSrgb` texture that the UI
 //! registers as a native texture. Uploads are cached by pixel-buffer identity, so a paused frame or
 //! a still costs nothing.
 //!
-//! Every blend mode of [`filmcraft_render::Blend`] runs here. Normal and Dissolve (whose per-pixel
+//! Every blend mode of [`add_film_render::Blend`] runs here. Normal and Dissolve (whose per-pixel
 //! pattern is the CPU's 64-bit hash, reproduced in WGSL) use fixed-function "over" blending. The
 //! other 25 modes need the colour under the layer: before such a layer is drawn, the accumulator
 //! region under its quad is copied into a backdrop texture, and the fragment shader composites
-//! with the CPU reference's math (`filmcraft_render::blend::composite`: sRGB-encoded straight
+//! with the CPU reference's math (`add_film_render::blend::composite`: sRGB-encoded straight
 //! colour, W3C formulas, back to linear) and writes the result. Only those layers pay the copy.
 //!
-//! A layer carrying standard effects ([`filmcraft_render::plan::LayerFx`]) goes through the
+//! A layer carrying standard effects ([`add_film_render::plan::LayerFx`]) goes through the
 //! effect stage ([`fx`]) first: its source is drawn into an `Rgba32Float` working image, the
 //! effects run as compute passes in WGSL with the CPU reference's math
-//! (`filmcraft_render::gpufx::FxOp::apply`), and the result is drawn like any RGBA layer. Layers
+//! (`add_film_render::gpufx::FxOp::apply`), and the result is drawn like any RGBA layer. Layers
 //! without effects take the single draw above.
 //!
 //! Layers that need converting before upload (linear f32 RGBA from CPU-rendered layers, 16-bit
 //! YUV such as ProRes) are converted to half floats by [`prepare`], which frame workers run off the
 //! UI thread; [`GpuCompositor::composite_prepared`] then only copies bytes into textures.
 //!
-//! The CPU plan executor (`filmcraft_render::plan::execute_cpu`) is the oracle; tests compare.
+//! The CPU plan executor (`add_film_render::plan::execute_cpu`) is the oracle; tests compare.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
@@ -33,10 +33,10 @@ use std::sync::Arc;
 
 use rayon::prelude::*;
 
-use filmcraft_color::{Matrix, Range, Transfer};
-use filmcraft_frame::{Chroma, PixelData, VideoFrame};
-use filmcraft_render::Blend;
-use filmcraft_render::plan::{DeviceCaps, FramePlan, PlanLayer, PlanStep};
+use add_film_color::{Matrix, Range, Transfer};
+use add_film_frame::{Chroma, PixelData, VideoFrame};
+use add_film_render::Blend;
+use add_film_render::plan::{DeviceCaps, FramePlan, PlanLayer, PlanStep};
 
 pub mod adapter;
 pub mod export_renderer;
@@ -310,8 +310,8 @@ fn prepare_layers(layers: &[PlanLayer], raw16: bool) -> PreparedPlan {
 }
 
 /// Export resolve pass: converts the `Rgba16Float` accumulator to `Rgba8Unorm` over black through
-/// [`filmcraft_color::linear_to_srgb_u8_table`] (4096 entries, index `clamp(v, 0.0, 1.0) * 4095.0 + 0.5`,
-/// `NaN` -> `0`), matching [`filmcraft_render::Image::over_black_rgba8`].
+/// [`add_film_color::linear_to_srgb_u8_table`] (4096 entries, index `clamp(v, 0.0, 1.0) * 4095.0 + 0.5`,
+/// `NaN` -> `0`), matching [`add_film_render::Image::over_black_rgba8`].
 const EXPORT_RESOLVE_WGSL: &str = "
 @group(0) @binding(0) var accum: texture_2d<f32>;
 @group(0) @binding(1) var<uniform> srgb_lut: array<vec4<u32>, 256>;
@@ -348,11 +348,11 @@ fn fs_export(@builtin(position) pos: vec4<f32>) -> @location(0) vec4<f32> {
 impl GpuCompositor {
     pub fn new(device: &wgpu::Device, queue: &wgpu::Queue) -> Self {
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("filmcraft-composite"),
+            label: Some("add-film-composite"),
             source: wgpu::ShaderSource::Wgsl(include_str!("composite.wgsl").into()),
         });
         let export_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-            label: Some("filmcraft-export-resolve"),
+            label: Some("add-film-export-resolve"),
             source: wgpu::ShaderSource::Wgsl(EXPORT_RESOLVE_WGSL.into()),
         });
         let layer_bgl = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
@@ -402,7 +402,7 @@ impl GpuCompositor {
                 },
             ],
         });
-        let srgb_lut_table = filmcraft_color::linear_to_srgb_u8_table();
+        let srgb_lut_table = add_film_color::linear_to_srgb_u8_table();
         let srgb_lut_buf = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("export-srgb-lut"),
             size: srgb_lut_table.len() as u64,
@@ -570,7 +570,7 @@ impl GpuCompositor {
             return s.1.clone();
         }
         let t = device.create_texture(&wgpu::TextureDescriptor {
-            label: Some("filmcraft-target"),
+            label: Some("add-film-target"),
             size: wgpu::Extent3d { width: w, height: h, depth_or_array_layers: 1 },
             mip_level_count: 1,
             sample_count: 1,
@@ -586,7 +586,7 @@ impl GpuCompositor {
 
     fn plane_texture(&mut self, w: u32, h: u32, format: wgpu::TextureFormat, bytes: &[u8], bpp: u32) -> wgpu::TextureView {
         let t = self.device.create_texture(&wgpu::TextureDescriptor {
-            label: Some("filmcraft-plane"),
+            label: Some("add-film-plane"),
             size: wgpu::Extent3d { width: w, height: h, depth_or_array_layers: 1 },
             mip_level_count: 1,
             sample_count: 1,
@@ -751,9 +751,9 @@ impl GpuCompositor {
     }
 
     /// The uniforms drawing `frame` onto `fx`'s working image: box-decimated, then turned.
-    fn fx_source_uniforms(src: &SrcInfo, frame: &VideoFrame, fx: &filmcraft_render::plan::LayerFx) -> [f32; UNIFORM_FLOATS] {
+    fn fx_source_uniforms(src: &SrcInfo, frame: &VideoFrame, fx: &add_film_render::plan::LayerFx) -> [f32; UNIFORM_FLOATS] {
         let n = fx.decimation.max(1) as f64;
-        let m = filmcraft_geom::Affine::scale(1.0 / n, 1.0 / n).then_apply(&filmcraft_render::plan::quarter_turns(
+        let m = add_film_geom::Affine::scale(1.0 / n, 1.0 / n).then_apply(&add_film_render::plan::quarter_turns(
             fx.turns,
             frame.width as f64,
             frame.height as f64,
@@ -765,7 +765,7 @@ impl GpuCompositor {
         su
     }
 
-    fn uniforms(src: &SrcInfo, m: &filmcraft_geom::Affine, opacity: f32, blend: Blend, out: (u32, u32)) -> [f32; UNIFORM_FLOATS] {
+    fn uniforms(src: &SrcInfo, m: &add_film_geom::Affine, opacity: f32, blend: Blend, out: (u32, u32)) -> [f32; UNIFORM_FLOATS] {
         let (kr, kb) = src.color.matrix.kr_kb();
         let bits_scale = src.code_levels / 256.0; // 2^(bits - 8), independent of texture encoding
         let (yo, ys, co, cs) = match (src.color.range, src.kind) {
@@ -788,10 +788,10 @@ impl GpuCompositor {
         // colour management (q0..q5), stage by stage as `InputTransform::apply`
         let q = src.input.map_or([0.0; 24], |p| {
             let curve = match p.curve {
-                filmcraft_color::GpuCurve::Sdr => 0.0,
-                filmcraft_color::GpuCurve::Linear => 1.0,
-                filmcraft_color::GpuCurve::Pq => 2.0,
-                filmcraft_color::GpuCurve::Hlg => 3.0,
+                add_film_color::GpuCurve::Sdr => 0.0,
+                add_film_color::GpuCurve::Linear => 1.0,
+                add_film_color::GpuCurve::Pq => 2.0,
+                add_film_color::GpuCurve::Hlg => 3.0,
             };
             let (hl, hk) = p.hlg.unwrap_or(([0.0; 3], 0.0));
             let mx = p.matrix.unwrap_or([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]);
@@ -800,7 +800,7 @@ impl GpuCompositor {
             let on = |b: bool| if b { 1.0 } else { 0.0 };
             #[rustfmt::skip]
             let q = [
-                1.0, curve, hk, filmcraft_color::REFERENCE_WHITE_NITS as f32,
+                1.0, curve, hk, add_film_color::REFERENCE_WHITE_NITS as f32,
                 hl[0], hl[1], hl[2], on(p.matrix.is_some()),
                 mx[0][0], mx[0][1], mx[0][2], on(p.tone.is_some()),
                 mx[1][0], mx[1][1], mx[1][2], sp,
@@ -884,7 +884,7 @@ impl GpuCompositor {
                     None => VideoFrame::rgba_f32(img.w as u32, img.h as u32, img.px.clone()),
                 };
                 owned =
-                    [PlanLayer { frame: Arc::new(frame), matrix: filmcraft_geom::Affine::IDENTITY, opacity: 1.0, blend: Blend::Normal, fx: None, input: None }];
+                    [PlanLayer { frame: Arc::new(frame), matrix: add_film_geom::Affine::IDENTITY, opacity: 1.0, blend: Blend::Normal, fx: None, input: None }];
                 (img.w as u32, img.h as u32, &owned[..])
             }
             FramePlan::Composite { width, height, steps } => return self.composite_steps(*width, *height, steps, prep, resolve),
@@ -907,7 +907,7 @@ impl GpuCompositor {
                 if self.fx.is_some() && lfx.size.0.max(lfx.size.1) <= max_side {
                     return None;
                 }
-                let img = filmcraft_render::plan::effect_image(&l.frame, lfx);
+                let img = add_film_render::plan::effect_image(&l.frame, lfx);
                 Some(PlanLayer::new(Arc::new(VideoFrame::rgba_f32(img.w as u32, img.h as u32, img.px)), l.matrix, l.opacity, l.blend))
             })
             .collect();
@@ -983,7 +983,7 @@ impl GpuCompositor {
                     let m = match &l.fx {
                         Some(lfx) => {
                             let n = 1.0 / lfx.decimation.max(1) as f64;
-                            l.matrix.then_apply(&filmcraft_geom::Affine::scale(n, n)).then_apply(&filmcraft_render::plan::quarter_turns(
+                            l.matrix.then_apply(&add_film_geom::Affine::scale(n, n)).then_apply(&add_film_render::plan::quarter_turns(
                                 lfx.turns,
                                 l.frame.width as f64,
                                 l.frame.height as f64,
@@ -1021,7 +1021,7 @@ impl GpuCompositor {
             layout: &self.final_bgl,
             entries: &[wgpu::BindGroupEntry { binding: 0, resource: wgpu::BindingResource::TextureView(&accum_view) }],
         });
-        let mut enc = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("filmcraft-composite") });
+        let mut enc = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("add-film-composite") });
         // Runs of fixed-function layers draw in one pass. A layer that reads the destination
         // ends it, copies the accumulator under its quad into the backdrop and draws on its own.
         let accum_tex = self.accum.as_ref().map(|a| a.0.clone());
@@ -1099,7 +1099,7 @@ impl GpuCompositor {
     ) -> (wgpu::TextureView, (u32, u32)) {
         let cpu = |c: &mut Self| {
             let plan = FramePlan::Composite { width, height, steps: steps.to_vec() };
-            c.render_plan(&FramePlan::Image(filmcraft_render::plan::execute_cpu(&plan)), None, true, resolve)
+            c.render_plan(&FramePlan::Image(add_film_render::plan::execute_cpu(&plan)), None, true, resolve)
         };
         if steps.iter().any(|s| matches!(s, PlanStep::Transition { effect, .. } if effect.effect != "push")) {
             self.cpu_transitions += 1;
@@ -1162,7 +1162,7 @@ impl GpuCompositor {
         out
     }
 
-    /// What this device runs, for planning its frames ([`filmcraft_render::plan::plan_frame`]):
+    /// What this device runs, for planning its frames ([`add_film_render::plan::plan_frame`]):
     /// adjustment layers up to its texture limit when it has an effect stage.
     pub fn caps(&self) -> DeviceCaps {
         DeviceCaps { adjust_side: if self.fx.is_some() { self.device.limits().max_texture_dimension_2d } else { 0 } }
@@ -1172,7 +1172,7 @@ impl GpuCompositor {
     /// into the effect stage's working image as a linear premultiplied RGBA source, the effects
     /// run there, and the result replaces the accumulator. None when the stage can't run them
     /// (nothing is drawn then).
-    fn adjust(&mut self, canvas: &wgpu::TextureView, (w, h): (u32, u32), ops: &[filmcraft_render::gpufx::FxOp]) -> Option<()> {
+    fn adjust(&mut self, canvas: &wgpu::TextureView, (w, h): (u32, u32), ops: &[add_film_render::gpufx::FxOp]) -> Option<()> {
         let rgba = SrcInfo {
             kind: 1,
             code_scale: 1.0,
@@ -1180,10 +1180,10 @@ impl GpuCompositor {
             alpha: 0.0,
             chroma: (w, h),
             size: (w, h),
-            color: filmcraft_color::ColorInfo::SRGB_FULL,
+            color: add_film_color::ColorInfo::SRGB_FULL,
             input: None,
         };
-        let identity = filmcraft_geom::Affine::IDENTITY;
+        let identity = add_film_geom::Affine::IDENTITY;
         let mut su = Self::uniforms(&rgba, &identity, 1.0, Blend::Normal, (w, h));
         // (the effect source draw's integer decimation: the canvas is the working image)
         su[26] = 1.0;
@@ -1199,7 +1199,7 @@ impl GpuCompositor {
                 wgpu::BindGroupEntry { binding: 5, resource: wgpu::BindingResource::TextureView(&self.dummy) },
             ],
         });
-        let lfx = filmcraft_render::plan::LayerFx { size: (w, h), decimation: 1, turns: 0, ops: ops.to_vec() };
+        let lfx = add_film_render::plan::LayerFx { size: (w, h), decimation: 1, turns: 0, ops: ops.to_vec() };
         let job = self.fx.as_mut()?.job(&self.device, &self.queue, &lfx, sbg, &self.dummy)?;
         let buf = self.uniform_buffer(&Self::uniforms(&rgba, &identity, 1.0, Blend::Normal, (w, h)));
         let bg = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
@@ -1213,7 +1213,7 @@ impl GpuCompositor {
                 wgpu::BindGroupEntry { binding: 5, resource: wgpu::BindingResource::TextureView(&self.dummy) },
             ],
         });
-        let mut enc = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("filmcraft-adjust") });
+        let mut enc = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("add-film-adjust") });
         self.fx.as_ref()?.record(&mut enc, &job);
         {
             // cleared, then drawn "over" nothing: the adjusted picture replaces the canvas
@@ -1233,7 +1233,7 @@ impl GpuCompositor {
     pub fn render_export_prepared(&mut self, plan: &FramePlan, prep: Option<&PreparedPlan>) -> Option<(u32, u32, Vec<f32>)> {
         let t = std::time::Instant::now();
         self.render_plan(plan, prep, true, false);
-        let mut enc = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("filmcraft-composite-export") });
+        let mut enc = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("add-film-composite-export") });
         let size = self.copy_accumulator(&mut enc)?;
         let submission = self.queue.submit([enc.finish()]);
         export_renderer::timing::add_submit(t.elapsed());
@@ -1243,7 +1243,7 @@ impl GpuCompositor {
     /// Run the effect stage of a layer alone: `frame` decoded into its working image and `fx`
     /// applied, read back as linear premultiplied RGBA f32 (what `LayerFx` ops produce on the
     /// CPU from the same frame). None when the working image does not fit in a texture.
-    pub fn effect_image(&mut self, frame: &VideoFrame, fx: &filmcraft_render::plan::LayerFx) -> Option<(u32, u32, Vec<f32>)> {
+    pub fn effect_image(&mut self, frame: &VideoFrame, fx: &add_film_render::plan::LayerFx) -> Option<(u32, u32, Vec<f32>)> {
         let key = self.upload(frame, None);
         let src = self.src_info(frame, key)?;
         let views = self.uploads.get(&key)?.views.clone();
@@ -1368,7 +1368,7 @@ impl GpuCompositor {
         export_renderer::timing::add_map_wait(t.elapsed());
         let t = std::time::Instant::now();
         let (width, row) = (w as usize, row as usize);
-        let mut out = filmcraft_frame::pool::take_f32_overwritten(width.checked_mul(h as usize)?.checked_mul(4)?);
+        let mut out = add_film_frame::pool::take_f32_overwritten(width.checked_mul(h as usize)?.checked_mul(4)?);
         let data = slice.get_mapped_range().ok()?;
         // every row must be there: the pooled output holds stale values until written
         let converted = f16_rows_to_f32(&data, &mut out, width, row);
@@ -1384,8 +1384,8 @@ impl GpuCompositor {
 
     /// Export rendering of a frame the export only needs as opaque 8-bit sRGB: `plan` composited
     /// into the linear float accumulator and resolved over black into the output texture through
-    /// [`filmcraft_color::linear_to_srgb_u8_table`] (the 4096-entry LUT that
-    /// [`Image::over_black_rgba8`](filmcraft_render::Image::over_black_rgba8) uses on the
+    /// [`add_film_color::linear_to_srgb_u8_table`] (the 4096-entry LUT that
+    /// [`Image::over_black_rgba8`](add_film_render::Image::over_black_rgba8) uses on the
     /// [`render_export_prepared`] floats), then read back as RGBA8 rows for half the read-back
     /// bytes and no conversion on the CPU. Layer plans and composites (`plan_frame` composites
     /// only the transitions and adjustment layers the device draws); `None` on a failed read-back.
@@ -1394,7 +1394,7 @@ impl GpuCompositor {
     pub fn render_export_rgba8_prepared(&mut self, plan: &FramePlan, prep: Option<&PreparedPlan>) -> Option<(u32, u32, Vec<u8>)> {
         let t = std::time::Instant::now();
         self.render_plan(plan, prep, true, false);
-        let mut enc = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("filmcraft-composite-export-rgba8") });
+        let mut enc = self.device.create_command_encoder(&wgpu::CommandEncoderDescriptor { label: Some("add-film-composite-export-rgba8") });
         self.resolve_export_rgba8(&mut enc)?;
         let size = self.copy_output(&mut enc)?;
         let submission = self.queue.submit([enc.finish()]);
@@ -1403,7 +1403,7 @@ impl GpuCompositor {
     }
 
     /// Resolve `accum` (`Rgba16Float`) over black into `output` (`Rgba8Unorm`) through the
-    /// 4096-entry sRGB LUT (`filmcraft_color::linear_to_srgb_u8_table`).
+    /// 4096-entry sRGB LUT (`add_film_color::linear_to_srgb_u8_table`).
     pub(crate) fn resolve_export_rgba8(&self, enc: &mut wgpu::CommandEncoder) -> Option<()> {
         let (_, accum_view, _) = self.accum.as_ref()?;
         let (_, out_view, _) = self.output.as_ref()?;
@@ -1612,9 +1612,9 @@ struct SrcInfo {
     alpha: f32,
     chroma: (u32, u32),
     size: (u32, u32),
-    color: filmcraft_color::ColorInfo,
+    color: add_film_color::ColorInfo,
     /// Colour management beyond the default decode (a Y'CbCr layer's [`PlanLayer::input`]).
-    input: Option<filmcraft_color::GpuInputParams>,
+    input: Option<add_film_color::GpuInputParams>,
 }
 
 /// Floats in a layer's uniform block (`U` in `composite.wgsl`: 13 vec4).

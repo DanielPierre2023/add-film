@@ -1,0 +1,8 @@
+asset:        add-film.icns
+title:        ADD Film app icon: the ADD brand mark
+author:       ADD Individual Solutions Ltd
+source:       original work; letters are glyph outlines of Fraunces ExtraBold (800), (c) 2020 The Fraunces Project Authors, SIL Open Font License 1.1, github.com/undercasetype/Fraunces; no font file is bundled
+license:      MIT OR Apache-2.0
+license-file: assets/app-icon/LICENSE.txt
+added:        2026-11-29 by Claude (agent) for Daniel Dobos (ADD Individual Solutions Ltd)
+notes:        Same geometry as the ADD Craft icon (DanielPierre2023/craft-anything). Navy #0504AA, gold #E8A731 to #C48A18. Rendered from assets/app-icon/add-film.svg; see assets/app-icon/README.md. Replaces FilmCraft's owl icon.

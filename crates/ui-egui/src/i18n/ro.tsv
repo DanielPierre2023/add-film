@@ -1,0 +1,3773 @@
+# Romanian (ro) catalog. Columns, separated by a TAB:  context <TAB> source <TAB> translation
+#
+#   context  empty          a plain UI string; `source` is the English text in the code (`tl!("…")`,
+#                           a menu label, or a name the UI translates with `i18n::t`)
+#            anything else  a disambiguating context passed to `tr_ctx`
+#   escapes  \n  \t  \\  inside a column. `{name}` placeholders must appear in both columns;
+#            translators may reorder them. A trailing "…" (dialog commands) is kept.
+#   lines starting with # and blank lines are ignored.
+#
+# Added by ADD Individual Solutions Ltd for ADD Film. Clean-room: every entry was written from the
+# plain meaning of the English text using ordinary Romanian video-editing vocabulary (pistă, cap de
+# redare, secvență, coș, randare, cadru cheie…). No proprietary localisation resource, string table
+# or product UI was consulted or copied; add entries the same way. Commands use the impersonal noun
+# form ("Salvare", "Ștergere marcaj"); sentences address the user formally ("Selectați…",
+# "dumneavoastră"). Romanian letters use the comma-below ș and ț, never the cedilla forms.
+# Product and technology names (ADD Film, ArtCraft, ProRes, LUFS…) keep their spelling.
+
+	About ADD Film	Despre ADD Film
+	Add Audio Submix Track	Adăugare pistă de submixaj audio
+	Add Caption at Playhead	Adăugare subtitrare la capul de redare
+	Add Chapter Marker…	Adăugare marcaj de capitol…
+	Add Edit	Adăugare tăietură
+	Add Edit to All Tracks	Adăugare tăietură pe toate pistele
+	Add Flash Cue Marker…	Adăugare marcaj de reper Flash…
+	Add Frame Hold	Adăugare cadru înghețat
+	Add Guide…	Adăugare ghidaj…
+	Add Marker	Adăugare marcaj
+	Add New Caption Track…	Adăugare pistă nouă de subtitrări…
+	Add Range Marker	Adăugare marcaj de interval
+	Add Range Marker to In and Out	Adăugare marcaj de interval între intrare și ieșire
+	Add Tracks…	Adăugare piste…
+	Adjustment Layer…	Strat de ajustare…
+	Align to Selection	Aliniere la selecție
+	Align to Video Frame	Aliniere la cadrul video
+	Align to Video Frame as Group	Aliniere la cadrul video ca grup
+	All Panels	Toate panourile
+	Alpha	Alfa
+	Appearance	Aspect
+	Appearance…	Aspect…
+	Apply Audio Transition	Aplicare tranziție audio
+	Apply Default Transitions to Selection	Aplicare tranziții implicite la selecție
+	Apply Video Transition	Aplicare tranziție video
+	Arrange	Aranjare
+	ArtCraft Website	Site-ul ArtCraft
+	Assembly	Asamblare
+	Attach Proxies…	Atașare proxy-uri…
+	Audio Channels…	Canale audio…
+	Audio Clip Mixer	Mixer de clipuri audio
+	Audio Gain…	Câștig audio…
+	Audio Hardware…	Hardware audio…
+	Audio In	Intrare audio
+	Audio Meters	Indicatoare audio
+	Audio Options	Opțiuni audio
+	Audio Out	Ieșire audio
+	Audio Track Mixer	Mixer de piste audio
+	Audio Waveform	Formă de undă audio
+	Auto Save…	Salvare automată…
+	Automate to Sequence…	Automatizare către secvență…
+	Bars and Tone…	Bare și ton…
+	Bin	Coș
+	Bin From Selection	Coș din selecție
+	Black Video…	Video negru…
+	Blue	Albastru
+	Bottom	Jos
+	Breakout to Mono	Separare în mono
+	Bring Forward	Aducere în față cu un nivel
+	Bring to Front	Aducere în prim-plan
+	Brown	Maro
+	Captions	Subtitrări
+	Captions and Graphics	Subtitrări și grafică
+	Captions…	Subtitrări…
+	Caribbean	Caraibe
+	Center at Cut	Centrat pe tăietură
+	Start at Cut	Începe la tăietură
+	End at Cut	Se termină la tăietură
+	Custom Start	Început personalizat
+	Center Horizontally	Centrare pe orizontală
+	Center Vertically	Centrare pe verticală
+	Cerulean	Azuriu
+	Clear	Golire
+	Clear Guides	Ștergere ghidaje
+	Clear In	Ștergere punct de intrare
+	Clear In and Out	Ștergere puncte de intrare și ieșire
+	Clear Markers	Ștergere marcaje
+	Clear Out	Ștergere punct de ieșire
+	Clear Selected Marker	Ștergere marcaj selectat
+	Close	Închidere
+	Close All Other Projects	Închidere toate celelalte proiecte
+	Close All Projects	Închidere toate proiectele
+	Close Gap	Închidere spațiu gol
+	Close Project	Închidere proiect
+	Color Management…	Gestionare culori…
+	Color Matte…	Fundal de culoare…
+	Comparison View	Vizualizare comparativă
+	Composite Video	Video compozit
+	Consolidate Duplicates	Consolidare duplicate
+	Copy	Copiere
+	Copy Paste Includes Sequence Markers	Copierea și lipirea includ marcajele secvenței
+	Create Captions from Transcript…	Creare subtitrări din transcriere…
+	Create Multi-Camera Source Sequence…	Creare secvență sursă cu mai multe camere…
+	Create Proxies…	Creare proxy-uri…
+	Cut	Decupare
+	Darkest	Cel mai întunecat
+	Delete Render Files	Ștergere fișiere randate
+	Delete Render Files In to Out	Ștergere fișiere randate între intrare și ieșire
+	Delete Tracks…	Ștergere piste…
+	Delete Transcript	Ștergere transcriere
+	Demo Footage	Material demonstrativ
+	Demo Project	Proiect demonstrativ
+	Deselect All	Deselectare totală
+	Detach Proxies	Detașare proxy-uri
+	Display Mode	Mod de afișare
+	Distribute	Distribuire
+	Distribute Horizontally	Distribuire pe orizontală
+	Distribute Space Horizontally	Distribuire spațiu pe orizontală
+	Distribute Space Vertically	Distribuire spațiu pe verticală
+	Distribute Vertically	Distribuire pe verticală
+	Duplicate	Duplicare
+	Dynamic Audio Waveforms	Forme de undă audio dinamice
+	Edit	Editare
+	Edit Offline…	Editare offline…
+	Edit Original	Editare original
+	Edit Subclip…	Editare subclip…
+	Editing	Montaj
+	Effect Controls	Controale efect
+	Effects	Efecte
+	Ellipse	Elipsă
+	Enable	Activare
+	Enable Remix	Activare remix
+	Essential Graphics	Grafică esențială
+	Essential Sound	Sunet esențial
+	Events	Evenimente
+	Export	Export
+	Export As Motion Graphics Template…	Export ca șablon de grafică animată…
+	Extract	Extragere
+	Extract Audio	Extragere audio
+	Field Options…	Opțiuni de câmp…
+	File	Fișier
+	File…	Fișier…
+	Fill frame	Umplere cadru
+	ADD Film Help…	Ajutor ADD Film…
+	ADD Film on GitHub	ADD Film pe GitHub
+	ADD Film on getartcraft.com	ADD Film pe getartcraft.com
+	Find Next	Căutare următor
+	Find…	Căutare…
+	Fit	Potrivire
+	Fit to frame	Potrivire în cadru
+	Flatten	Aplatizare
+	Forest	Pădure
+	Frame Blending	Amestecare cadre
+	Frame Hold Options…	Opțiuni cadru înghețat…
+	Frame Sampling	Eșantionare cadre
+	From Bin	Din coș
+	From Source Monitor	Din monitorul sursă
+	From Source Monitor, Match Frame	Din monitorul sursă, cadru corespondent
+	From file…	Din fișier…
+	Full	Completă
+	Generate Audio Waveform	Generare formă de undă audio
+	Get Media File Properties for	Obținere proprietăți fișier media pentru
+	Go to Gap	Salt la spațiul gol
+	Go to In	Salt la punctul de intrare
+	Go to Next Caption Segment	Salt la segmentul de subtitrare următor
+	Go to Next Marker	Salt la marcajul următor
+	Go to Out	Salt la punctul de ieșire
+	Go to Previous Caption Segment	Salt la segmentul de subtitrare anterior
+	Go to Previous Marker	Salt la marcajul anterior
+	Go to Split	Salt la tăietura decalată
+	Graphics and Titles	Grafică și titluri
+	Graphics…	Grafică…
+	Green	Verde
+	Group	Grupare
+	Guide Templates	Șabloane de ghidaje
+	Help	Ajutor
+	Hide All Caption Tracks	Ascundere toate pistele de subtitrări
+	High Quality Playback	Redare de înaltă calitate
+	History	Istoric
+	Delete Redoable Actions	Ștergere acțiuni refăcute
+	Clear History	Golire istoric
+	Delete the dimmed actions after the current state? They cannot be redone.	Ștergeți acțiunile estompate de după starea curentă? Acestea nu vor mai putea fi refăcute.
+	Import From	Import din
+	Import Image Sequence…	Import secvență de imagini…
+	Import from Media Browser	Import din browserul media
+	Import…	Import…
+	Info	Informații
+	Ingest Settings…	Setări de preluare…
+	Insert	Inserare
+	Insert Frame Hold Segment	Inserare segment cu cadru înghețat
+	Install Motion Graphics Template…	Instalare șablon de grafică animată…
+	Interpret Footage…	Interpretare material…
+	Join the ArtCraft Discord…	Alăturați-vă comunității ArtCraft pe Discord…
+	Keyboard Shortcuts…	Comenzi rapide de la tastatură…
+	Label	Etichetă
+	Labels…	Etichete…
+	Language	Limbă
+	Lavender	Lavandă
+	Learning	Învățare
+	Left	Stânga
+	Libraries	Biblioteci
+	Lift	Ridicare
+	Light	Luminos
+	Link	Legare
+	Link Media…	Legare media…
+	Refresh Changed Media	Reîmprospătare media modificată
+	Linked Selection	Selecție legată
+	Lock Guides	Blocare ghidaje
+	Color Grading	Corecție de culoare creativă
+	Video Scopes	Osciloscoape video
+	Magnification	Grad de mărire
+	Make Offline…	Trecere în offline…
+	Make Subclip…	Creare subclip…
+	Make Subsequence	Creare subsecvență
+	Manage Guides…	Gestionare ghidaje…
+	Mark Clip	Marcare clip
+	Mark In	Marcare intrare
+	Mark Out	Marcare ieșire
+	Mark Selection	Marcare selecție
+	Mark Split	Marcare tăietură decalată
+	Markers	Marcaje
+	Match Frame	Cadru corespondent
+	Media Analysis & Transcription…	Analiză media și transcriere…
+	Media Browser	Browser media
+	Media Cache…	Cache media…
+	Media…	Media…
+	Medium	Mediu
+	Memory…	Memorie…
+	Merge Clips…	Îmbinare clipuri…
+	Metadata	Metadate
+	Modify	Modificare
+	Motion Graphics Template…	Șablon de grafică animată…
+	Multi-Camera	Mai multe camere
+	Multi-Camera View	Vizualizare cu mai multe camere
+	Nest…	Imbricare…
+	New	Nou
+	New Layer	Strat nou
+	New Project Panel	Panou de proiect nou
+	Next in Sequence	Următorul din secvență
+	Next in Track	Următorul de pe pistă
+	Normalize Mix Track…	Normalizare pistă de mixaj…
+	Offline File…	Fișier offline…
+	Open Project…	Deschidere proiect…
+	Open Recent	Deschidere recente
+	Clear Recent Files	Golire fișiere recente
+	Recent	Recente
+	Optical Flow	Flux optic
+	Overwrite	Suprascriere
+	Paste	Lipire
+	Paste Attributes…	Lipire atribute…
+	Paste Insert	Lipire prin inserare
+	Paused Resolution	Rezoluție în pauză
+	Playback Resolution	Rezoluție de redare
+	Playback…	Redare…
+	Plugins…	Pluginuri…
+	Polygon	Poligon
+	Preferences	Preferințe
+	Previous in Sequence	Anteriorul din secvență
+	Previous in Track	Anteriorul de pe pistă
+	Program	Program
+	Progress	Progres
+	Project	Proiect
+	Project Manager…	Manager de proiect…
+	Project Settings	Setări proiect
+	Project…	Proiect…
+	Properties	Proprietăți
+	Purple	Violet
+	Reconnect Full Resolution Media…	Reconectare media la rezoluție completă…
+	Recover Unsaved Changes…	Recuperare modificări nesalvate…
+	Rectangle	Dreptunghi
+	Red	Roșu
+	Redo	Refacere
+	Reference Monitor	Monitor de referință
+	Remix	Remix
+	Remix Properties…	Proprietăți remix…
+	Remove Attributes…	Eliminare atribute…
+	Remove Filler Words	Eliminare cuvinte de umplutură
+	Remove Pauses	Eliminare pauze
+	Remove Unused	Eliminare elemente neutilizate
+	Rename…	Redenumire…
+	Render Audio	Randare audio
+	Render Effects In to Out	Randare efecte între intrare și ieșire
+	Render In to Out	Randare între intrare și ieșire
+	Render Selection	Randare selecție
+	Replace Fonts in Projects…	Înlocuire fonturi în proiecte…
+	Replace With Clip	Înlocuire cu clip
+	Report an Issue…	Raportare problemă…
+	Reset All Parameters	Resetare toți parametrii
+	Reset Duration	Resetare durată
+	Reset to Saved Layout	Resetare la aspectul salvat
+	Restore Captions from Source Clip	Restaurare subtitrări din clipul sursă
+	Reveal Log Files…	Afișare fișiere jurnal…
+	Reverse Match Frame	Cadru corespondent invers
+	Revert	Revenire
+	Revert Remix	Anulare remix
+	Review	Revizuire
+	Right	Dreapta
+	Ripple Delete	Ștergere cu închiderea golului
+	Ripple Delete Head Frame	Ștergere cu închiderea golului a cadrului de început
+	Ripple Sequence Markers	Decalare marcaje secvență
+	Rose	Roz
+	Safe Margins	Margini de siguranță
+	Save	Salvare
+	Save All	Salvare totală
+	Save As…	Salvare ca…
+	Save Guides as Template…	Salvare ghidaje ca șablon…
+	Save a Copy…	Salvare copie…
+	Save as Template…	Salvare ca șablon…
+	Scale to Frame Size	Scalare la dimensiunea cadrului
+	Scene Edit Detection…	Detectare tăieturi de scenă…
+	Scratch Disks…	Discuri de lucru…
+	Search Bin	Căutare în coș
+	Select	Selectare
+	Select All	Selectare totală
+	Select All Matching	Selectare toate corespondențele
+	Select Label Group	Selectare grup de etichete
+	Select Next Graphic	Selectare grafica următoare
+	Select Next Layer	Selectare stratul următor
+	Select Previous Graphic	Selectare grafica anterioară
+	Select Previous Layer	Selectare stratul anterior
+	Selection Follows Playhead	Selecția urmează capul de redare
+	Selection as ADD Film Project…	Selecție ca proiect ADD Film…
+	Selection…	Selecție…
+	Send Backward	Trimitere înapoi cu un nivel
+	Send to Back	Trimitere în fundal
+	Sequence	Secvență
+	Sequence From Clip	Secvență din clip
+	Sequence Settings…	Setări secvență…
+	Sequence…	Secvență…
+	Show Active Caption Tracks Only	Afișare doar pistele de subtitrări active
+	Show All Caption Tracks	Afișare toate pistele de subtitrări
+	Show All Marker Colors	Afișare toate culorile de marcaj
+	Show Duplicate Frame Markers	Afișare marcaje de cadre duplicate
+	Show Guides	Afișare ghidaje
+	Show Rulers	Afișare rigle
+	Show Through Edits	Afișare tăieturi fără efect
+	Simplify Sequence…	Simplificare secvență…
+	Snap in Program Monitor	Ancorare în monitorul de program
+	Snap in Timeline	Ancorare în cronologie
+	Source	Sursă
+	Source Settings…	Setări sursă…
+	Speed/Duration…	Viteză/durată…
+	Synchronize…	Sincronizare…
+	System Compatibility Report…	Raport de compatibilitate a sistemului…
+	Tan	Bej
+	Teal	Turcoaz
+	Text	Text
+	Time Interpolation	Interpolare temporală
+	Timecode	Cod temporal
+	Timecode…	Cod temporal…
+	Timeline	Cronologie
+	Timeline…	Cronologie…
+	Toggle Proxies	Comutare proxy-uri
+	Tools	Instrumente
+	Top	Sus
+	Transcribe Sequence…	Transcriere secvență…
+	Transcribe…	Transcriere…
+	Transcript	Transcriere
+	Transparency Grid	Grilă de transparență
+	Transparent Video…	Video transparent…
+	Trim Edit	Ajustare tăietură
+	Trim…	Ajustare…
+	Undo	Anulare
+	Ungroup	Degrupare
+	Universal Counting Leader…	Numărătoare inversă universală…
+	Update Metadata…	Actualizare metadate…
+	Upgrade Caption to Graphic	Transformare subtitrare în grafică
+	Upgrade to Source Graphic	Transformare în grafică sursă
+	Vertical Text	Text vertical
+	Video In	Intrare video
+	Video Options	Opțiuni video
+	Video Out	Ieșire video
+	Video and Audio Waveform Split	Video și formă de undă audio separate
+	View	Vizualizare
+	Violet	Mov
+	Window	Fereastră
+	Workspaces	Spații de lucru
+	Yellow	Galben
+	Zoom In	Mărire
+	Zoom Out	Micșorare
+	Zoom to Sequence	Încadrare secvență
+	Home	Acasă
+	Import	Import
+	{name} - Edited	{name} - modificat
+	Full screen	Ecran complet
+	Volume	Volum
+	Master volume: use the Audio Track Mixer	Volum general: folosiți mixerul de piste audio
+	Search	Căutare
+	Quick Export	Export rapid
+	Join the ArtCraft Discord (discord.gg/artcraft)	Alăturați-vă comunității ArtCraft pe Discord (discord.gg/artcraft)
+	Cancel	Revocare
+	OK	OK
+	Interpret Footage	Interpretare material
+	Color Management · {n} item	Gestionare culori · {n} element
+	Color Management · {n} items	Gestionare culori · {n} elemente
+	Media colour space (from file metadata): {detected}	Spațiu de culoare media (din metadatele fișierului): {detected}
+	Override media colour space:	Suprascriere spațiu de culoare media:
+	Use file metadata	Folosire metadate fișier
+	Sequence Color Management	Gestionarea culorilor secvenței
+	Working Color Space	Spațiu de culoare de lucru
+	Wide gamut color (composite in BT.2020)	Culoare cu gamă largă (compunere în BT.2020)
+	Auto tone map media (HDR and log into SDR)	Mapare automată a tonurilor media (HDR și log în SDR)
+	Audio Gain	Câștig audio
+	Set Gain to:	Setare câștig la:
+	Adjust Gain by:	Ajustare câștig cu:
+	Normalize Max Peak to:	Normalizare vârf maxim la:
+	Normalize All Peaks to:	Normalizare toate vârfurile la:
+	Peak Amplitude: {peak}	Amplitudine de vârf: {peak}
+	Standard	Standard
+	Adaptive	Adaptiv
+	Mono	Mono
+	Stereo	Stereo
+	Add Tracks	Adăugare piste
+	Amount	Număr
+	Placement	Poziționare
+	Track type	Tip de pistă
+	Add video tracks	Adăugare piste video
+	Add audio tracks	Adăugare piste audio
+	Add audio submix tracks	Adăugare piste de submixaj audio
+	After {name}	După {name}
+	Before First Track	Înaintea primei piste
+	Delete Tracks	Ștergere piste
+	Video Tracks	Piste video
+	Audio Tracks	Piste audio
+	Delete Video Tracks	Ștergere piste video
+	Delete Audio Tracks	Ștergere piste audio
+	All Empty Tracks	Toate pistele goale
+	Caption Tracks	Piste de subtitrări
+	Delete Caption Tracks	Ștergere piste de subtitrări
+	Delete Caption Track	Ștergere pistă de subtitrări
+	Delete Empty Caption Tracks	Ștergere piste de subtitrări goale
+	Version {version}	Versiunea {version}
+	A clean-room, pure-Rust non-linear video editor. Part of the ArtCraft family.	Un editor video neliniar clean-room, scris integral în Rust. Face parte din familia ArtCraft.
+	Join the ArtCraft Discord	Alăturați-vă comunității ArtCraft pe Discord
+	Source code on GitHub	Codul sursă pe GitHub
+	Report an issue	Raportați o problemă
+	MIT OR Apache-2.0. Fonts: Inter, Noto Serif and JetBrains Mono (SIL OFL 1.1).	MIT OR Apache-2.0. Fonturi: Inter, Noto Serif și JetBrains Mono (SIL OFL 1.1).
+	just now	chiar acum
+	{n} s ago	acum {n} s
+	{n} min ago	acum {n} min
+	{n} h ago	acum {n} h
+	All Events	Toate evenimentele
+	Warnings and Errors	Avertismente și erori
+	Errors Only	Doar erori
+	Clear All	Golire totală
+	No events.	Niciun eveniment.
+	Show finished jobs	Afișare activități finalizate
+	Cancelled	Anulat
+	Failed: {e}	Eșuat: {e}
+	Done	Gata
+	No background jobs.	Nicio activitate în fundal.
+	Recover Unsaved Changes	Recuperare modificări nesalvate
+	Untitled	Fără titlu
+	ADD Film was closed while “{name}” had unsaved changes.	ADD Film a fost închis în timp ce „{name}” avea modificări nesalvate.
+	ADD Film quit unexpectedly while “{name}” had unsaved changes.	ADD Film s-a închis neașteptat în timp ce „{name}” avea modificări nesalvate.
+	Recover unsaved changes from {when}?	Recuperați modificările nesalvate din {when}?
+	The project had not been saved yet.	Proiectul nu fusese încă salvat.
+	{n} sessions have unsaved changes:	{n} sesiuni au modificări nesalvate:
+	Discard	Renunțare
+	Recover	Recuperare
+	Not Now	Nu acum
+	Are you sure you want to discard your changes to '{file}'?	Sigur doriți să renunțați la modificările aduse fișierului „{file}”?
+	Replace File	Înlocuire fișier
+	“{file}” already exists in “{folder}”. Do you want to replace it?	„{file}” există deja în „{folder}”. Doriți să îl înlocuiți?
+	Replace	Înlocuire
+	Yes	Da
+	No	Nu
+	Add media to your project. Drop files or folders anywhere in the window, or choose a source below.	Adăugați media în proiect. Plasați fișiere sau dosare oriunde în fereastră sau alegeți o sursă de mai jos.
+	Browse files…	Răsfoire fișiere…
+	Movies, audio and stills from disk	Filme, audio și imagini statice de pe disc
+	Demo footage	Material demonstrativ
+	Six procedural 1080p clips with sound	Șase clipuri procedurale 1080p cu sunet
+	Demo project	Proiect demonstrativ
+	A cut sequence with transitions, effects and music	O secvență montată cu tranziții, efecte și muzică
+	Bars and Tone	Bare și ton
+	SMPTE HD bars with 1 kHz reference tone	Bare SMPTE HD cu ton de referință de 1 kHz
+	Community	Comunitate
+	Join us on Discord	Alăturați-vă nouă pe Discord
+	OMF Export Settings	Setări de export OMF
+	AAF Export Settings	Setări de export AAF
+	OMF Title:	Titlu OMF:
+	Mixdown video	Video mixat
+	Audio:	Audio:
+	Encapsulate	Încapsulare
+	Separate Audio	Audio separat
+	Embed	Încorporare
+	Separate Files	Fișiere separate
+	Link to Media	Legătură la media
+	Audio File Format:	Format fișier audio:
+	Sample Rate:	Rată de eșantionare:
+	Bits per Sample:	Biți per eșantion:
+	Rendering:	Randare:
+	Trim audio files	Scurtare fișiere audio
+	Handle Frames:	Cadre de rezervă:
+	Render audio clip effects	Randare efecte ale clipurilor audio
+	Breakout to mono	Separare în mono
+	Exported {path}	S-a exportat {path}
+	Select a clip to view its metadata.	Selectați un clip pentru a-i vedea metadatele.
+	Clip: {name}	Clip: {name}
+	Open	Deschidere
+	(no sequence)	(nicio secvență)
+	Show or hide {color} markers	Afișare sau ascundere marcaje {color}
+	Marker	Marcaj
+	{tc}  Chapter	{tc}  Capitol
+	No markers. Press M to add one.	Niciun marcaj. Apăsați M pentru a adăuga unul.
+	All markers are hidden by the colour filter.	Toate marcajele sunt ascunse de filtrul de culoare.
+	Type:	Tip:
+	Video:	Video:
+	Codec:	Codec:
+	Duration:	Durată:
+	Settings:	Setări:
+	Playhead:	Cap de redare:
+	Video {n}:	Video {n}:
+	Audio {n}:	Audio {n}:
+	UI:	Interfață:
+	{fps} fps · {n} frames queued	{fps} fps · {n} cadre în așteptare
+	{panel} — coming in a later milestone	{panel} — disponibil într-o etapă ulterioară
+	Close Panel	Închidere panou
+	Close Other Timeline Panels	Închidere celelalte panouri de cronologie
+	Close All	Închidere totală
+	Maximize Frame	Maximizare cadru
+	Restore Frame	Restaurare cadru
+	Restore Workspace	Restaurare spațiu de lucru
+	Reveal Sequence in Project	Afișare secvență în proiect
+	Video Thumbnails	Miniaturi video
+	Audio Waveforms	Forme de undă audio
+	Work Area Bar	Bara zonei de lucru
+	Start: {tc}	Început: {tc}
+	End: {tc}	Sfârșit: {tc}
+	Duration: {tc}	Durată: {tc}
+	Delete Preset	Ștergere presetare
+	Export Preset…	Export presetare…
+	Import Presets…	Import presetări…
+	Effect presets	Presetări de efecte
+	Save Preset	Salvare presetare
+	Name:	Nume:
+	Type	Tip
+	Scale	Scalare
+	Anchor to In Point	Ancorare la punctul de intrare
+	Anchor to Out Point	Ancorare la punctul de ieșire
+	Without keyframes	Fără cadre cheie
+	Description:	Descriere:
+	Saved preset “{name}”	Presetarea „{name}” a fost salvată
+	Current duration {seconds} s	Durata curentă {seconds} s
+	Remix Properties	Proprietăți remix
+	Target Duration:	Durată țintă:
+	Segments:	Segmente:
+	Fewer · More	Mai puține · Mai multe
+	Variations:	Variații:
+	Remixed to {seconds} s	Remixat la {seconds} s
+	{mode} · no clip	{mode} · niciun clip
+	{mode} · no sequence	{mode} · nicio secvență
+	Remove Row	Eliminare rând
+	Add a timecode row	Adăugați un rând de cod temporal
+	Panner	Panoramare
+	Mute	Fără sunet
+	Send {n} Level	Nivel trimitere {n}
+	Show Keyframes	Afișare cadre cheie
+	Clip Keyframes	Cadre cheie ale clipului
+	Track Keyframes	Cadre cheie ale pistei
+	Delete	Ștergere
+	Untitled Workspace	Spațiu de lucru fără titlu
+	New Workspace	Spațiu de lucru nou
+	Edit Workspaces	Editare spații de lucru
+	Rename	Redenumire
+	Restore Original	Restaurare original
+	Search effects	Căutare efecte
+	Apply to Selected Clips	Aplicare la clipurile selectate
+	Metadata Display	Afișare metadate
+	Save As New View Preset	Salvare ca presetare de vizualizare nouă
+	Manage Saved View Presets	Gestionare presetări de vizualizare salvate
+	Freeform View Options	Opțiuni vizualizare liberă
+	Save Arrangement	Salvare aranjament
+	Saves the view, columns, sort, thumbnail and font size.	Salvează vizualizarea, coloanele, sortarea, miniaturile și dimensiunea fontului.
+	Grid spacing:	Spațiere grilă:
+	Default clip size:	Dimensiune implicită clip:
+	Snap to grid	Ancorare la grilă
+	Show clip names	Afișare nume clipuri
+	Show durations	Afișare durate
+	Show:	Afișare:
+	Search fields	Câmpuri de căutare
+	Project Metadata	Metadate proiect
+	Add Property…	Adăugare proprietate…
+	Column order	Ordinea coloanelor
+	{n}. (empty)	{n}. (gol)
+	Restore	Restaurare
+	Overwrite with Current View	Suprascriere cu vizualizarea curentă
+	Graphics text search arrives with M10.1–M10.2	Căutarea textului din grafică vine cu M10.1–M10.2
+	Open a sequence to work with captions	Deschideți o secvență pentru a lucra cu subtitrări
+	Add captions	Adăugare subtitrări
+	Create a caption track or import a caption file.	Creați o pistă de subtitrări sau importați un fișier de subtitrări.
+	Create new caption track	Creare pistă nouă de subtitrări
+	Import captions file…	Import fișier de subtitrări…
+	New {format} track	Pistă {format} nouă
+	Add caption at playhead	Adăugare subtitrare la capul de redare
+	Split caption at playhead	Divizare subtitrare la capul de redare
+	Merge selected captions	Îmbinare subtitrări selectate
+	Delete selected captions	Ștergere subtitrări selectate
+	No captions on this track. Press + to add one at the playhead.	Nu există subtitrări pe această pistă. Apăsați + pentru a adăuga una la capul de redare.
+	No matching captions.	Nicio subtitrare corespunzătoare.
+	Open a sequence to see its transcript	Deschideți o secvență pentru a-i vedea transcrierea
+	Transcribe sequence	Transcriere secvență
+	Speech-to-text turns the dialogue into editable text.	Recunoașterea vorbirii transformă dialogul în text editabil.
+	This build has no speech-to-text; import a transcript with transcript.set.	Această versiune nu are recunoaștere a vorbirii; importați o transcriere cu transcript.set.
+	Transcribe	Transcriere
+	Extract selected text	Extragere text selectat
+	Lift selected text	Ridicare text selectat
+	Remove filler words	Eliminare cuvinte de umplutură
+	Create captions	Creare subtitrări
+	Speaker	Vorbitor
+	Box	Casetă
+	Align	Aliniere
+	Align left	Aliniere la stânga
+	Align center	Aliniere la centru
+	Align right	Aliniere la dreapta
+	Position	Poziție
+	Position: top	Poziție: sus
+	Position: middle	Poziție: mijloc
+	Position: bottom	Poziție: jos
+	(gap)	(spațiu gol)
+	Out: {name}	Ieșire: {name}
+	In: {name}	Intrare: {name}
+	Previous: {name}	Anterior: {name}
+	Next: {name}	Următor: {name}
+	Slip: {offset} frame	Glisare: {offset} cadru
+	Slip: {offset} frames	Glisare: {offset} cadre
+	at the media limit	la limita media
+	Play Around Edit (Space loops, Shift+K once)	Redare în jurul tăieturii (Spațiu redă în buclă, Shift+K o dată)
+	Trim Backward Many	Ajustare mult înapoi
+	Trim Backward	Ajustare înapoi
+	Apply Default Transitions	Aplicare tranziții implicite
+	Apply Default Transitions to Selection (Shift+D)	Aplicare tranziții implicite la selecție (Shift+D)
+	Trim Forward	Ajustare înainte
+	Trim Forward Many	Ajustare mult înainte
+	Exit Trim Mode	Ieșire din modul de ajustare
+	Voice-over record (right-click: Voice-Over Record Settings…)	Înregistrare voce (clic dreapta: Setări înregistrare voce…)
+	Voice-Over Record Settings…	Setări înregistrare voce…
+	Recording voice-over…	Se înregistrează vocea…
+	Voice-over recorded: {p}	Voce înregistrată: {p}
+	Voice-over recording stopped (nothing recorded)	Înregistrarea vocii s-a oprit (nu s-a înregistrat nimic)
+	Post-roll	După înregistrare
+	● Recording	● Înregistrare
+	Voice-Over Record Settings	Setări înregistrare voce
+	Source:	Sursă:
+	Default Input	Intrare implicită
+	Input:	Intrare:
+	Channel {n}	Canalul {n}
+	Countdown Sound Cues	Semnale sonore de numărătoare inversă
+	Pre-roll:	Înainte de înregistrare:
+	 seconds	 secunde
+	Post-roll:	După înregistrare:
+	Playback starts the pre-roll before the playhead (or the In point); with In/Out marked, recording punches in and out there.	Redarea pornește cu intervalul de dinainte de capul de redare (sau de punctul de intrare); cu punctele de intrare și ieșire marcate, înregistrarea începe și se oprește acolo.
+	Effect	Efect
+	Clip Fx Editor	Editor efecte clip
+	Track Fx Editor	Editor efecte pistă
+	Master Gain	Câștig general
+	Reset	Resetare
+	Band {n}	Banda {n}
+	Solo	Solo
+	Bypass	Ocolire
+	Thr	Prag
+	Ratio	Raport
+	Att	Atac
+	Rel	Elib.
+	Gain	Câștig
+	Output Gain	Câștig de ieșire
+	Limiter	Limitator
+	Link Channels	Legare canale
+	Limiter Threshold	Prag limitator
+	Limiter Release	Eliberare limitator
+	Auto Gate	Poartă automată
+	Threshold	Prag
+	Attack	Atac
+	Release	Eliberare
+	Hold	Menținere
+	Compressor	Compresor
+	Auto Makeup	Compensare automată
+	Makeup	Compensare
+	Expander	Expandor
+	Soft Clip	Limitare ușoară
+	(no sequences)	(nicio secvență)
+	(no clips)	(niciun clip)
+	Show Transport Controls	Afișare controale de transport
+	Loop	Buclă
+	Multi-Camera Audio Follows Video	Audio cu mai multe camere urmează imaginea
+	Multi-Camera Record	Înregistrare cu mai multe camere
+	Multi-Camera Selection Top Down	Selecție cu mai multe camere de sus în jos
+	Show Multi-Camera Preview Monitor	Afișare monitor de previzualizare cu mai multe camere
+	Auto-Adjust Multi-Camera Playback Quality	Ajustare automată a calității de redare cu mai multe camere
+	Transmit Multi-Camera View	Transmitere vizualizare cu mai multe camere
+	Multi-Camera Layout	Aspect cu mai multe camere
+	Automatic	Automat
+	Edit Cameras…	Editare camere…
+	Add Marker (M)	Adăugare marcaj (M)
+	Mark In (I)	Marcare intrare (I)
+	Mark Out (O)	Marcare ieșire (O)
+	Go to In (Shift+I)	Salt la punctul de intrare (Shift+I)
+	Step Back 1 Frame (Left)	Un cadru înapoi (Stânga)
+	Play-Stop Toggle (Space)	Redare/oprire (Spațiu)
+	Step Forward 1 Frame (Right)	Un cadru înainte (Dreapta)
+	Go to Out (Shift+O)	Salt la punctul de ieșire (Shift+O)
+	Insert (,)	Inserare (,)
+	Overwrite (.)	Suprascriere (.)
+	Export Frame (Shift+E)	Export cadru (Shift+E)
+	Lift (;)	Ridicare (;)
+	Extract (')	Extragere (')
+	Export Frame: use Export mode (M6)	Export cadru: folosiți modul Export (M6)
+	Button Editor	Editor de butoane
+	More transport controls	Mai multe controale de transport
+	Multi-Camera Record on	Înregistrare cu mai multe camere pornită
+	Multi-Camera Record off	Înregistrare cu mai multe camere oprită
+	{first} - Merged	{first} - îmbinat
+	{first} Multicam	{first} mai multe camere
+	In Points	Puncte de intrare
+	Out Points	Puncte de ieșire
+	Clip Marker	Marcaj de clip
+	Audio	Audio
+	Merge Clips	Îmbinare clipuri
+	Create Multi-Camera Source Sequence	Creare secvență sursă cu mai multe camere
+	Synchronize Clips	Sincronizare clipuri
+	Clip Name:	Nume clip:
+	Sequence Name:	Nume secvență:
+	{n} clip(s): {names}	{n} clip(uri): {names}
+	{n} clip(s) selected; the clip on the reference track stays put.	{n} clip(uri) selectat(e); clipul de pe pista de referință rămâne pe loc.
+	Synchronize Point	Punct de sincronizare
+	Ignore Hours	Ignorare ore
+	first marker	primul marcaj
+	Offset Audio by:	Decalare audio cu:
+	Offset:	Decalaj:
+	 frames	 cadre
+	Reference track:	Pistă de referință:
+	lowest (V1…)	cea mai de jos (V1…)
+	Remove Audio from AV Clip	Eliminare audio din clipul AV
+	Camera 1	Camera 1
+	All Cameras	Toate camerele
+	Switch Audio	Comutare audio
+	Camera Names	Nume camere
+	Clip Names	Nume clipuri
+	Enumerate Cameras	Numerotare camere
+	Camera Angle Metadata	Metadate unghi cameră
+	Move source clips to Processed Clips bin	Mutare clipuri sursă în coșul Clipuri procesate
+	Synchronized {n} clip group(s)	S-au sincronizat {n} grup(uri) de clipuri
+	Merged clip created	Clipul îmbinat a fost creat
+	Multi-camera source sequence with {n} camera(s)	Secvență sursă cu mai multe camere, cu {n} cameră(e)
+	No multi-camera clip at the playhead	Niciun clip cu mai multe camere la capul de redare
+	Camera {n} — {name}	Camera {n} — {name}
+	Page {page} of {pages}	Pagina {page} din {pages}
+	Previous page	Pagina anterioară
+	Next page	Pagina următoare
+	Multi-Camera Record On/Off (0)	Înregistrare cu mai multe camere pornit/oprit (0)
+	Record	Înregistrare
+	Edit Cameras	Editare camere
+	Cameras shown in the Multi-Camera view (uncheck to hide).	Camerele afișate în vizualizarea cu mai multe camere (debifați pentru a ascunde).
+	Recorded {n} multi-camera cut(s)	S-au înregistrat {n} tăietură(i) cu mai multe camere
+	Clamp Signal	Limitare semnal
+	Presets	Presetări
+	Parade ({kind})	Paradă ({kind})
+	Waveform ({kind})	Formă de undă ({kind})
+	Parade Type	Tip paradă
+	Waveform Type	Tip formă de undă
+	Vectorscope Targets	Ținte vectorscop
+	Colour Space	Spațiu de culoare
+	Brightness	Luminozitate
+	Signal Scale	Scară semnal
+	Histogram	Histogramă
+	Paste Attributes	Lipire atribute
+	Remove Attributes	Eliminare atribute
+	New Offline File	Fișier offline nou
+	Nested Sequence Name	Nume secvență imbricată
+	Make Subclip	Creare subclip
+	Edit Subclip	Editare subclip
+	Modify Clip: Audio Channels	Modificare clip: canale audio
+	Modify Clip: Timecode	Modificare clip: cod temporal
+	Frame Hold Options	Opțiuni cadru înghețat
+	Field Options	Opțiuni de câmp
+	Save Project	Salvare proiect
+	Motion	Mișcare
+	Opacity	Opacitate
+	Time Remapping	Remapare timp
+	Channel Volume	Volum canal
+	In Point	Punct de intrare
+	Out Point	Punct de ieșire
+	Playhead	Cap de redare
+	Source Timecode	Cod temporal sursă
+	Sequence Time	Timp secvență
+	Video Attributes	Atribute video
+	Audio Attributes	Atribute audio
+	No effects	Niciun efect
+	Scale Attribute Times	Scalare timpi atribute
+	File Name:	Nume fișier:
+	Tape Name:	Nume bandă:
+	Contains:	Conține:
+	Video	Video
+	Width:	Lățime:
+	Height:	Înălțime:
+	Frame Rate:	Rată de cadre:
+	Media Start:	Început media:
+	Subclip: {name}	Subclip: {name}
+	Start:	Început:
+	End:	Sfârșit:
+	Restrict Trims To Subclip Boundaries	Limitare ajustări la marginile subclipului
+	Convert to Master Clip	Conversie în clip principal
+	Clip Channel Format:	Format canale clip:
+	Number of Audio Clips:	Număr de clipuri audio:
+	Media Source Channels	Canale sursă media
+	Ch. {n}	Can. {n}
+	Clip {n}	Clipul {n}
+	Source channels the selected audio clips play:	Canalele sursă redate de clipurile audio selectate:
+	Set Timecode:	Setare cod temporal:
+	Use the file's timecode	Folosire cod temporal din fișier
+	Hold On	Menținere pe
+	Timecode:	Cod temporal:
+	Hold Filters	Menținere filtre
+	Reverse Field Dominance	Inversare dominanță câmpuri
+	Processing Options	Opțiuni de procesare
+	None	Niciunul
+	Always Deinterlace	Deîntrețesere permanentă
+	Flicker Removal	Eliminare pâlpâire
+	Save changes to “{project_name}” before closing?	Salvați modificările aduse proiectului „{project_name}” înainte de închidere?
+	Don't Save	Nu salvați
+	All media is online.	Toată media este online.
+	{name} (copy)	{name} (copie)
+	Offline	Offline
+	Missing	Lipsă
+	Link Media	Legare media
+	{n} clip(s) can't find their media. Locate them, search a folder, or leave them offline.	{n} clip(uri) nu își găsesc media. Localizați-o, căutați într-un dosar sau lăsați-le offline.
+	Clip Name	Nume clip
+	File Name	Nume fișier
+	File Path	Cale fișier
+	Status	Stare
+	Match file properties:	Potrivire proprietăți fișier:
+	File Extension	Extensie fișier
+	Clip ID (fingerprint)	ID clip (amprentă)
+	Duration	Durată
+	Media Start	Început media
+	Frame Size / Rate	Dimensiune / rată cadre
+	Align Timecode	Aliniere cod temporal
+	Relink others automatically	Reconectare automată a celorlalte
+	Search in:	Căutare în:
+	Browse…	Răsfoire…
+	A file dialog is already open	O fereastră de fișiere este deja deschisă
+	Exact name matches only	Doar potriviri exacte de nume
+	No candidates yet — Search a folder or Locate the file.	Niciun candidat încă — căutați într-un dosar sau localizați fișierul.
+	✔ same file	✔ același fișier
+	✔ matches	✔ se potrivește
+	✖ different file	✖ fișier diferit
+	Preview	Previzualizare
+	Offline All	Toate offline
+	Locate…	Localizare…
+	Linked {n} clip(s)	S-au legat {n} clip(uri)
+	Nothing found with that name.	Nu s-a găsit nimic cu acest nume.
+	Make Offline	Trecere în offline
+	Make {n} selected clip(s) offline. Their clips show the offline slate until you link them again.	Treceți offline {n} clip(uri) selectat(e). Clipurile lor afișează plăcuța offline până când le legați din nou.
+	Media files remain on disk	Fișierele media rămân pe disc
+	Media files are deleted	Fișierele media sunt șterse
+	Create Proxies	Creare proxy-uri
+	{n} clip(s) selected.	{n} clip(uri) selectat(e).
+	Format and size	Format și dimensiune
+	Destination	Destinație
+	Next to the original media, in a Proxies folder	Lângă media originală, într-un dosar Proxies
+	Proxies are made in the background and attached when done. Export always uses full-resolution media.	Proxy-urile se creează în fundal și se atașează la final. Exportul folosește întotdeauna media la rezoluție completă.
+	Creating {n} proxy file(s)…	Se creează {n} fișier(e) proxy…
+	Project Manager	Manager de proiect
+	Sequences	Secvențe
+	Resulting Project	Proiect rezultat
+	Collect Files and Copy to New Location	Colectare fișiere și copiere în locație nouă
+	Consolidate and Transcode	Consolidare și transcodare
+	Options	Opțiuni
+	Exclude Unused Clips	Excludere clipuri neutilizate
+	Include Handles:	Includere cadre de rezervă:
+	Include Proxies	Includere proxy-uri
+	Include Preview Files	Includere fișiere de previzualizare
+	Destination Path	Cale destinație
+	Disk space: original {original} · resulting {result} ({n} files)	Spațiu pe disc: original {original} · rezultat {result} ({n} fișiere)
+	Disk space: —	Spațiu pe disc: —
+	Calculate	Calculare
+	Project Manager: writing {path}	Manager de proiect: se scrie {path}
+	Timeline: (no sequences)	Cronologie: (nicio secvență)
+	Browse	Răsfoire
+	Select audio clips, then click a preset to apply it.	Selectați clipuri audio, apoi faceți clic pe o presetare pentru a o aplica.
+	{name} (user)	{name} (utilizator)
+	Select audio clips to edit them here	Selectați clipuri audio pentru a le edita aici
+	Multiple Clips Selected	Mai multe clipuri selectate
+	The selected clips have different audio types. Assign one type to edit them together.	Clipurile selectate au tipuri audio diferite. Atribuiți un singur tip pentru a le edita împreună.
+	Assign an audio type to the selection:	Atribuiți un tip audio selecției:
+	Clear Audio Type	Ștergere tip audio
+	Preset:	Presetare:
+	(Custom)	(Personalizat)
+	Preset name	Nume presetare
+	Reduce Noise	Reducere zgomot
+	Reduce Rumble	Reducere vibrații joase
+	DeHum	Eliminare brum
+	DeEss	Eliminare sibilante
+	Reduce Reverb	Reducere reverberație
+	Dynamics	Dinamică
+	EQ	EQ
+	Enhance Speech	Îmbunătățire vorbire
+	Low Tone	Ton grav
+	High Tone	Ton înalt
+	Mix	Mixaj
+	Reverb	Reverberație
+	Stereo Width	Lățime stereo
+	Remixing music to a target duration is not available yet. Trim the clip and add a crossfade instead.	Remixarea muzicii la o durată țintă nu este încă disponibilă. Scurtați clipul și adăugați în schimb o tranziție încrucișată.
+	Pan	Panoramare
+	Auto-Match	Potrivire automată
+	Not matched yet	Nepotrivit încă
+	Matches each of the {n} clips on its own.	Potrivește separat fiecare dintre cele {n} clipuri.
+	Duck against:	Atenuare în funcție de:
+	Untagged	Fără etichetă
+	Sensitivity	Sensibilitate
+	Reduce By	Reducere cu
+	Fades	Tranziții treptate
+	Generate Keyframes	Generare cadre cheie
+	Clip Volume	Volum clip
+	(no clip selected)	(niciun clip selectat)
+	Master · {name}	General · {name}
+	Add Color Grading to clip	Adăugare corecție de culoare creativă la clip
+	Input LUT	LUT de intrare
+	Color	Culoare
+	Temperature	Temperatură
+	Tint	Tentă
+	Saturation	Saturație
+	Exposure	Expunere
+	Contrast	Contrast
+	Highlights	Lumini
+	Shadows	Umbre
+	Whites	Albi
+	Blacks	Negri
+	HDR	HDR
+	HDR White	Alb HDR
+	HDR Specular	Speculare HDR
+	Look	Aspect creativ
+	Look LUT	LUT de aspect
+	Intensity	Intensitate
+	Adjustments	Ajustări
+	Faded Film	Film decolorat
+	Sharpen	Accentuare
+	Vibrance	Vivacitate
+	RGB Curves	Curbe RGB
+	HDR Range	Gamă HDR
+	Hue Saturation Curves	Curbe nuanță-saturație
+	Hue vs Sat	Nuanță vs. saturație
+	Hue vs Hue	Nuanță vs. nuanță
+	Hue vs Luma	Nuanță vs. luminanță
+	Luma vs Sat	Luminanță vs. saturație
+	Sat vs Sat	Saturație vs. saturație
+	Midtones	Tonuri medii
+	Key	Cheie
+	Hue	Nuanță cromatică
+	Hue Range	Interval de nuanță
+	Saturation Min	Saturație minimă
+	Luma Min	Luminanță minimă
+	Luma Max	Luminanță maximă
+	Soften	Atenuare
+	Show Mask	Afișare mască
+	Off	Dezactivat
+	Color/Gray	Culoare/gri
+	Color/Black	Culoare/negru
+	White/Black	Alb/negru
+	Refine	Rafinare
+	Denoise	Reducere zgomot
+	Blur	Estompare
+	Correction	Corecție
+	Hue Shift	Deplasare nuanță
+	Midpoint	Punct median
+	Roundness	Rotunjime
+	Feather	Margine estompată
+	LUT	LUT
+	Color Match	Potrivire culoare
+	Reference	Referință
+	Face Detection (protect skin tones)	Detectare fețe (protejează tonurile pielii)
+	Apply Match	Aplicare potrivire
+	Create ellipse mask	Creare mască elipsă
+	Create 4-point polygon mask	Creare mască poligon cu 4 puncte
+	Free draw bezier	Desen liber Bézier
+	Click in the Program monitor to place mask points (drag for curves); click the first point or press Enter to close	Faceți clic în monitorul de program pentru a plasa punctele măștii (trageți pentru curbe); faceți clic pe primul punct sau apăsați Enter pentru a închide
+	Delete Mask	Ștergere mască
+	Inverted	Inversată
+	Drag: move · Alt-click: smooth/corner · Cmd-click: delete	Tragere: mutare · Alt-clic: neted/colț · Cmd-clic: ștergere
+	Track selected mask backward	Urmărire mască selectată înapoi
+	Track selected mask backward 1 frame	Urmărire mască selectată înapoi cu 1 cadru
+	Track selected mask forward 1 frame	Urmărire mască selectată înainte cu 1 cadru
+	Track selected mask forward	Urmărire mască selectată înainte
+	Stop tracking	Oprire urmărire
+	Tracking method: {method}	Metodă de urmărire: {method}
+	Composite	Compozit
+	Comparison	Comparație
+	Video and Waveform	Video și formă de undă
+	System Default	Implicit sistem
+	Default location	Locație implicită
+	Font family	Familie de fonturi
+	Label Colors	Culori etichete
+	Decoded frames held for the monitors and thumbnails: {used} of {budget}.	Cadre decodate păstrate pentru monitoare și miniaturi: {used} din {budget}.
+	ADD Film keeps the rest of the RAM free for other applications.	ADD Film lasă restul memoriei RAM liber pentru alte aplicații.
+	not available in this session	indisponibil în această sesiune
+	Currently: {loc} — {files} file(s), {size}	În prezent: {loc} — {files} fișier(e), {size}
+	 ({ch} output channels)	 ({ch} canale de ieșire)
+	Programme left → device output {l}, right → device output {r}{dev}. Outputs beyond the device's channels fall back to 1 and 2.	Programul stânga → ieșirea dispozitivului {l}, dreapta → ieșirea dispozitivului {r}{dev}. Ieșirile peste numărul de canale al dispozitivului revin la 1 și 2.
+	Auto-saves go to: {dir}	Salvările automate merg în: {dir}
+	Recovery copy: {dir}	Copie de recuperare: {dir}
+	Last auto-save {a} · last recovery copy {j}	Ultima salvare automată {a} · ultima copie de recuperare {j}
+	Last auto-save {a}	Ultima salvare automată {a}
+	Last recovery copy {j}	Ultima copie de recuperare {j}
+	Remove Media Cache Files	Eliminare fișiere cache media
+	Deleted {n} file(s), {size}.	S-au șters {n} fișier(e), {size}.
+	Reset…	Resetare…
+	Source · {name}	Sursă · {name}
+	Reset Effect	Resetare efect
+	Reset Parameter	Resetare parametru
+	Save Preset…	Salvare presetare…
+	Custom Setup	Configurare personalizată
+	Edit…	Editare…
+	Show graphs	Afișare grafice
+	Toggle animation	Comutare animație
+	Eyedropper (pick a color from the Program monitor)	Pipetă (alegeți o culoare din monitorul de program)
+	Eyedropper: no picture to sample	Pipetă: nicio imagine de eșantionat
+	Add/Remove Keyframe	Adăugare/eliminare cadru cheie
+	Linear	Liniar
+	Bezier	Bézier
+	Auto Bezier	Bézier automat
+	Continuous Bezier	Bézier continuu
+	Ease In	Accelerare la intrare
+	Ease Out	Decelerare la ieșire
+	Select a clip to grade	Selectați un clip pentru corecție de culoare
+	Select a clip to see its properties	Selectați un clip pentru a-i vedea proprietățile
+	Anchor point	Punct de ancorare
+	Rotation	Rotație
+	Level	Nivel
+	Speed {n}%	Viteză {n}%
+	Value	Valoare
+	Velocity	Viteză de variație
+	Default	Implicit
+	Custom ({n} points)	Personalizat ({n} puncte)
+	Select a graphic clip, or use the Type tool (T) on the Program monitor	Selectați un clip grafic sau folosiți instrumentul Text (T) în monitorul de program
+	Create new graphic	Creare grafică nouă
+	New Text Layer	Strat de text nou
+	New Text	Text nou
+	New Rectangle	Dreptunghi nou
+	New Ellipse	Elipsă nouă
+	Delete Layer	Ștergere strat
+	Select a layer to edit its properties.	Selectați un strat pentru a-i edita proprietățile.
+	Align Left	Aliniere la stânga
+	Align Center Horizontally	Centrare pe orizontală
+	Align Right	Aliniere la dreapta
+	Align Top	Aliniere sus
+	Align Center Vertically	Centrare pe verticală
+	Align Bottom	Aliniere jos
+	Font	Font
+	Font Style	Stil font
+	Font Size	Dimensiune font
+	Alignment	Aliniere
+	Left Align Text	Aliniere text la stânga
+	Center Align Text	Centrare text
+	Right Align Text	Aliniere text la dreapta
+	Justify	Aliniere stânga-dreapta
+	Tracking	Spațiere caractere
+	Leading	Spațiere rânduri
+	Baseline Shift	Deplasare linie de bază
+	Text Box Width	Lățime casetă text
+	Style	Stil
+	Faux Bold	Aldin simulat
+	Faux Italic	Cursiv simulat
+	All Caps	Toate majuscule
+	Small Caps	Majuscule mici
+	Underline	Subliniat
+	Strikethrough	Tăiat
+	OpenType	OpenType
+	Kerning	Kerning
+	Ligatures	Ligaturi
+	Shape	Formă
+	Size	Dimensiune
+	Corner Radius	Rază colț
+	Polygon Sides	Laturi poligon
+	Fill	Umplere
+	Stroke	Contur
+	Stroke 2	Contur 2
+	Background	Fundal
+	   Opacity	   Opacitate
+	   Size	   Dimensiune
+	   Corner Radius	   Rază colț
+	Shadow	Umbră
+	   Angle	   Unghi
+	   Distance	   Distanță
+	   Blur	   Estompare
+	Search templates	Căutare șabloane
+	All Categories	Toate categoriile
+	Install…	Instalare…
+	Install Motion Graphics Template (.fcgt)	Instalare șablon de grafică animată (.fcgt)
+	No templates match.	Niciun șablon nu se potrivește.
+	{category} · My Template	{category} · Șablonul meu
+	Apply	Aplicare
+	Remove	Eliminare
+	{n} editable properties	{n} proprietăți editabile
+	   Template: {name}	   Șablon: {name}
+	Intro Duration	Durată introducere
+	Outro Duration	Durată încheiere
+	Roll	Derulare
+	Start Off Screen	Începe în afara ecranului
+	End Off Screen	Se termină în afara ecranului
+	Preroll	Înainte de derulare
+	Postroll	După derulare
+	Video Frame	Cadru video
+	Pin To	Fixare la
+	Pinned Edges	Margini fixate
+	ADD Film Graphics Template	Șablon grafic ADD Film
+	{n} Font	Font {n}
+	{n} Size	Dimensiune {n}
+	{n} Color	Culoare {n}
+	{n} Position	Poziție {n}
+	Show {n}	Afișare {n}
+	My Templates	Șabloanele mele
+	Export As Motion Graphics Template	Export ca șablon de grafică animată
+	Category:	Categorie:
+	Editable properties:	Proprietăți editabile:
+	Saved as an ADD Film graphics template (.fcgt) in your templates folder.	Salvat ca șablon grafic ADD Film (.fcgt) în dosarul de șabloane.
+	Exported graphics template to {path}	Șablonul grafic a fost exportat în {path}
+	Replace Fonts in Projects	Înlocuire fonturi în proiecte
+	Fonts used in the project:	Fonturi folosite în proiect:
+	{f} (missing)	{f} (lipsă)
+	Replace:	Înlocuire:
+	Replaced {n} font uses	S-au înlocuit {n} utilizări ale fontului
+	Show/Hide Effects and Sends	Afișare/ascundere efecte și trimiteri
+	Audio Track Mixer menu	Meniu mixer de piste audio
+	Show/Hide Tracks…	Afișare/ascundere piste…
+	Meter Input(s) Only	Doar indicatoare de intrare
+	Show/Hide Tracks	Afișare/ascundere piste
+	Show All	Afișare totală
+	Post-Fader	După fader
+	Remove Effect	Eliminare efect
+	Fill the slots above first	Completați mai întâi locurile de mai sus
+	pre 	pre 
+	Pre-Fader	Înainte de fader
+	Mute Send	Fără sunet pe trimitere
+	Remove Send	Eliminare trimitere
+	New Submix	Submixaj nou
+	Pan / balance (drag; double-click: centre)	Panoramare / balans (trageți; dublu clic: centru)
+	Solo safe	Protejat la solo
+	Enable track for recording	Activare pistă pentru înregistrare
+	Volume (drag; double-click: 0 dB)	Volum (trageți; dublu clic: 0 dB)
+	5.1 panner (drag the puck; double-click: front centre)	Panoramare 5.1 (trageți punctul; dublu clic: centru față)
+	Center	Centru
+	Go to In Point	Salt la punctul de intrare
+	Go to Out Point	Salt la punctul de ieșire
+	Play In to Out	Redare de la intrare la ieșire
+	Record (voice-over on the record-enabled track)	Înregistrare (voce pe pista activată pentru înregistrare)
+	Write keyframes	Scriere cadre cheie
+	Something went wrong while drawing the window. Your project is still open; save it to be safe.	Ceva nu a mers bine la desenarea ferestrei. Proiectul este încă deschis; salvați-l pentru siguranță.
+	Continue	Continuare
+	Go Back	Înapoi
+	Go Forward	Înainte
+	Up One Level	Un nivel mai sus
+	File Types Displayed	Tipuri de fișiere afișate
+	List View	Vizualizare listă
+	Thumbnail View	Vizualizare miniaturi
+	Ingest	Preluare
+	Open Ingest Settings	Deschidere setări de preluare
+	Import as Image Sequence	Import ca secvență de imagini
+	{sel} of {total} items selected	{sel} din {total} elemente selectate
+	{total} items	{total} elemente
+	Cannot open {dir}: {e}	Nu se poate deschide {dir}: {e}
+	Favorites	Favorite
+	Local Drives	Unități locale
+	Network	Rețea
+	Recent Directories	Dosare recente
+	  (none)	  (niciunul)
+	Remove from Favorites	Eliminare din favorite
+	Add to Favorites	Adăugare la favorite
+	Clear Recent Directories	Golire dosare recente
+	Open In Source Monitor	Deschidere în monitorul sursă
+	Reveal in Finder	Afișare în Finder
+	Edit Columns…	Editare coloane…
+	Hover Scrub	Parcurgere la trecerea mouse-ului
+	New Media Browser Panel	Panou nou de browser media
+	Create Folder For Imported Projects	Creare dosar pentru proiectele importate
+	Allow Duplicate Media During Project Import	Permitere media duplicată la importul proiectelor
+	Refresh	Reîmprospătare
+	Edit Columns	Editare coloane
+	Guides	Ghidaje
+	(no audio)	(fără audio)
+	Generating waveform…	Se generează forma de undă…
+	Reference  {tc}	Referință  {tc}
+	Set	Setare
+	Set the reference to the playhead	Setați referința la capul de redare
+	Reference: next frame	Referință: cadrul următor
+	Reference: previous frame	Referință: cadrul anterior
+	RGBA Channels	Canale RGBA
+	Add Guide	Adăugare ghidaj
+	Save Guides as Template	Salvare ghidaje ca șablon
+	Manage Guides	Gestionare ghidaje
+	Orientation:	Orientare:
+	Vertical	Verticală
+	Horizontal	Orizontală
+	Position:	Poziție:
+	No saved guide templates.	Niciun șablon de ghidaje salvat.
+	Project: {name}	Proiect: {name}
+	Bin: {name}	Coș: {name}
+	Up one level	Un nivel mai sus
+	Video Usage: {vu}  Audio Usage: {au}	Utilizare video: {vu}  Utilizare audio: {au}
+	Icon View	Vizualizare pictograme
+	Freeform View	Vizualizare liberă
+	Sort Icons	Sortare pictograme
+	Clear (Delete)	Golire (Delete)
+	New Item	Element nou
+	New Bin	Coș nou
+	Find	Căutare
+	Automate to Sequence	Automatizare către secvență
+	Select one clip (or a linked clip) in the Timeline, or one item in the Project panel, to rename	Selectați un clip (sau un clip legat) în cronologie sau un element în panoul Proiect pentru a-l redenumi
+	User Order	Ordinea utilizatorului
+	Descending	Descrescător
+	Refresh Project	Reîmprospătare proiect
+	Reveal Project in Finder…	Afișare proiect în Finder…
+	New Bin From Selection	Coș nou din selecție
+	New Search Bin	Coș de căutare nou
+	New Project Shortcut	Comandă rapidă nouă pentru proiect
+	List	Listă
+	Icon	Pictogramă
+	Freeform	Liber
+	Preview Area	Zonă de previzualizare
+	Thumbnails	Miniaturi
+	Thumbnails show effects applied	Miniaturile afișează efectele aplicate
+	Thumbnail controls for all pointing devices	Controale miniaturi pentru toate dispozitivele de indicare
+	Refresh Sort Order	Reîmprospătare ordine de sortare
+	Metadata Display…	Afișare metadate…
+	Save Current View Preset	Salvare presetare de vizualizare curentă
+	Restore View Preset	Restaurare presetare de vizualizare
+	Project View Preset {n}	Presetare de vizualizare proiect {n}
+	Freeform View Options…	Opțiuni vizualizare liberă…
+	Media missing	Media lipsă
+	Unreadable	Ilizibil
+	Open in Source Monitor	Deschidere în monitorul sursă
+	Open in Timeline	Deschidere în cronologie
+	New Sequence From Clip	Secvență nouă din clip
+	Set Poster Frame	Setare cadru reprezentativ
+	Proxy	Proxy
+	Open in Place	Deschidere pe loc
+	Open in New Tab	Deschidere în filă nouă
+	Open in New Window	Deschidere în fereastră nouă
+	{n} items	{n} elemente
+	Stack	Stivuire
+	Unstack	Desfacere stivă
+	Clip Size	Dimensiune clip
+	Larger	Mai mare
+	Smaller	Mai mic
+	Align to Grid	Aliniere la grilă
+	Reset to Grid	Resetare la grilă
+	Save Arrangement…	Salvare aranjament…
+	Restore Arrangement	Restaurare aranjament
+	Delete Arrangement	Ștergere aranjament
+	Drop media here to create sequence.	Plasați media aici pentru a crea o secvență.
+	Double-click a sequence in the Project panel to open it here.	Faceți dublu clic pe o secvență în panoul Proiect pentru a o deschide aici.
+	Open Demo Project	Deschidere proiect demonstrativ
+	Insert and overwrite sequences as nests or individual clips	Inserare și suprascriere a secvențelor ca imbricări sau clipuri individuale
+	Snap in Timeline (S)	Ancorare în cronologie (S)
+	Caption track options	Opțiuni pistă de subtitrări
+	Timeline Display Settings	Setări de afișare a cronologiei
+	Show Video Thumbnails	Afișare miniaturi video
+	Head	Început
+	Head and Tail	Început și sfârșit
+	Continuous	Continuu
+	Show Audio Waveform	Afișare formă de undă audio
+	Expand All Tracks	Extindere toate pistele
+	Minimize All Tracks	Minimizare toate pistele
+	Unrendered: should play back in real time	Nerandat: ar trebui să se redea în timp real
+	Unrendered: render to play back in real time	Nerandat: randați pentru redare în timp real
+	Rendered preview	Previzualizare randată
+	✓ Enable	✓ Activare
+	Unlink	Dezlegare
+	(Default)	(Implicit)
+	(RGB) Gamma	(RGB) Gama
+	(RGB) Input Black Level	(RGB) Nivel negru intrare
+	(RGB) Input White Level	(RGB) Nivel alb intrare
+	(RGB) Output Black Level	(RGB) Nivel negru ieșire
+	(RGB) Output White Level	(RGB) Nivel alb ieșire
+	+ Cmd	+ Cmd
+	+ Opt	+ Opt
+	10 Bit Black Point	Punct de negru 10 biți
+	10 Bit White Point	Punct de alb 10 biți
+	105mm Prime	Obiectiv fix 105 mm
+	29.97 fps Drop-Frame	29,97 fps cu omitere de cadre
+	29.97 fps Non Drop-Frame	29,97 fps fără omitere de cadre
+	35mm Prime	Obiectiv fix 35 mm
+	3D Roll	Rostogolire 3D
+	3D Rotate	Rotire 3D
+	3D Spin	Învârtire 3D
+	3D Spinback	Învârtire 3D inversă
+	4-Color Gradient	Gradient în 4 culori
+	5.1 Media	Media 5.1
+	5.1 Mixdown Type	Tip mixaj 5.1
+	50-300mm Zoom	Zoom 50-300 mm
+	59.94 fps Drop-Frame	59,94 fps cu omitere de cadre
+	59.94 fps Non Drop-Frame	59,94 fps fără omitere de cadre
+	ASC CDL	ASC CDL
+	Accessible color contrast	Contrast de culoare accesibil
+	Animate zoom, scrolling and menus	Animare zoom, derulare și meniuri
+	Action-Safe Margin	Margine de siguranță pentru acțiune
+	Active Monitor	Monitor activ
+	Add	Adăugare
+	Add tracks automatically when editing source clips onto the Timeline	Adăugare automată de piste la editarea clipurilor sursă în cronologie
+	Place files dropped onto the Timeline directly on the Timeline	Plasare directă în cronologie a fișierelor trase în cronologie
+	1 file	1 fișier
+	{n} files	{n} fișiere
+	Additional Scale	Scalare suplimentară
+	Additive Dissolve	Dizolvare aditivă
+	Additive Dissolve (Legacy)	Dizolvare aditivă (vechi)
+	Adjust	Ajustare
+	Advanced	Avansat
+	Aggressive	Agresiv
+	Align and Transform	Aliniere și transformare
+	All lines	Toate liniile
+	Allow Selection tool to choose Roll and Ripple trims without modifier key	Permite instrumentului Selecție să aleagă ajustări de tip Rulare și Ondulare fără tastă modificatoare
+	Allow current tool to change trim type of previously selected edit point	Permite instrumentului curent să schimbe tipul de ajustare al punctului de editare selectat anterior
+	Allow duplicate media during project import	Permite media duplicată la importul proiectelor
+	Alpha Adjust	Ajustare alfa
+	Alpha Blurriness	Estompare alfa
+	Alpha Channel	Canal alfa
+	Alpha Glow	Strălucire alfa
+	Always import embedded CEA-708 closed captions with wide aspect.	Importă întotdeauna subtitrările CEA-708 încorporate cu aspect lat.
+	Always override audio tags	Suprascriere întotdeauna a etichetelor audio
+	Ambience	Ambianță
+	Ambience Intensity	Intensitate ambianță
+	Ambience Light Color	Culoare lumină ambiantă
+	Amount of Noise	Cantitate de zgomot
+	Amount to Decolor	Cantitate de decolorare
+	Amount to Tint	Cantitate de tentă
+	Amplifier	Amplificator
+	Amplify	Amplificare
+	Amplitude	Amplitudine
+	Amplitude and Compression	Amplitudine și compresie
+	Analog	Analogic
+	Analog Delay	Întârziere analogică
+	Analyze all imported media to search for visuals or audio	Analizare toată media importată pentru căutarea de imagini sau sunete
+	Anamorphic	Anamorfic
+	Anchor	Ancoră
+	Anchor Point	Punct de ancorare
+	Angle	Unghi
+	Animation	Animație
+	Anti-aliasing Quality	Calitate anti-aliasing
+	Anti-flicker Filter	Filtru anti-pâlpâire
+	Antialiasing for Best Quality	Anti-aliasing pentru cea mai bună calitate
+	Asymmetry	Asimetrie
+	At Startup	La pornire
+	At playback end, return to beginning when restarting playback	La sfârșitul redării, revenire la început la repornirea redării
+	Attempt to force hardware to document sample rate	Încercare de a forța hardware-ul la rata de eșantionare a documentului
+	Audio Codec	Codec audio
+	Audio Duration	Durată audio
+	Audio Effects	Efecte audio
+	Audio Hardware	Hardware audio
+	Audio In Point	Punct de intrare audio
+	Audio Info	Informații audio
+	Audio Out Point	Punct de ieșire audio
+	Audio Samples	Eșantioane audio
+	Audio Time Units	Unități de timp audio
+	Audio Transition Default Duration	Durata implicită a tranziției audio
+	Audio Transitions	Tranziții audio
+	Audio Usage	Utilizare audio
+	Auto	Automat
+	Auto Align	Aliniere automată
+	Auto Reframe	Reîncadrare automată
+	Auto Save	Salvare automată
+	Auto Save also saves the current project(s)	Salvarea automată salvează și proiectul (proiectele) curent(e)
+	Auto-tag audio types in the timeline	Etichetare automată a tipurilor audio în cronologie
+	Auto-transcribe all imported clips	Transcriere automată a tuturor clipurilor importate
+	Auto-transcribe only clips in sequences	Transcriere automată doar a clipurilor din secvențe
+	Automatch Time	Timp de potrivire automată
+	Automatic Click Remover	Eliminare automată a clicurilor
+	Automatically Hide Dependent Clips	Ascundere automată a clipurilor dependente
+	Automatically Save Every	Salvare automată la fiecare
+	Automatically delete cache files older than	Ștergere automată a fișierelor cache mai vechi de
+	Automatically delete oldest cache files when cache exceeds	Ștergere automată a celor mai vechi fișiere cache când cache-ul depășește
+	Automatically refresh growing files	Reîmprospătare automată a fișierelor în creștere
+	Automatically resume playback for growing files in Source Monitor	Reluare automată a redării fișierelor în creștere în monitorul sursă
+	Automatically save projects	Salvare automată a proiectelor
+	Automatically transcribe clips	Transcriere automată a clipurilor
+	Automation Keyframe Optimization	Optimizare cadre cheie de automatizare
+	Background Color	Culoare fundal
+	Background Corner Radius	Rază colț fundal
+	Background Opacity	Opacitate fundal
+	Background Size	Dimensiune fundal
+	Background fill	Umplere fundal
+	Balance	Balans
+	Balanced Voice	Voce echilibrată
+	Band 1	Banda 1
+	Band 2	Banda 2
+	Band 3	Banda 3
+	Band 4	Banda 4
+	Band 5	Banda 5
+	Band Pass	Trece-bandă
+	Band Slide	Glisare în benzi
+	Band Stop	Oprește-bandă
+	Bandpass	Filtru trece-bandă
+	Barn Doors	Clapete de lumină
+	Basic	De bază
+	Basic 3D	3D de bază
+	Basic Correction	Corecție de bază
+	Bass	Bas
+	Behind	În spate
+	Bessel	Bessel
+	Bevel Alpha	Teșire alfa
+	Bevel join	Îmbinare teșită
+	Binauralizer - Ambisonics	Binauralizator - Ambisonics
+	Bins	Coșuri
+	Black	Negru
+	Black & White	Alb-negru
+	Black Input Level	Nivel de negru la intrare
+	Black and white	Alb-negru simplu
+	Black and white with crushed blacks and strong contrast	Alb-negru cu negri striviți și contrast puternic
+	Bleach Bypass	Ocolire albire
+	Bleach-bypass style: desaturated with hard contrast	Stil ocolire albire: desaturat, cu contrast dur
+	Blend	Amestecare
+	Blend Mode	Mod de amestecare
+	Blend With Original	Amestecare cu originalul
+	Blending Mode	Mod de îmbinare
+	Block Dissolve	Dizolvare în blocuri
+	Block Height	Înălțime bloc
+	Block Motion	Mișcare în blocuri
+	Block Size	Dimensiune bloc
+	Block Width	Lățime bloc
+	Blocks	Blocuri
+	Blue Blurriness	Estompare albastru
+	Blue Curve	Curbă albastru
+	Blue Offset	Decalaj albastru
+	Blue Power	Putere albastru
+	Blue Slope	Pantă albastru
+	Blue-Blue	Albastru-albastru
+	Blue-Const	Albastru-constantă
+	Blue-Green	Albastru-verde
+	Blue-Red	Albastru-roșu
+	Blur & Sharpen	Estompare și accentuare
+	Blur Amount	Cantitate de estompare
+	Blur Angle	Unghi de estompare
+	Blur Dimensions	Dimensiuni de estompare
+	Blur Dissolve	Dizolvare cu estompare
+	Blur Layer	Strat de estompare
+	Blur Length	Lungime estompare
+	Blurriness	Grad de estompare
+	Bokeh Blur	Estompare bokeh
+	Boost	Amplificare
+	Border	Bordură
+	Border Color	Culoare bordură
+	Border Width	Lățime bordură
+	Borders	Borduri
+	Bottom Center	Jos la centru
+	Bottom Left	Jos la stânga
+	Bottom Right	Jos la dreapta
+	Bounce	Ricoșeu
+	Branching	Ramificare
+	Bright	Strălucitor
+	Bright Air	Aer luminos
+	Bright Studio	Studio luminos
+	Brightness & Contrast	Luminozitate și contrast
+	British Stack	Stivă britanică
+	Brush Hardness	Duritate pensulă
+	Brush Opacity	Opacitate pensulă
+	Brush Position	Poziție pensulă
+	Brush Size	Dimensiune pensulă
+	Brush Spacing (secs)	Spațiere pensulă (s)
+	Brush Strokes	Tușe de pensulă
+	Bubbles	Bule
+	Bulge	Bombare
+	Bulge Smoother	Netezire bombare
+	Bump Height	Înălțime relief
+	Burn Alpha	Ardere alfa
+	Burn Chroma	Ardere crominanță
+	Burn Color	Ardere culoare
+	Butt cap	Capăt drept
+	Butterworth	Butterworth
+	CEA-608	CEA-608
+	CEA-708	CEA-708
+	Cache analysis results for re-use	Păstrare în cache a rezultatelor analizei pentru reutilizare
+	Camera Angle	Unghi cameră
+	Camera Blur	Estompare cameră
+	Camera Shake	Tremurat cameră
+	Capitalisation	Majuscule
+	Cathedral	Catedrală
+	Cell Pattern	Model celular
+	Center Channel Pan	Panoramare canal central
+	Center Gradient	Gradient central
+	Center Input	Intrare centru
+	Center Out	Ieșire din centru
+	Center Point (Latitude)	Punct central (latitudine)
+	Center Point (Longitude)	Punct central (longitudine)
+	Center Split	Divizare din centru
+	Center of Sphere	Centrul sferei
+	Cents	Cenți
+	Change to Color	Schimbare în culoare
+	Changes are copied in the background a moment after each edit. If ADD Film quits unexpectedly, they are offered the next time it starts.	Modificările sunt copiate în fundal la scurt timp după fiecare editare. Dacă ADD Film se închide neașteptat, vi le oferă la următoarea pornire.
+	Channel	Canal
+	Channel Blur	Estompare canal
+	Channel Mix	Mixaj canale
+	Channel Mixer	Mixer de canale
+	Chaos	Haos
+	Chebyshev	Cebîșev
+	Checker Wipe	Baleiaj în tablă de șah
+	Checkerboard	Tablă de șah
+	Chinese	Chineză
+	Choke	Strângere
+	Chorus	Cor
+	Chorus/Flanger	Cor/Flanger
+	Chroma	Crominanță
+	Chroma Leak	Scurgere crominanță
+	Chromatic Aberration (Blue)	Aberație cromatică (albastru)
+	Chromatic Aberration (Green)	Aberație cromatică (verde)
+	Chromatic Aberration (Red)	Aberație cromatică (roșu)
+	Cineon Converter	Convertor Cineon
+	Circle	Cerc
+	Clarity	Claritate
+	Clean Combo	Combinație curată
+	Clean Up Noisy Dialogue	Curățare dialog zgomotos
+	Clear Muddiness	Eliminare sunet înfundat
+	Client	Client
+	Clip	Clip
+	Clip Level	Nivel clip
+	Clipping	Limitare
+	Clock Wipe	Baleiaj tip ceas
+	Clock Wipe (Legacy)	Baleiaj tip ceas (vechi)
+	Clockwise	În sensul acelor de ceasornic
+	Clone	Clonare
+	Closed Captions	Subtitrări închise
+	Color & Alpha	Culoare și alfa
+	Color 1	Culoarea 1
+	Color 2	Culoarea 2
+	Color 3	Culoarea 3
+	Color 4	Culoarea 4
+	Color Balance	Echilibru de culoare
+	Color Burn	Ardere culoare intensă
+	Color Channel	Canal de culoare
+	Color Correction	Corecție de culoare
+	Color Distortion	Distorsiune de culoare
+	Color Dodge	Evitare culoare
+	Color Emboss	Relief color
+	Color Key	Cheie de culoare
+	Color Pass	Păstrare culoare
+	Color Replace	Înlocuire culoare
+	Color Space	Spațiu de culoare
+	Color Theme	Temă de culori
+	Color To Leave	Culoare de păstrat
+	Color Tolerance	Toleranță culoare
+	Color Wheels & Match	Roți de culoare și potrivire
+	Colorize	Colorare
+	Columns	Coloane
+	Comment	Comentariu
+	Complexity	Complexitate
+	Composite In Back	Compunere în spate
+	Composite In Front	Compunere în față
+	Composite Using	Compunere folosind
+	Composite on Original	Compunere peste original
+	Compound Blur	Estompare compusă
+	Compression Before Clipping	Compresie înainte de limitare
+	Constant Gain	Câștig constant
+	Constant Power	Putere constantă
+	Conversion Type	Tip de conversie
+	Convolution Reverb	Reverberație prin convoluție
+	Cool Blue	Albastru rece
+	Cool, desaturated and punchy	Rece, desaturat și pregnant
+	Core Width	Lățime miez
+	Corner	Colț
+	Corner Pin	Fixare colțuri
+	Count	Număr
+	Counter-clockwise	În sens invers acelor de ceasornic
+	Crash Recovery	Recuperare după blocare
+	Crawl Left	Defilare spre stânga
+	Crawl Right	Defilare spre dreapta
+	Create folder for imported projects	Creare dosar pentru proiectele importate
+	Creative	Creativ
+	Crop	Decupare margini
+	Crop Less <-> Smooth More	Decupare mai puțin <-> netezire mai mult
+	Cross Displacement	Deplasare încrucișată
+	Cross Dissolve	Dizolvare încrucișată
+	Cross Dissolve (Legacy)	Dizolvare încrucișată (vechi)
+	Cross Zoom	Zoom încrucișat
+	Cross Zoom (Legacy)	Zoom încrucișat (vechi)
+	Crossfade	Tranziție încrucișată
+	Crossovers	Frecvențe de separare
+	Crystallize	Cristalizare
+	Crystals	Cristale
+	Cube Spin	Rotire cub
+	Curl Radius	Rază de îndoire
+	Current Time	Timp curent
+	Cursor	Cursor
+	Curvature	Curbură
+	Curve	Curbă
+	Curves	Curbe
+	Custom	Personalizat
+	Custom Color	Culoare personalizată
+	Cutoff	Frecvență de tăiere
+	Cyan-teal shadows and warm highlights with a little more contrast	Umbre cyan-turcoaz și lumini calde, cu ceva mai mult contrast
+	Cycle (in Revolutions)	Ciclu (în rotații)
+	Cycle Evolution	Evoluție ciclică
+	Damping	Amortizare
+	Damping HF	Amortizare HF
+	Damping LF	Amortizare LF
+	Dark	Întunecat
+	Darken	Întunecare
+	Darker Color	Culoare mai întunecată
+	Date Created	Data creării
+	Date Modified	Data modificării
+	Day for night: darker, cooler and less saturated	Noapte americană: mai întunecat, mai rece și mai puțin saturat
+	DeEsser	Eliminator de sibilante
+	DeHummer	Eliminator de brum
+	DeNoise	Reducere zgomot audio
+	DeReverb	Reducere reverberație audio
+	Decay	Descreștere
+	Decay Time (RT60)	Timp de atenuare (RT60)
+	Default Audio Tracks	Piste audio implicite
+	Default Emoji font	Font emoji implicit
+	Default Media Scaling	Scalare implicită a media
+	Default Output	Ieșire implicită
+	Default closed caption font	Font implicit pentru subtitrări închise
+	Default language	Limbă implicită
+	Default paragraph direction	Direcție implicită a paragrafului
+	Default subtitle and text font	Font implicit pentru subtitrări și text
+	Delay	Întârziere
+	Delay 1	Întârziere 1
+	Delay 2	Întârziere 2
+	Delay 3	Întârziere 3
+	Delay 4	Întârziere 4
+	Delay and Echo	Întârziere și ecou
+	Delete files older than	Ștergere fișiere mai vechi de
+	Delete oldest files when the cache exceeds	Ștergere cele mai vechi fișiere când cache-ul depășește
+	Delete…	Ștergere…
+	Depth	Adâncime
+	Desaturate	Desaturare
+	Description	Descriere
+	Detail Amplitude	Amplitudine detalii
+	Detail Level	Nivel detalii
+	Detailed Analysis	Analiză detaliată
+	Device Class	Clasă dispozitiv
+	Dialogue	Dialog
+	Diamond	Romb
+	Difference	Diferență
+	Dimensions	Dimensiuni
+	Dimmed	Estompat
+	Dip to Black	Trecere prin negru
+	Dip to Black (Legacy)	Trecere prin negru (vechi)
+	Dip to Color	Trecere prin culoare
+	Dip to White	Trecere prin alb
+	Dip to White (Legacy)	Trecere prin alb (vechi)
+	Direction	Direcție
+	Directional	Direcțional
+	Directional Blur	Estompare direcțională
+	Directional Blur (Legacy)	Estompare direcțională (vechi)
+	Disable video output when in the background	Dezactivare ieșire video când aplicația este în fundal
+	Disperse	Dispersare
+	Displacement	Deplasare
+	Display Color Management	Gestionarea culorilor afișajului
+	Display Color Settings	Setări de culoare ale afișajului
+	Display out of sync indicators for unlinked clips	Afișare indicatori de desincronizare pentru clipurile nelegate
+	Dissolve	Dizolvare
+	Dissolve Blocks	Dizolvare blocuri
+	Distance	Distanță
+	Distance to Image	Distanță până la imagine
+	Distort	Distorsionare
+	Distortion	Distorsiune
+	Distortion Complexity	Complexitate distorsiune
+	Distortion Rate	Rată distorsiune
+	Distortion Type	Tip distorsiune
+	Divide	Împărțire
+	Do not delete cache files automatically	Nu se șterg automat fișierele cache
+	Don't label speakers	Fără etichetarea vorbitorilor
+	Double-click	Dublu clic
+	Draft decoding at reduced playback resolution (H.264: faster, some frames less filtered)	Decodare rapidă la rezoluție redusă de redare (H.264: mai rapid, unele cadre mai puțin filtrate)
+	Drive	Saturare
+	Drop Shadow	Umbră aruncată
+	Dry	Sec
+	Dry Out	Ieșire seacă
+	Dry Up a Roomy Voice	Uscare voce cu ecou de cameră
+	Duck Deep Under Dialogue	Atenuare puternică sub dialog
+	Duck Under Dialogue	Atenuare sub dialog
+	Duck Under Voice and Effects	Atenuare sub voce și efecte
+	Ducking	Atenuare automată
+	Dutch	Olandeză
+	Dynamic Link	Legătură dinamică
+	Dynamics Processing	Procesare dinamică
+	Early Reflections	Reflexii timpurii
+	Earthquake	Cutremur
+	Ease In and Out	Accelerare și decelerare
+	Easing	Netezire mișcare
+	Echo	Ecou
+	Echo Glow	Strălucire ecou
+	Echo Operator	Operator ecou
+	Echo Time (seconds)	Timp ecou (secunde)
+	Echoes	Ecouri
+	Edge Color	Culoare margine
+	Edge Feather	Estompare margine
+	Edge Glow	Strălucire margine
+	Edge Sharpness	Claritate margine
+	Edge Softness	Moliciune margine
+	Edge Thickness	Grosime margine
+	Edge Thin	Subțiere margine
+	Edge Threshold	Prag margine
+	Edge Type	Tip margine
+	Edge Width	Lățime margine
+	Elliptical	Eliptic
+	Emboss	Relief
+	Enable HSL Secondary	Activare corecție secundară HSL
+	Enable External Video Output	Activare ieșire video externă
+	Enable ProRes hardware accelerated encoding, if available	Activare codare ProRes accelerată hardware, dacă este disponibilă
+	Enable clip and XMP metadata linking	Activare legare metadate clip și XMP
+	Enable developer mode	Activare mod dezvoltator
+	Enable hardware accelerated decoding (requires restart)	Activare decodare accelerată hardware (necesită repornire)
+	Enable language auto-detection	Activare detectare automată a limbii
+	Enable proxies	Activare proxy-uri
+	End Color	Culoare finală
+	End Point	Punct final
+	End of Ramp	Sfârșit rampă
+	Error	Eroare
+	Evolution	Evoluție
+	Evolution Options	Opțiuni evoluție
+	Exciter Amount	Cantitate excitator
+	Exciter Mode	Mod excitator
+	Exclusion	Excludere
+	Exponential Fade	Tranziție treptată exponențială
+	Extended Dynamic Range Monitoring	Monitorizare cu gamă dinamică extinsă
+	FFT Filter	Filtru FFT
+	Fade	Tranziție treptată
+	Fade Out	Dispariție treptată
+	Faded Matte	Mat decolorat
+	Falloff	Atenuare progresivă
+	Far Away	Departe
+	Fast	Rapid
+	Faster Motion	Mișcare mai rapidă
+	Feedback	Reacție
+	Feedback 1	Reacție 1
+	Feedback 2	Reacție 2
+	Feedback 3	Reacție 3
+	Feedback 4	Reacție 4
+	Feet + Frames 16mm	Picioare + cadre 16 mm
+	Feet + Frames 35mm	Picioare + cadre 35 mm
+	Female	Feminin
+	File Size	Dimensiune fișier
+	Fill Background	Umplere fundal
+	Fill Color	Culoare umplere
+	Fill Left with Right	Umplere stânga cu dreapta
+	Fill Point	Punct de umplere
+	Fill Right with Left	Umplere dreapta cu stânga
+	Fill Selector	Selector umplere
+	Film Dissolve	Dizolvare film
+	Film Dissolve (Legacy)	Dizolvare film (vechi)
+	Film Roll	Rolă de film
+	Filter	Filtru
+	Filter Frequency	Frecvență filtru
+	Filter Resonance	Rezonanță filtru
+	Filter and EQ	Filtru și EQ
+	Final Delay	Întârziere finală
+	Find Edges	Găsire margini
+	Flanger	Flanger
+	Flare	Reflexie de lumină
+	Flare Brightness	Luminozitate reflexie
+	Flare Center	Centru reflexie
+	Flare Color	Culoare reflexie
+	Flash	Bliț
+	Flicker	Pâlpâire
+	Flickers	Pâlpâiri
+	Flip Motion	Mișcare de răsturnare
+	Flip Over	Răsturnare
+	Float	Plutire
+	Focus	Focalizare
+	Focus Blur	Estompare de focalizare
+	Focus Point	Punct de focalizare
+	Focus Shape	Formă focalizare
+	Focus Size	Dimensiune focalizare
+	Fold Motion	Mișcare de pliere
+	Foldback	Retur monitor
+	For color management parameters, go to the Settings tab in the Color Grading panel.	Pentru parametrii de gestionare a culorilor, accesați fila Setări din panoul Corecție de culoare creativă.
+	Format	Format
+	Four Scopes (RGB, 8 bit)	Patru osciloscoape (RGB, 8 biți)
+	Four Scopes (YUV, float, no clamp)	Patru osciloscoape (YUV, virgulă mobilă, fără limitare)
+	Fractal Influence	Influență fractală
+	Fractal Type	Tip fractal
+	Frame	Cadru
+	Frame Color	Culoare cadru
+	Frame Count	Număr de cadre
+	Frame Layout	Aspect cadru
+	Frame Rate	Rată de cadre
+	Frame Width	Lățime cadru
+	Frame cache for monitors and thumbnails	Cache de cadre pentru monitoare și miniaturi
+	Frames	Cadre
+	Framing	Încadrare
+	French	Franceză
+	Frequency	Frecvență
+	From	De la
+	From East	Dinspre est
+	From North	Dinspre nord
+	From South	Dinspre sud
+	From West	Dinspre vest
+	From the Left	Din stânga
+	From the Right	Din dreapta
+	Front + LFE	Față + LFE
+	Front + Rear	Față + spate
+	Front + Rear + LFE	Față + spate + LFE
+	Front Only	Doar față
+	Fuzz	Distorsiune fuzz
+	GB	GB
+	Gamma	Gama
+	Gamma Correction	Corecție gama
+	Gamut Warning	Avertizare gamă de culori
+	Gamut Warning Color	Culoare avertizare gamă de culori
+	Gap	Spațiu gol
+	Gap Color	Culoare spațiu gol
+	Gaussian Blur	Estompare gaussiană
+	Gaussian Blur (Legacy)	Estompare gaussiană (vechi)
+	General	General
+	Generate	Generare
+	Generate Timecode	Generare cod temporal
+	Generate waveforms and conform audio using multithreading	Generare forme de undă și conformare audio cu fire de execuție multiple
+	Generate waveforms automatically during import	Generare automată a formelor de undă la import
+	German	Germană
+	Ghosts	Fantome
+	Glass	Sticlă
+	Glint	Sclipire
+	Glitch	Eroare vizuală
+	Glow	Strălucire
+	Glow Brightness	Luminozitate strălucire
+	Glow Color	Culoare strălucire
+	Glow Only	Doar strălucire
+	Glow Radius	Rază strălucire
+	Glow Saturation	Saturație strălucire
+	Glow Width	Lățime strălucire
+	Golden Hour	Ora de aur
+	Good	Bun
+	Gradient	Gradient
+	Gradient End	Sfârșit gradient
+	Gradient Layer	Strat de gradient
+	Gradient Placement	Plasare gradient
+	Gradient Scatter	Dispersie gradient
+	Gradient Shape	Formă gradient
+	Gradient Start	Început gradient
+	Gradient Wipe	Baleiaj în gradient
+	Gradient Wipe (Legacy)	Baleiaj în gradient (vechi)
+	Grain Size	Dimensiune granulație
+	Graphic Equalizer (10 Bands)	Egalizator grafic (10 benzi)
+	Graphic Equalizer (20 Bands)	Egalizator grafic (20 de benzi)
+	Graphic Equalizer (30 Bands)	Egalizator grafic (30 de benzi)
+	Graphics	Grafică
+	Green Blurriness	Estompare verde
+	Green Curve	Curbă verde
+	Green Offset	Decalaj verde
+	Green Power	Putere verde
+	Green Slope	Pantă verde
+	Green-Blue	Verde-albastru
+	Green-Const	Verde-constantă
+	Green-Green	Verde-verde
+	Green-Red	Verde-roșu
+	Grid	Grilă
+	Grow	Creștere
+	Growing Files	Fișiere în creștere
+	Grunge	Murdărie
+	Grunge & Distort	Murdărie și distorsiune
+	GuitarSuite	GuitarSuite
+	HDR Graphics White (Nits)	Alb grafică HDR (niți)
+	HLS Vectorscope + Histogram	Vectorscop HLS + histogramă
+	HSL Secondary	Corecție secundară HSL
+	Hard	Dur
+	Hard Clip	Limitare dură
+	Hard Light	Lumină dură
+	Hard Limiter	Limitator dur
+	Hard Mix	Amestec dur
+	Hardware decoding	Decodare hardware
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and ADD Film's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Decodare hardware: modul Automat folosește decodorul video al sistemului (VideoToolbox pe macOS, Media Foundation pe Windows, VA-API sau NVDEC pentru H.264 și HEVC pe Linux) pentru fluxurile pe care le acceptă și decodorul propriu al ADD Film pentru restul sau dacă hardware-ul eșuează. Media deja deschisă își păstrează decodorul până la redeschidere.
+	Head Size	Dimensiune cap
+	Heart	Inimă
+	Height	Înălțime
+	Hexagon	Hexagon
+	Hide Back Face	Ascundere față spate
+	Hide ADD Film	Ascundere ADD Film
+	Hide Others	Ascundere celelalte
+	High	Înalt
+	High Cutoff	Tăiere superioară
+	High Frequency Cut	Tăiere frecvențe înalte
+	High Frequency Damping	Amortizare frecvențe înalte
+	High Pass	Trece-sus
+	High Shelf	Raft înalt
+	High Shelf Gain	Câștig raft înalt
+	High contrast with held highlights and deep shadows	Contrast ridicat, cu lumini păstrate și umbre adânci
+	Highlight	Lumină
+	Highlight Blue Balance	Echilibru albastru în lumini
+	Highlight Brightness	Luminozitate lumini
+	Highlight Color	Culoare lumini
+	Highlight Green Balance	Echilibru verde în lumini
+	Highlight Red Balance	Echilibru roșu în lumini
+	Highlight Rolloff	Atenuare lumini
+	Highlight Threshold	Prag lumini
+	Highlight Tint	Tentă lumini
+	Highlights Lightness	Claritate lumini
+	Highpass	Filtru trece-sus
+	Hindi	Hindi
+	Hindi digits	Cifre hindi
+	Horizontal 16:9	Orizontal 16:9
+	Horizontal Alignment	Aliniere orizontală
+	Horizontal Blocks	Blocuri orizontale
+	Horizontal Decentering	Descentrare orizontală
+	Horizontal Displacement	Deplasare orizontală
+	Horizontal Flip	Oglindire orizontală
+	Horizontal Margin	Margine orizontală
+	Horizontal and Vertical	Orizontal și vertical
+	Hue Center	Centru nuanță
+	Hue Tolerance	Toleranță nuanță
+	I/O Buffer Size	Dimensiune buffer I/O
+	Ignore Alpha	Ignorare alfa
+	Image Control	Control imagine
+	Immersive Video	Video imersiv
+	Import numbered stills as image sequences	Import imagini numerotate ca secvențe de imagini
+	Impulse	Impuls
+	In a Room	Într-o cameră
+	In the Media Cache	În cache-ul media
+	In the project	În proiect
+	In/Out Duration	Durată intrare/ieșire
+	Include captions on import	Includere subtitrări la import
+	Incoming	Intrare
+	Indeterminate Media Timebase	Bază de timp media nedeterminată
+	Initial Delay	Întârziere inițială
+	Inner	Interior
+	Inner Radius	Rază interioară
+	Input Boost	Amplificare intrare
+	Inset	Inserție
+	Inside	Înăuntru
+	Inside Color	Culoare interioară
+	Inter	Inter
+	Interior Room Tone	Ton ambiental de interior
+	Internal Black Point	Punct de negru intern
+	Internal White Point	Punct de alb intern
+	Interpolation	Interpolare
+	Intersect	Intersecție
+	Inverse Falloff	Atenuare inversă
+	Invert	Inversare
+	Invert Alpha	Inversare alfa
+	Invert Blur	Inversare estompare
+	Invert Fill	Inversare umplere
+	Invert Gradient	Inversare gradient
+	Invert Left	Inversare stânga
+	Invert Right	Inversare dreapta
+	Iris	Iris
+	Iris Box	Iris pătrat
+	Iris Cross	Iris cruce
+	Iris Diamond	Iris romb
+	Iris Radius	Rază iris
+	Iris Rotation	Rotație iris
+	Iris Round	Iris rotund
+	Iris Shape	Formă iris
+	Italian	Italiană
+	Japanese	Japoneză
+	JetBrains Mono	JetBrains Mono
+	Join Through Edits	Unire tăieturi fără efect
+	Ripple Trim In	Ajustare cu ondulare la intrare
+	Ripple Trim Out	Ajustare cu ondulare la ieșire
+	Roll Edit	Editare prin rulare
+	Trim In	Ajustare intrare
+	Trim Out	Ajustare ieșire
+	Kaleidoscope	Caleidoscop
+	Keep a recovery copy of unsaved changes	Păstrare copie de recuperare a modificărilor nesalvate
+	Key Color	Culoare cheie
+	Keying	Decupare prin cheie
+	Korean	Coreeană
+	Label Defaults	Etichete implicite
+	Label speakers	Etichetare vorbitori
+	Labels	Etichete
+	Large Hall	Sală mare
+	Large Trim Offset	Decalaj mare de ajustare
+	Large Volume Adjustment	Ajustare mare a volumului
+	Latch	Blocare
+	Layer Name	Nume strat
+	Layers	Straturi
+	Leave Color	Păstrare culoare
+	Left - Left	Stânga - stânga
+	Left - Right	Stânga - dreapta
+	Left channel to device output	Canalul stâng către ieșirea dispozitivului
+	Left to Right	De la stânga la dreapta
+	Left to right	de la stânga la dreapta
+	Legacy	Vechi
+	Length	Lungime
+	Lens Blur	Estompare obiectiv
+	Lens Distortion	Distorsiune obiectiv
+	Lens Flare	Reflexie obiectiv
+	Lens Type	Tip obiectiv
+	Level 1	Nivelul 1
+	Level 2	Nivelul 2
+	Level 3	Nivelul 3
+	Level 4	Nivelul 4
+	Levels	Niveluri
+	Lifted blacks, softer contrast, muted colour	Negri ridicați, contrast mai blând, culori stinse
+	Light 1	Lumina 1
+	Light 2	Lumina 2
+	Light 3	Lumina 3
+	Light 4	Lumina 4
+	Light 5	Lumina 5
+	Light Angle	Unghi lumină
+	Light Color	Culoare lumină
+	Light Intensity	Intensitate lumină
+	Light Leak	Infiltrare de lumină
+	Light Leaks	Infiltrări de lumină
+	Light Sweep	Baleiaj de lumină
+	Light Type	Tip lumină
+	Lighten	Luminare
+	Lighter Color	Culoare mai deschisă
+	Lighting Effects	Efecte de iluminare
+	Lightning	Fulger
+	Lights & Blurs	Lumini și estompări
+	Lights & Glows	Lumini și străluciri
+	Line Thickness	Grosime linie
+	Linear Burn	Ardere liniară
+	Linear Dodge (Add)	Evitare liniară (adunare)
+	Linear Light	Lumină liniară
+	Linear Ramp	Rampă liniară
+	Linear Wipe	Baleiaj liniar
+	Linear Wipe (Legacy)	Baleiaj liniar (vechi)
+	Linear keyframe thinning	Rărire liniară a cadrelor cheie
+	Linear to Log	Liniar în log
+	Liquid Distortion	Distorsiune lichidă
+	Local Projects	Proiecte locale
+	Location	Locație
+	Log Note	Notă de jurnal
+	Log to Linear	Log în liniar
+	Log to Log	Log în log
+	Logo Cutout	Decupare logo
+	Long Shadow	Umbră lungă
+	Look-Ahead Time	Timp de anticipare
+	Loudness	Intensitate sonoră
+	Loudness Maximizer	Maximizator de intensitate sonoră
+	Loudness Meter	Indicator de intensitate sonoră
+	Louver	Jaluzele
+	Low	Jos
+	Low Frequency Cut	Tăiere frecvențe joase
+	Low Pass	Trece-jos
+	Low Shelf	Raft jos
+	Low Shelf Gain	Câștig raft jos
+	Lower Left	Stânga jos
+	Lower Right	Dreapta jos
+	Lowpass	Filtru trece-jos
+	Luma	Luminanță
+	Luma Curve	Curbă luminanță
+	Luma Fade	Tranziție treptată după luminanță
+	Luma Key	Cheie de luminanță
+	Luma Source	Sursă luminanță
+	Luma and Chroma	Luminanță și crominanță
+	Color Grading Presets	Presetări de corecție de culoare creativă
+	Luminance	Luminanță (valoare)
+	Luminance Threshold	Prag luminanță
+	Luminosity	Luminozitate (amestec)
+	MB	MB
+	Magenta	Magenta
+	Magnify	Lupă
+	Magnify (Legacy)	Lupă (vechi)
+	Maintain pitch while shuttling	Păstrare înălțime ton la derulare rapidă
+	Major Radius	Rază mare
+	Male	Masculin
+	Mango	Mango
+	Map Black To	Mapare negru la
+	Map White To	Mapare alb la
+	Maps full-range levels into 16–235 (video range) with a luma curve	Mapează nivelurile din gama completă în 16–235 (gama video) cu o curbă de luminanță
+	Mask Only	Doar mască
+	Master Amplitude	Amplitudine generală
+	Mastering	Masterizare
+	Match frame sets in point	Cadrul corespondent setează punctul de intrare
+	Matte	Mat
+	Matte Alpha	Alfa mat
+	Matte Cleanup	Curățare mat
+	Matte Generation	Generare mat
+	Matte Luma	Luminanță mat
+	Maximum	Maxim
+	Maximum Amplitude	Amplitudine maximă
+	Maximum Block Size	Dimensiune maximă bloc
+	Maximum Blur	Estompare maximă
+	Maximum Project Versions	Număr maxim de versiuni ale proiectului
+	Maximum Reduction	Reducere maximă
+	Maximum Scale	Scalare maximă
+	Media	Media
+	Media Analysis	Analiză media
+	Media Analysis & Transcription	Analiză media și transcriere
+	Media Cache	Cache media
+	Media Cache Database	Baza de date cache media
+	Media Cache Files	Fișiere cache media
+	Media Cache Management	Gestionare cache media
+	Media Duration	Durată media
+	Media End	Sfârșit media
+	Media Time	Timp media
+	Media Timecode	Cod temporal media
+	Media Type	Tip media
+	Media analysis and transcriptions will be cached in the Media Cache folder. Reanalysis won't be required if the media is imported into another project on this computer.	Analizele media și transcrierile vor fi păstrate în dosarul cache media. Nu va fi necesară o nouă analiză dacă media este importată în alt proiect pe acest computer.
+	Median	Median
+	Medium Room	Cameră medie
+	Memory	Memorie
+	Metadata & Timecode Burn-in	Inscripționare metadate și cod temporal
+	Method	Metodă
+	Metrics Kerning	Kerning metric
+	Mid	Mediu
+	Mid Point	Punct de mijloc
+	Midtone Blue Balance	Echilibru albastru în tonurile medii
+	Midtone Green Balance	Echilibru verde în tonurile medii
+	Midtone Red Balance	Echilibru roșu în tonurile medii
+	Midtones Lightness	Claritate tonuri medii
+	Minimum	Minim
+	Minimum time	Timp minim
+	Minimum time interval thinning	Rărire după interval minim de timp
+	Minor Radius	Rază mică
+	Mirror	Oglindă
+	Mirror Alternate	Oglindire alternativă
+	Missing font replacement	Înlocuire font lipsă
+	Miter join	Îmbinare în unghi ascuțit
+	Miter limit	Limită unghi ascuțit
+	Mixed Crystals	Cristale mixte
+	Mode	Mod
+	Modern High Gain	Câștig mare modern
+	Modulation	Modulație
+	Modulation Rate	Rată de modulație
+	Mono Media	Media mono
+	Monochrome	Monocrom
+	Monochrome toned cyan-blue	Monocrom cu tentă cyan-albastră
+	Monochrome toned warm brown	Monocrom cu tentă maro caldă
+	Monoscopic	Monoscopic
+	Monospace only	Doar monospațiat
+	More colour in the less saturated areas	Mai multă culoare în zonele mai puțin saturate
+	Morph Cut	Morph Cut
+	Mosaic	Mozaic
+	Mosaic (Legacy)	Mozaic (vechi)
+	Motion Blur	Estompare de mișcare
+	Motion Camera	Cameră în mișcare
+	Motion Preset	Presetare de mișcare
+	Motion Tween	Interpolare de mișcare
+	Move	Mutare
+	Movie	Film
+	Movie (audio and video)	Film (audio și video)
+	Multiband Compressor	Compresor multibandă
+	Multichannel Mono Media	Media mono multicanal
+	Multiply	Multiplicare
+	Multitap Delay	Întârziere cu mai multe prize
+	Music	Muzică
+	Mute input during timeline recording	Dezactivare sunet de intrare în timpul înregistrării în cronologie
+	Name	Nume
+	Narrow	Îngust
+	Neon Color	Culoare neon
+	Neon Wipe	Baleiaj neon
+	Next to original media files	Lângă fișierele media originale
+	Night	Noapte
+	No Motion	Fără mișcare
+	No Scroll	Fără derulare
+	No plugins are installed. Changes will take effect the next time you start ADD Film.	Nu este instalat niciun plugin. Modificările vor intra în vigoare la următoarea pornire a ADD Film.
+	Noise	Zgomot
+	Noise & Grain	Zgomot și granulație
+	Noise (Legacy)	Zgomot (vechi)
+	Noise Level	Nivel zgomot
+	Noise Reduction/Restoration	Reducere zgomot/restaurare
+	Noise Type	Tip zgomot
+	Non-Additive Dissolve	Dizolvare neaditivă
+	Normal	Normal
+	Notch 1	Crestătura 1
+	Notch 2	Crestătura 2
+	Notch 3	Crestătura 3
+	Notch 4	Crestătura 4
+	Notch 5	Crestătura 5
+	Notch 6	Crestătura 6
+	Notch Filter	Filtru de crestătură
+	Notch Width	Lățime crestătură
+	Number Of Echoes	Număr de ecouri
+	Number of Harmonics	Număr de armonice
+	Obsolete	Învechit
+	Octagon	Octogon
+	Offset	Decalaj
+	Offset (Turbulence)	Decalaj (turbulență)
+	Offset From	Decalaj de la
+	Offset To	Decalaj până la
+	Omni	Omnidirecțional
+	On	Activat
+	On Original Image	Pe imaginea originală
+	On Transparent	Pe transparent
+	Open Air	Aer liber
+	Open Most Recent	Deschidere cel mai recent
+	Open in new window	Deschidere în fereastră nouă
+	Open in place	Deschidere pe loc
+	Open new tab	Deschidere filă nouă
+	Opens up the shadows	Deschide umbrele
+	Order	Ordine
+	Orientation	Orientare
+	Outer	Exterior
+	Outgoing	Ieșire
+	Output	Ieșire semnal
+	Output Mapping	Mapare ieșiri
+	Outside	În afară
+	Outside Color	Culoare exterioară
+	Overflow	Depășire
+	Overlay	Suprapunere
+	Overshoot	Depășire de cursă
+	Page Peel	Dezlipire pagină
+	Page Scroll	Derulare pagină
+	Page Turn	Întoarcere pagină
+	Paint Bucket	Găleată de vopsea
+	Paint On Black	Pictare pe negru
+	Paint On Original Image	Pictare pe imaginea originală
+	Paint On Transparent	Pictare pe transparent
+	Paint On White	Pictare pe alb
+	Paint Style	Stil de pictare
+	Paint Surface	Suprafață de pictare
+	Pan (Y Axis)	Panoramare (axa Y)
+	Panel Wipe	Baleiaj panou
+	Panels	Panouri
+	Panner - Ambisonics	Panoramare - Ambisonics
+	Parade	Paradă
+	Parade (RGB)	Paradă (RGB)
+	Parametric Equalizer	Egalizator parametric
+	Passband Ripple	Ondulație în banda de trecere
+	Path	Traseu
+	Path Points	Puncte traseu
+	Pause Media Encoder queue during playback	Punere pe pauză a cozii Media Encoder în timpul redării
+	Peak Frequency	Frecvență de vârf
+	Peak Gain	Câștig de vârf
+	Pedestal	Piedestal
+	Pentagon	Pentagon
+	Per line	Pe linie
+	Percent Blur	Procent estompare
+	Perspective	Perspectivă
+	Phase Difference	Diferență de fază
+	Phaser	Phaser
+	Phone Call	Apel telefonic
+	Phosphor	Fosfor
+	Phosphor Color	Culoare fosfor
+	Photocopy	Fotocopie
+	Photocopy Color	Culoare fotocopie
+	Pillow	Pernă
+	Pin All	Fixare totală
+	Pin Horizontal	Fixare orizontală
+	Pin Light	Lumină punctuală
+	Pin Vertical	Fixare verticală
+	Pinning	Fixare
+	Pitch Shifter	Modificator de înălțime a tonului
+	Plate	Placă
+	Plateau Wipe	Baleiaj în platouri
+	Plateaus	Platouri
+	Plates	Plăci
+	Play after rendering previews	Redare după randarea previzualizărilor
+	Play audio while scrubbing in Source and Program Monitors	Redare audio la parcurgerea în monitoarele sursă și de program
+	Playback	Redare
+	Playhead position determines trim monitor loop playback	Poziția capului de redare determină redarea în buclă din monitorul de ajustare
+	Plugins	Pluginuri
+	Podcast Voice	Voce de podcast
+	Point 1	Punctul 1
+	Point 1 Color	Culoare punctul 1
+	Point 1 Latitude	Latitudine punctul 1
+	Point 1 Longitude	Longitudine punctul 1
+	Point 2	Punctul 2
+	Point 2 Color	Culoare punctul 2
+	Point 2 Latitude	Latitudine punctul 2
+	Point 2 Longitude	Longitudine punctul 2
+	Point 3	Punctul 3
+	Point 3 Color	Culoare punctul 3
+	Point 3 Latitude	Latitudine punctul 3
+	Point 3 Longitude	Longitudine punctul 3
+	Point 4	Punctul 4
+	Point 5	Punctul 5
+	Point 6	Punctul 6
+	Point 7	Punctul 7
+	Point 8	Punctul 8
+	Points	Puncte
+	Policy	Politică
+	Pop Motion	Mișcare bruscă
+	Portuguese	Portugheză
+	Position & Rotation	Poziție și rotație
+	Position Amount	Cantitate poziție
+	Position, Scale & Rotation	Poziție, scalare și rotație
+	Position, Scale, Rotation	Poziție, scalare, rotație
+	Posterize	Posterizare
+	Posterize Time	Posterizare temporală
+	Pre-Delay	Pre-întârziere
+	Prefix	Prefix
+	Presence Lift	Accentuare prezență
+	Preserve Luminosity	Păstrare luminozitate
+	Preserve Scale	Păstrare scalare
+	ProcAmp	ProcAmp
+	Projecting cap	Capăt proiectat
+	Projects	Proiecte
+	Pull Motion	Mișcare de tragere
+	Pulls highlights and whites down	Coboară luminile și albii
+	Push	Împingere
+	Push (Legacy)	Împingere (vechi)
+	Q	Q
+	RAM reserved for other applications	RAM rezervată pentru alte aplicații
+	RGB	RGB
+	RGB Split	Separare RGB
+	RGB-White	RGB-alb
+	Radial	Radial
+	Radial Blur	Estompare radială
+	Radial Ramp	Rampă radială
+	Radial Wipe	Baleiaj radial
+	Radial Wipe (Legacy)	Baleiaj radial (vechi)
+	Radio Announcer	Crainic radio
+	Radio Voice	Voce radio
+	Radius	Rază
+	Ramp	Rampă
+	Ramp Shape	Formă rampă
+	Random	Aleatoriu
+	Random Seed	Valoare inițială aleatorie
+	Range	Interval
+	Ray	Rază de lumină
+	Ray Color	Culoare rază
+	Ray Length	Lungime rază
+	Rays	Raze
+	Rays Only	Doar raze
+	Read	Citire
+	Rec. 2100	Rec. 2100
+	Rec. 601	Rec. 601
+	Rec. 709	Rec. 709
+	Red Blurriness	Estompare roșu
+	Red Curve	Curbă roșu
+	Red Offset	Decalaj roșu
+	Red Power	Putere roșu
+	Red Slope	Pantă roșu
+	Red-Blue	Roșu-albastru
+	Red-Const	Roșu-constantă
+	Red-Green	Roșu-verde
+	Red-Red	Roșu-roșu
+	Reduce Axis	Reducere axă
+	Reduce Interlace Flicker	Reducere pâlpâire de întrețesere
+	Reflected	Reflectat
+	Reflection Angle	Unghi de reflexie
+	Reflection Center	Centru de reflexie
+	Refraction	Refracție
+	Reframe Offset	Decalaj reîncadrare
+	Reframe Zoom	Zoom reîncadrare
+	Refresh growing Files Every	Reîmprospătare fișiere în creștere la fiecare
+	Relaxed	Relaxat
+	Release Time	Timp de eliberare
+	Relief	Basorelief
+	Remaining	Rămas
+	Remove Fringe	Eliminare franjuri
+	Render Edit in Audition files to:	Randare fișiere Edit in Audition în:
+	Render audio when rendering video	Randare audio la randarea video
+	Repair	Reparare
+	Repeat Edge Pixels	Repetare pixeli de margine
+	Replace Color	Înlocuire culoare
+	Replace With Clip From Source Monitor	Înlocuire cu clipul din monitorul sursă
+	Replicate	Replicare
+	Responsive Design - Position	Design adaptiv - poziție
+	Responsive Design - Time	Design adaptiv - timp
+	Restore open sequences when opening projects	Restaurare secvențe deschise la deschiderea proiectelor
+	Result	Rezultat
+	Retro	Retro
+	Reveal Nested Sequence	Afișare secvență imbricată
+	Reveal Original Image	Dezvăluire imagine originală
+	Reveal in Project	Afișare în proiect
+	Reverb Amount	Cantitate reverberație
+	Reverse	Inversare sens
+	Right - Left	Dreapta - stânga
+	Right - Right	Dreapta - dreapta
+	Right channel to device output	Canalul drept către ieșirea dispozitivului
+	Right to left	De la dreapta la stânga
+	Ripple trim adds edits to keep both sides of trim in sync	Ajustarea cu ondulare adaugă tăieturi pentru a păstra sincronizate ambele părți ale ajustării
+	Roll (Z Axis)	Rostogolire (axa Z)
+	Room Size	Dimensiune cameră
+	Rotation Amount	Cantitate rotație
+	Roughen	Asprire
+	Roughen Color	Culoare asprire
+	Roughen Edges	Asprire margini
+	Round cap	Capăt rotunjit
+	Round join	Îmbinare rotunjită
+	Rounded Crop	Decupare rotunjită
+	Rows	Rânduri
+	Russian	Rusă
+	Rusty	Ruginiu
+	Rusty Color	Culoare ruginie
+	SFX	Efecte sonore
+	Sample Rate	Rată de eșantionare
+	Saturation at 50 %	Saturație la 50 %
+	Save .cfa and .pek media cache files next to original media files when possible	Salvare fișiere cache media .cfa și .pek lângă fișierele media originale, când este posibil
+	Scale (Degrees)	Scalare (grade)
+	Scale Amount	Cantitate scalare
+	Scale From	Scalare de la
+	Scale Height	Scalare înălțime
+	Scale Match	Potrivire scalare
+	Scale To	Scalare la
+	Scale Width	Scalare lățime
+	Scale to frame size	Scalare la dimensiunea cadrului
+	Scan Lines	Linii de scanare
+	Scene	Scenă
+	Scientific Filter	Filtru științific
+	Scratch disk location for Captured Audio	Locația discului de lucru pentru audio captat
+	Screen	Ecran
+	Seconds	Secunde
+	Segments	Segmente
+	Semi-tones	Semitonuri
+	Sequence Name	Nume secvență
+	Sequence Timecode	Cod temporal secvență
+	Set focus on the Timeline when performing Insert/Overwrite edits	Mutare focalizare pe cronologie la editările de inserare/suprascriere
+	Set to frame size	Setare la dimensiunea cadrului
+	Setting	Setare
+	Settings	Setări
+	Shadow Angle	Unghi umbră
+	Shadow Blue Balance	Echilibru albastru în umbre
+	Shadow Blur	Estompare umbră
+	Shadow Color	Culoare umbră
+	Shadow Distance	Distanță umbră
+	Shadow Green Balance	Echilibru verde în umbre
+	Shadow Only	Doar umbră
+	Shadow Opacity	Opacitate umbră
+	Shadow Red Balance	Echilibru roșu în umbre
+	Shadow Size	Dimensiune umbră
+	Shadow Tint	Tentă umbre
+	Shadows Lightness	Claritate umbre
+	Shake	Scuturare
+	Shape Dissolve	Dizolvare în forme
+	Shape Flow	Flux de forme
+	Shape Size	Dimensiune formă
+	Shapes	Forme
+	Shard Size	Dimensiune ciob
+	Sharp Colors	Culori clare
+	Sharpen Amount	Cantitate accentuare
+	Shift Center To	Mutare centru la
+	Shift clips that overlap trim point during ripple trimming	Deplasare clipuri care se suprapun cu punctul de ajustare în timpul ajustării cu ondulare
+	Shot	Cadru filmat
+	Show "Project:" and "Bin:" in Project panel tab	Afișare „Proiect:” și „Coș:” în fila panoului Proiect
+	Show Clip Mismatch Warning dialog	Afișare dialog de avertizare la nepotrivirea clipului
+	Show Event Indicator	Afișare indicator de evenimente
+	Show Focus Area	Afișare zonă de focalizare
+	Show Home	Afișare ecran Acasă
+	Show Mask Tracker Preview	Afișare previzualizare urmărire mască
+	Show Only Noise	Afișare doar zgomot
+	Show Open Dialog	Afișare dialog Deschidere
+	Show Project Load Error Dialog	Afișare dialog de eroare la încărcarea proiectului
+	Show Rich Tool Tips	Afișare sfaturi detaliate
+	Show Tool Tips	Afișare sfaturi
+	Show Workspace Reset Warning dialog on double click	Afișare dialog de avertizare la resetarea spațiului de lucru la dublu clic
+	Show system compatibility issues at startup	Afișare probleme de compatibilitate a sistemului la pornire
+	Shrink	Micșorare
+	Shutter Angle	Unghi obturator
+	Similarity	Similaritate
+	Simple Notch Filter	Filtru de crestătură simplu
+	Simple Parametric EQ	EQ parametric simplu
+	Simple Text	Text simplu
+	Single-band Compressor	Compresor cu o singură bandă
+	Sinusoidal	Sinusoidal
+	Skew	Înclinare
+	Skew Axis	Axă de înclinare
+	Slats	Lamele
+	Slice	Felie
+	Slices	Felii
+	Slide	Alunecare
+	Slide (Legacy)	Alunecare (vechi)
+	Slope	Pantă
+	Slow	Lent
+	Slower Motion	Mișcare mai lentă
+	Small Room	Cameră mică
+	Smart Limit	Limitare inteligentă
+	Smart Tools	Instrumente inteligente
+	Smart quotes	Ghilimele tipografice
+	Smooth	Neted
+	Smooth Motion	Mișcare netedă
+	Smooth Scroll	Derulare netedă
+	Smoothness	Netezime
+	Snap playhead in Timeline when Snap is enabled	Ancorarea capului de redare în cronologie când ancorarea este activată
+	Soft	Moale
+	Soft Clamp	Limitare moale
+	Soft Edges (Best Quality)	Margini moi (cea mai bună calitate)
+	Soft Light	Lumină moale
+	Soft Wipe	Baleiaj moale
+	Soften Harshness	Atenuare asprime
+	Softness	Moliciune
+	Solarize	Solarizare
+	Solid Colors	Culori uniforme
+	Source Point	Punct sursă
+	Source Text	Text sursă
+	Spacer	Distanțier
+	Spanish	Spaniolă
+	Speaker Angle	Unghi difuzor
+	Speaker Labeling	Etichetare vorbitori
+	Special	Special
+	Special Effects	Efecte speciale
+	Speech model	Model de vorbire
+	Speed	Viteză
+	Spherize	Sferizare
+	Spiky	Ascuțit
+	Spill	Contaminare de culoare
+	Spill Suppression	Suprimare contaminare de culoare
+	Spin	Învârtire
+	Spin Direction	Sens de învârtire
+	Spin Motion	Mișcare de învârtire
+	Split	Divizare
+	Split (Legacy)	Divizare (vechi)
+	Spotlight	Reflector
+	Spread	Răspândire
+	Spring Motion	Mișcare elastică
+	Square	Pătrat
+	Square (Width Only)	Pătrat (doar lățime)
+	Square 1:1	Pătrat 1:1
+	Stabilization	Stabilizare
+	Stabilize Only	Doar stabilizare
+	Stabilize, Crop	Stabilizare, decupare
+	Stabilize, Crop, Auto-scale	Stabilizare, decupare, scalare automată
+	Stabilize, Synthesize Edges	Stabilizare, sintetizare margini
+	Stages	Etape
+	Star	Stea
+	Star Wipe	Baleiaj în stea
+	Start Angle	Unghi de început
+	Start Color	Culoare de început
+	Start Point	Punct de început
+	Start at 0	Începe de la 0
+	Start at 1	Începe de la 1
+	Start of Ramp	Început rampă
+	Start with an Empty Project	Pornire cu un proiect gol
+	Starting Intensity	Intensitate inițială
+	Static Plates	Plăci statice
+	Step forward/back many	Pas mult înainte/înapoi
+	Stereo Expand	Lărgire stereo
+	Stereo Expander	Expandor stereo
+	Stereo Imagery	Imagine stereo
+	Stereo Media	Media stereo
+	Stereo Phasing	Defazare stereo
+	Stereoscopic - Over/Under	Stereoscopic - sus/jos
+	Stereoscopic - Side by Side	Stereoscopic - alăturat
+	Still	Imagine statică
+	Still Image Default Duration	Durata implicită a imaginilor statice
+	Stone Church	Biserică de piatră
+	Stopband Attenuation	Atenuare în banda de oprire
+	Straight Color	Culoare directă
+	Strength	Putere
+	Stretch	Întindere
+	Stretch Gradient to Fit	Întindere gradient pentru potrivire
+	Stretch Map to Fit	Întindere hartă pentru potrivire
+	Stretch Width or Height	Întindere lățime sau înălțime
+	Stretch Wipe	Baleiaj prin întindere
+	Stretch to Fit Frame	Întindere pentru umplerea cadrului
+	Stripe	Dungă
+	Stripes	Dungi
+	Strobe Color	Culoare stroboscop
+	Strobe Duration (secs)	Durată stroboscop (s)
+	Strobe Light	Lumină stroboscopică
+	Strobe Period (secs)	Perioadă stroboscop (s)
+	Stroke 2 Color	Culoare contur 2
+	Stroke 2 Type	Tip contur 2
+	Stroke 2 Width	Lățime contur 2
+	Stroke Angle	Unghi tușă
+	Stroke Color	Culoare contur
+	Stroke Density	Densitate tușe
+	Stroke Length	Lungime tușă
+	Stroke Length (secs)	Lungime tușă (s)
+	Stroke Only	Doar contur
+	Stroke Randomness	Aleatorism tușe
+	Stroke Type	Tip contur
+	Stroke Width	Lățime contur
+	Stroke line cap	Capăt linie contur
+	Stroke line join	Îmbinare linie contur
+	Studio Reverb	Reverberație de studio
+	Stylize	Stilizare
+	Subclip End	Sfârșit subclip
+	Subclip Start	Început subclip
+	Subspace Warp	Deformare subspațială
+	Subtitle	Subtitrare
+	Subtract	Scădere
+	Sum multichannel outputs to mono in Source Monitor	Însumare ieșiri multicanal în mono în monitorul sursă
+	Super Narrow	Extrem de îngust
+	Surface Gloss	Luciu suprafață
+	Surface Material	Material suprafață
+	Surround Reverb	Reverberație surround
+	Swap	Interschimbare
+	Swap Channels	Interschimbare canale
+	Swivel	Pivotare
+	Synthetic	Sintetic
+	TV Power	Pornire TV
+	Tape	Bandă
+	Tape Name	Nume bandă
+	Tape/Tube	Bandă/tub
+	Target Aspect	Raport de aspect țintă
+	Target Color	Culoare țintă
+	Target Field of View	Câmp vizual țintă
+	Target Loudness	Intensitate sonoră țintă
+	Teal & Orange	Turcoaz și portocaliu
+	Telephone	Telefon
+	Teletext	Teletext
+	Template Properties	Proprietăți șablon
+	Text Animator	Animator text
+	Text Color	Culoare text
+	The media cache holds render previews of unsaved projects and other files ADD Film can recreate. Deleting them is always safe; ADD Film rebuilds them as needed.	Cache-ul media conține previzualizări randate ale proiectelor nesalvate și alte fișiere pe care ADD Film le poate recrea. Ștergerea lor este întotdeauna sigură; ADD Film le reconstruiește la nevoie.
+	Thickness	Grosime
+	Tile Gradient	Gradient în mozaic
+	Tilt	Basculare
+	Tilt (X Axis)	Basculare (axa X)
+	Time	Timp
+	Time and Pitch	Timp și înălțime ton
+	Timecode Conversion	Conversie cod temporal
+	Timeline Mouse Scrolling	Derulare cronologie cu mouse-ul
+	Timeline Playback Auto-Scrolling	Derulare automată a cronologiei la redare
+	Tint Color	Culoare tentă
+	To	Până la
+	Tolerance	Toleranță
+	Tone	Ton
+	Top Center	Sus la centru
+	Top Left	Sus la stânga
+	Top Right	Sus la dreapta
+	Touch	Atingere
+	Track Matte Key	Cheie de mat din pistă
+	Transcription	Transcriere
+	Transcription preferences	Preferințe de transcriere
+	Transform	Transformare
+	Transformers	Transformatoare
+	Transience	Tranzienți
+	Transition Completion	Finalizare tranziție
+	Transition Softness	Moliciune tranziție
+	Transparency	Transparență
+	Trash	Coș de gunoi
+	Travel Motion	Mișcare de deplasare
+	Treble	Înalte
+	Triangle	Triunghi
+	Trim	Ajustare
+	Tube	Tub
+	Tube-modeled Compressor	Compresor cu modelare de tub
+	Tubular	Tubular
+	Turbulent	Turbulent
+	Turbulent Displace	Deplasare turbulentă
+	Turbulent Sharp	Turbulent ascuțit
+	Turbulent Smooth	Turbulent neted
+	Turbulent Smoother	Turbulent mai neted
+	Tweed	Tweed
+	Twirl	Vârtej
+	Twirl (Legacy)	Vârtej (vechi)
+	Twirl Center	Centru vârtej
+	Twirl Radius	Rază vârtej
+	Twist	Răsucire
+	Twist Smoother	Netezire răsucire
+	Typewriter	Mașină de scris
+	Ultra Key	Ultra Key
+	Uniform Scale	Scalare uniformă
+	Uniform Spacing	Spațiere uniformă
+	Unsharp Mask	Mască de neclaritate
+	Update it at least every	Actualizare cel puțin la fiecare
+	Update timeline dynamically during ripple edits.	Actualizare dinamică a cronologiei în timpul editărilor cu ondulare.
+	Upper Frequency	Frecvență superioară
+	Upper Left	Stânga sus
+	Upper Right	Dreapta sus
+	Use Color Noise	Folosire zgomot color
+	Use End Color	Folosire culoare finală
+	Use File	Folosire fișier
+	Use Glow Color	Folosire culoare strălucire
+	Use Media Source	Folosire sursă media
+	Use Tint Color	Folosire culoare tentă
+	Utility	Utilitar
+	VHS Damage	Deteriorare VHS
+	VR Blur	Estompare VR
+	VR Chroma Leaks	Scurgeri de crominanță VR
+	VR Chromatic Aberrations	Aberații cromatice VR
+	VR Color Gradients	Gradienți de culoare VR
+	VR De-Noise	Reducere zgomot VR
+	VR Digital Glitch	Eroare vizuală digitală VR
+	VR Fractal Noise	Zgomot fractal VR
+	VR Glow	Strălucire VR
+	VR Gradient Wipe	Baleiaj în gradient VR
+	VR Iris Wipe	Baleiaj iris VR
+	VR Light Leaks	Infiltrări de lumină VR
+	VR Light Rays	Raze de lumină VR
+	VR Mobius Zoom	Zoom Möbius VR
+	VR Plane to Sphere	Plan în sferă VR
+	VR Projection	Proiecție VR
+	VR Random Blocks	Blocuri aleatorii VR
+	VR Rotate Sphere	Rotire sferă VR
+	VR Sharpen	Accentuare VR
+	VR Spherical Blur	Estompare sferică VR
+	Validate Content Credentials on import	Validare Content Credentials la import
+	Vectorscope (YUV)	Vectorscop (YUV)
+	Vectorscope + Waveform YC	Vectorscop + formă de undă YC
+	Vectorscope HLS	Vectorscop HLS
+	Vectorscope YUV	Vectorscop YUV
+	Venetian Blinds	Jaluzele venețiene
+	Vertical 4:5	Vertical 4:5
+	Vertical 9:16	Vertical 9:16
+	Vertical Alignment	Aliniere verticală
+	Vertical Blocks	Blocuri verticale
+	Vertical Decentering	Descentrare verticală
+	Vertical Displacement	Deplasare verticală
+	Vertical Flip	Oglindire verticală
+	Vertical Margin	Margine verticală
+	Very Narrow	Foarte îngust
+	Video 1	Video 1
+	Video 2	Video 2
+	Video 3	Video 3
+	Video 4	Video 4
+	Video 5	Video 5
+	Video 6	Video 6
+	Video 7	Video 7
+	Video 8	Video 8
+	Video Codec	Codec video
+	Video Duration	Durată video
+	Video Effects	Efecte video
+	Video In Point	Punct de intrare video
+	Video Info	Informații video
+	Video Limiter	Limitator video
+	Video Out Point	Punct de ieșire video
+	Video Transition Default Duration	Durata implicită a tranziției video
+	Video Transitions	Tranziții video
+	Video Usage	Utilizare video
+	Vignette	Vinietă
+	Vivid Light	Lumină vie
+	Vocal Booth	Cabină vocală
+	Vocal Enhancer	Îmbunătățire voce
+	Voice	Voce
+	Voice in a Hall	Voce într-o sală
+	Volumetric Rays	Raze volumetrice
+	Warm Film	Film cald
+	Warm Room	Cameră caldă
+	Warm Voice	Voce caldă
+	Warm print stock with gentle roll-off	Peliculă de copiere caldă, cu atenuare blândă
+	Warm, soft late-afternoon light	Lumină caldă și moale de după-amiază târziu
+	Warning	Avertisment
+	Warp Stabilizer	Warp Stabilizer
+	Wave	Undă
+	Wave Height	Înălțime undă
+	Wave Speed	Viteză undă
+	Wave Warp	Deformare ondulată
+	Wave Width	Lățime undă
+	Waveform	Formă de undă
+	Waveform (Luma)	Formă de undă (luminanță)
+	Waveform (RGB)	Formă de undă (RGB)
+	Wavelength	Lungime de undă
+	Wet	Umed
+	Wet Out	Ieșire umedă
+	When Opening a Project	La deschiderea unui proiect
+	Whip	Biciuire
+	Whip (Legacy)	Biciuire (vechi)
+	Whisper base (balanced)	Whisper base (echilibrat)
+	Whisper small (most accurate)	Whisper small (cel mai precis)
+	Whisper tiny (fastest)	Whisper tiny (cel mai rapid)
+	White	Alb
+	White Input Level	Nivel de alb la intrare
+	White Is High	Albul este înalt
+	Wide Outdoor	Exterior larg
+	Widener	Lărgitor
+	Width	Lățime
+	Wiggle	Oscilare
+	Wipe	Baleiaj
+	Wipe Angle	Unghi baleiaj
+	Wonder Glow	Strălucire minunată
+	Wrap Back	Înfășurare înapoi
+	Write	Scriere
+	Write XMP ID to files on import	Scriere ID XMP în fișiere la import
+	Write clip markers to XMP	Scriere marcaje de clip în XMP
+	Write-on	Scriere progresivă
+	X Rotation	Rotație X
+	Y Rotation	Rotație Y
+	YC	YC
+	YC no Chroma	YC fără crominanță
+	YUV	YUV
+	Yellow-green highlights and blue-lifted shadows from crossed channel curves	Lumini galben-verzui și umbre ridicate spre albastru, din curbe de canal încrucișate
+	Z Position	Poziție Z
+	Z Rotation	Rotație Z
+	Zoom	Zoom
+	Zoom Amount	Cantitate zoom
+	Zoom Blur	Estompare cu zoom
+	Zoom Strength	Putere zoom
+	days	zile
+	frames	cadre
+	milliseconds	milisecunde
+	minute(s)	minut(e)
+	second(s)	secundă(e)
+	seconds	secunde
+	AAF…	AAF…
+	Audio…	Audio…
+	Avid Log Exchange…	Avid Log Exchange…
+	Color…	Culoare…
+	EDL…	EDL…
+	Edit Workspaces…	Editare spații de lucru…
+	FCPXML…	FCPXML…
+	Final Cut Pro XML…	Final Cut Pro XML…
+	General…	General…
+	OMF…	OMF…
+	OpenTimelineIO…	OpenTimelineIO…
+	Save Changes to this Workspace	Salvare modificări în acest spațiu de lucru
+	Save as New Workspace…	Salvare ca spațiu de lucru nou…
+	Create Search Bin	Creare coș de căutare
+	Edit Offline File	Editare fișier offline
+	Source Settings	Setări sursă
+	Update Metadata	Actualizare metadate
+	Automate To Sequence	Automatizare către secvență
+	Scene Edit Detection	Detectare tăieturi de scenă
+	Analyze	Analizare
+	Normalize Mix Track	Normalizare pistă de mixaj
+	Simplify Sequence	Simplificare secvență
+	Simplify	Simplificare
+	Transcribe Sequence	Transcriere secvență
+	Save as Template	Salvare ca șablon
+	Flash Cue Marker	Marcaj de reper Flash
+	System Compatibility Report	Raport de compatibilitate a sistemului
+	no GPU adapter: the CPU compositor is used	niciun adaptor GPU: se folosește compunerea pe CPU
+	Avid Log Exchange	Avid Log Exchange
+	ADD Film Project	Proiect ADD Film
+	{name} Selection.fcproj	{name} Selecție.fcproj
+	{name} (Simplified)	{name} (simplificat)
+	Find in:	Căutare în:
+	Find:	Căutare:
+	Search:	Căutare:
+	Clip Names and Markers	Nume de clipuri și marcaje
+	Match:	Potrivire:
+	All	Toate
+	Any	Oricare
+	Case Sensitive	Sensibil la majuscule
+	Scratch Disks	Discuri de lucru
+	Ingest Settings	Setări de preluare
+	Captured and Generated:	Captate și generate:
+	Video Previews:	Previzualizări video:
+	Audio Previews:	Previzualizări audio:
+	Project Auto Save:	Salvare automată proiect:
+	Same as Project	La fel ca proiectul
+	Path: {path}	Cale: {path}
+	Transcode	Transcodare
+	Copy and Create Proxies	Copiere și creare proxy-uri
+	Action:	Acțiune:
+	Destination:	Destinație:
+	Next to the media	Lângă media
+	Video Rendering and Playback	Randare și redare video
+	Renderer:	Motor de randare:
+	Display Format:	Format de afișare:
+	Milliseconds	Milisecunde
+	Capture	Captare
+	Capture Format:	Format de captare:
+	Action and Title Safe Areas	Zone de siguranță pentru acțiune și titluri
+	Title Safe Area	Zonă de siguranță pentru titluri
+	Action Safe Area	Zonă de siguranță pentru acțiune
+	Total Duration	Durată totală
+	Average Data Rate	Rată medie de date
+	Colour	Culoare
+	{codec} · {rate} Hz · {n} channel(s)	{codec} · {rate} Hz · {n} canal(e)
+	Media Name:	Nume media:
+	Scene:	Scenă:
+	Shot/Take:	Cadru/dublă:
+	Log Note:	Notă de jurnal:
+	Codec: {codec}	Codec: {codec}
+	Write the metadata of the selected clip(s) ({n}) to XMP files next to their media?	Scrieți metadatele clipurilor selectate ({n}) în fișiere XMP lângă media lor?
+	Existing XMP files written by other applications are left unchanged.	Fișierele XMP existente scrise de alte aplicații rămân neschimbate.
+	To {name}	Către {name}
+	Ordering:	Ordonare:
+	Sort Order	Ordine de sortare
+	Selection Order	Ordinea selecției
+	Placement:	Plasare:
+	Sequentially	Secvențial
+	At Unnumbered Markers	La marcajele nenumerotate
+	Method:	Metodă:
+	Insert Edit	Editare prin inserare
+	Overwrite Edit	Editare prin suprascriere
+	Clip Overlap:	Suprapunere clipuri:
+	Frames per Still:	Cadre per imagine statică:
+	Transitions	Tranziții
+	Apply Default Audio Transition	Aplicare tranziție audio implicită
+	Apply Default Video Transition	Aplicare tranziție video implicită
+	Ignore Options	Opțiuni de ignorare
+	Ignore Audio	Ignorare audio
+	Ignore Video	Ignorare video
+	Apply a cut at each detected cut point	Aplicare tăietură la fiecare punct de tăietură detectat
+	Create a bin of subclips from each detected cut point	Creare coș de subclipuri din fiecare punct de tăietură detectat
+	Create a clip marker at each detected cut point	Creare marcaj de clip la fiecare punct de tăietură detectat
+	Sensitivity:	Sensibilitate:
+	Normalize Mix Track to:	Normalizare pistă de mixaj la:
+	Disabled clips	Clipuri dezactivate
+	Empty tracks	Piste goale
+	Gaps	Spații goale
+	Video effects	Efecte video
+	Audio effects	Efecte audio
+	Text (graphics and captions)	Text (grafică și subtitrări)
+	Clips	Clipuri
+	Move clips to the lowest track possible	Mutare clipuri pe cea mai de jos pistă posibilă
+	Keep:	Păstrare:
+	Video and Audio	Video și audio
+	Video Only	Doar video
+	Audio Only	Doar audio
+	Language:	Limbă:
+	Audio on track {t}	Audio pe pista {t}
+	Audio analysis:	Analiză audio:
+	Recognize when different speakers are talking	Recunoaștere a momentelor în care vorbesc vorbitori diferiți
+	Template Name:	Nume șablon:
+	Comments:	Comentarii:
+	 (unavailable)	 (indisponibil)
+	Decoders	Decodoare
+	Containers	Containere
+	Export formats	Formate de export
+	Match {n} of {total}	Potrivirea {n} din {total}
+	Saved template {path}	Șablonul {path} a fost salvat
+	Scene Edit Detection: analysing in the background (see Progress)	Detectare tăieturi de scenă: se analizează în fundal (vedeți Progres)
+	Delete Search Bin	Ștergere coș de căutare
+	 (removed from {list})	 (eliminat din {list})
+	{key} can't be used as a shortcut	{key} nu poate fi folosit ca scurtătură
+	Keyboard Shortcuts	Comenzi rapide de la tastatură
+	{active} (modified)	{active} (modificat)
+	Loaded “{name}”	S-a încărcat „{name}”
+	My Shortcuts	Comenzile mele rapide
+	Deleted preset “{active}”	S-a șters presetarea „{active}”
+	Export…	Export…
+	Exported to {path}	S-a exportat în {path}
+	Export: no file chosen (agents: shortcuts.export {path})	Export: niciun fișier ales (agenți: shortcuts.export {path})
+	Imported “{name}”	S-a importat „{name}”
+	Import: no file chosen (agents: shortcuts.import {path})	Import: niciun fișier ales (agenți: shortcuts.import {path})
+	Keyboard: US (macOS)	Tastatură: SUA (macOS)
+	Keyboard: US	Tastatură: SUA
+	Save preset as:	Salvare presetare ca:
+	Commands:	Comenzi:
+	{panel} Panel	Panoul {panel}
+	Application shortcuts work whatever panel has focus	Comenzile rapide ale aplicației funcționează indiferent de panoul activ
+	Panel shortcuts override application shortcuts while that panel has focus	Comenzile rapide ale panoului le înlocuiesc pe cele ale aplicației cât timp panoul este activ
+	Modifier held / selected	Modificator apăsat / selectat
+	Search commands or keys	Căutare comenzi sau taste
+	Selected: {command}	Selectat: {command}
+	Command	Comandă
+	Shortcut	Comandă rapidă
+	Type a shortcut… (Esc cancels)	Tastați o comandă rapidă… (Esc anulează)
+	Add another shortcut	Adăugare altă comandă rapidă
+	No matching commands	Nicio comandă corespunzătoare
+	Key:	Tastă:
+	Modifiers	Modificatori
+	Nothing is assigned to this key	Nimic nu este atribuit acestei taste
+	Click a key on the keyboard to see its shortcuts	Faceți clic pe o tastă de pe tastatură pentru a-i vedea comenzile rapide
+	Assign {key} to {command}	Atribuire {key} la {command}
+	Conflict: {key} is assigned to {commands} ({ctx})	Conflict: {key} este atribuit pentru {commands} ({ctx})
+	 and 	 și 
+	Click a command's Shortcut cell and press keys to assign it; + adds another shortcut.	Faceți clic pe celula Comandă rapidă a unei comenzi și apăsați tastele pentru a o atribui; + adaugă încă o comandă rapidă.
+	Cleared {n} shortcut(s) of {command}	S-au eliminat {n} comenzi rapide ale comenzii {command}
+	No export preset named `{name}`	Nu există nicio presetare de export numită `{name}`
+	Open a sequence to export	Deschideți o secvență pentru export
+	Destinations	Destinații
+	Media File	Fișier media
+	Queue ({n})	Coadă ({n})
+	Send exports here with Send to Queue, then start the queue.	Trimiteți exporturile aici cu Trimitere în coadă, apoi porniți coada.
+	Ready	Pregătit
+	Encoding {n}%	Codare {n}%
+	Start Queue	Pornire coadă
+	Stop	Oprire
+	Clear Finished	Golire finalizate
+	Not supported by ADD Film's encoders yet	Neacceptat încă de codoarele ADD Film
+	Sequence name	Nume secvență
+	Folder	Dosar
+	Preset	Presetare
+	More presets…	Mai multe presetări…
+	Multiplexer	Multiplexor
+	The sequence has no caption track.	Secvența nu are nicio pistă de subtitrări.
+	Export Options	Opțiuni de export
+	Burn Captions Into Video	Inscripționare subtitrări în video
+	Create Sidecar File	Creare fișier însoțitor
+	File Format	Format fișier
+	SubRip Subtitle (.srt)	Subtitrare SubRip (.srt)
+	WebVTT (.vtt)	WebVTT (.vtt)
+	Title	Titlu
+	Creator	Creator
+	Copyright	Drepturi de autor
+	Image	Imagine
+	Frame Size	Dimensiune cadru
+	Match Source	Potrivire cu sursa
+	Field Order	Ordine câmpuri
+	Aspect	Aspect imagine
+	Profile	Profil
+	Bitrate Encoding	Codare rată de biți
+	Target Bitrate	Rată de biți țintă
+	Adaptive ({bpp} bits per pixel)	Adaptivă ({bpp} biți per pixel)
+	Maximum Bitrate	Rată maximă de biți
+	Quality (CRF)	Calitate (CRF)
+	Key Frame Distance	Distanță între cadre cheie
+	Quality	Calitate
+	Render at Maximum Depth	Randare la adâncime maximă
+	Use Maximum Render Quality	Folosire calitate maximă de randare
+	Export Audio	Export audio
+	Audio Format	Format audio
+	Uncompressed (PCM)	Necomprimat (PCM)
+	Match Source ({seq_sr} Hz)	Potrivire cu sursa ({seq_sr} Hz)
+	Channels	Canale
+	Audio Bitrate	Rată de biți audio
+	Sample Size	Dimensiune eșantion
+	16 bit	16 biți
+	24 bit	24 de biți
+	32 bit	32 de biți
+	32 bit float	32 de biți virgulă mobilă
+	FLAC stores whole-number samples only	FLAC stochează doar eșantioane cu valori întregi
+	MXF export writes integer PCM only	Exportul MXF scrie doar PCM întreg
+	Size / Opacity	Dimensiune / opacitate
+	Image Overlay	Suprapunere imagine
+	PNG or JPEG file	Fișier PNG sau JPEG
+	Name Overlay	Suprapunere nume
+	Timecode Overlay	Suprapunere cod temporal
+	Luma Min / Max	Luminanță min. / max.
+	Loudness Normalization	Normalizare intensitate sonoră
+	True Peak Limit	Limită de vârf real
+	Audio only	Doar audio
+	Scaling	Scalare
+	Scale To Fit	Scalare pentru încadrare
+	Scale To Fill	Scalare pentru umplere
+	Stretch To Fill	Întindere pentru umplere
+	Summary	Rezumat
+	Sequence, {w}x{h}, {fps} fps, {rate} Hz	Secvență, {w}x{h}, {fps} fps, {rate} Hz
+	Estimated file size: {size}	Dimensiune estimată a fișierului: {size}
+	Send to Queue	Trimitere în coadă
+	Exporting {path}	Se exportă {path}
+	Added to the export queue	Adăugat în coada de export
+	Preset Manager	Manager de presetări
+	Search presets	Căutare presetări
+	Favorites only	Doar favorite
+	Show in the Preset menu	Afișare în meniul Presetare
+	User	Utilizator
+	Save current settings as:	Salvare setări curente ca:
+	Export presets	Presetări de export
+	Import: no file chosen (agents: export.presets.import {path})	Import: niciun fișier ales (agenți: export.presets.import {path})
+	Export: no file chosen (agents: export.presets.export {path, names})	Export: niciun fișier ales (agenți: export.presets.export {path, names})
+	Quick Export: open a sequence first	Export rapid: deschideți mai întâi o secvență
+	File Name & Location	Nume și locație fișier
+	Quick Export: {path}	Export rapid: {path}
+	Graphics problem: switched to software compositing	Problemă grafică: s-a trecut la compunerea software
+	GPU acceleration is unavailable; preview renders on the CPU	Accelerarea GPU nu este disponibilă; previzualizarea se randează pe CPU
+	Exporting	Se exportă
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Opt, and Cmd for other options.	Faceți clic pentru a selecta sau faceți clic într-un spațiu gol și trageți pentru a selecta prin încadrare. Folosiți Shift, Opt și Cmd pentru alte opțiuni.
+	Click to select all clips to the right in all tracks. Shift-click for a single track.	Faceți clic pentru a selecta toate clipurile din dreapta, pe toate pistele. Shift-clic pentru o singură pistă.
+	Click to select all clips to the left in all tracks. Shift-click for a single track.	Faceți clic pentru a selecta toate clipurile din stânga, pe toate pistele. Shift-clic pentru o singură pistă.
+	Drag an edit point to ripple trim; later clips move to keep the gap closed.	Trageți un punct de editare pentru ajustare cu ondulare; clipurile următoare se mută pentru a păstra golul închis.
+	Drag an edit point to roll it: the out of one clip and the in of the next move together.	Trageți un punct de editare pentru a-l rula: ieșirea unui clip și intrarea următorului se mută împreună.
+	Drag an edge to change the clip's speed so it fills the new duration.	Trageți o margine pentru a schimba viteza clipului, astfel încât să umple noua durată.
+	Drag the edge of a music clip to remix it to the new duration at musically matching beats.	Trageți marginea unui clip muzical pentru a-l remixa la noua durată, pe bătăi potrivite muzical.
+	Click to split a clip. Shift-click to split all tracks.	Faceți clic pentru a diviza un clip. Shift-clic pentru a diviza toate pistele.
+	Drag a clip to slip its source in/out without moving it.	Trageți un clip pentru a-i glisa intrarea/ieșirea sursei fără a-l muta.
+	Drag a clip to slide it between its neighbours.	Trageți un clip pentru a-l aluneca între vecinii săi.
+	Drag to scroll the timeline.	Trageți pentru a derula cronologia.
+	Click to zoom in; Opt-click to zoom out.	Faceți clic pentru mărire; Opt-clic pentru micșorare.
+	ADD Film hit an error	ADD Film a întâmpinat o eroare
+	Details: {path}	Detalii: {path}
+	Opened {url}	S-a deschis {url}
+	(empty)	(gol)
+	Step Back 1 Frame	Un cadru înapoi
+	Step Forward 1 Frame	Un cadru înainte
+	Match Playhead	Potrivire cap de redare
+	Gang to Program	Cuplare cu programul
+	AAC Audio	Audio AAC
+	AAC Audio 48 kHz 320 kbps	Audio AAC 48 kHz 320 kbps
+	MPEG-4 audio (.m4a), stereo 48 kHz AAC-LC at 320 kbps	Audio MPEG-4 (.m4a), stereo 48 kHz AAC-LC la 320 kbps
+	MP3	MP3
+	MP3 48 kHz 320 kbps	MP3 48 kHz 320 kbps
+	MPEG audio (.mp3), joint stereo 48 kHz at 320 kbps	Audio MPEG (.mp3), stereo comun 48 kHz la 320 kbps
+	AIFF	AIFF
+	AIFF 48 kHz 16-bit	AIFF 48 kHz 16 biți
+	AIFF, stereo 48 kHz 16-bit PCM	AIFF, stereo 48 kHz PCM pe 16 biți
+	FLAC	FLAC
+	FLAC 48 kHz 24-bit	FLAC 48 kHz 24 de biți
+	FLAC, stereo 48 kHz 24-bit, lossless	FLAC, stereo 48 kHz 24 de biți, fără pierderi
+	FLAC (lossless)	FLAC (fără pierderi)
+	Compression Level	Nivel de compresie
+	0 fastest, 8 smallest	0 cel mai rapid, 8 cel mai mic
+	APV	APV
+	APV 422-10	APV 422-10
+	APV 422-12	APV 422-12
+	Anamorphic 2:1 (2.0)	Anamorfic 2:1 (2,0)
+	Animated GIF	GIF animat
+	Animated GIF 640×360	GIF animat 640×360
+	Apple ProRes	Apple ProRes
+	Apple ProRes 422	Apple ProRes 422
+	Apple ProRes 422 HQ	Apple ProRes 422 HQ
+	Apple ProRes 422 LT	Apple ProRes 422 LT
+	Apple ProRes 422 Proxy	Apple ProRes 422 Proxy
+	Apple ProRes 4444	Apple ProRes 4444
+	Apple ProRes 4444 with Alpha	Apple ProRes 4444 cu alfa
+	Apple ProRes 4444 XQ	Apple ProRes 4444 XQ
+	Application	Aplicație
+	Apply Guide Template	Aplicare șablon de ghidaje
+	Auto Save Now	Salvare automată acum
+	Auto-Match Loudness	Potrivire automată a intensității sonore
+	Avid DNxHR	Avid DNxHR
+	Avid DNxHR HQ	Avid DNxHR HQ
+	Avid DNxHR LB	Avid DNxHR LB
+	Avid DNxHR SQ	Avid DNxHR SQ
+	Avid-style OP-Atom: DNxHR HQ picture file plus one 24-bit 48 kHz PCM file per channel (_A1, _A2…)	OP-Atom în stil Avid: fișier de imagine DNxHR HQ plus câte un fișier PCM de 24 de biți la 48 kHz pentru fiecare canal (_A1, _A2…)
+	BMP	BMP
+	BMP Sequence	Secvență BMP
+	Baseline	Linie de bază
+	Begin Text Editing for a Graphic Layer	Începere editare text pentru un strat grafic
+	Begins With	Începe cu
+	Blur In	Apariție din estompare
+	Blur Out	Dispariție în estompare
+	Brightens inside a feathered circular mask	Luminează interiorul unei măști circulare cu margini estompate
+	Broadcast	Difuzare
+	CBR	CBR
+	Cancel Dynamic Trim	Anulare ajustare dinamică
+	Cancel Queued Export	Anulare export din coadă
+	Center Left	Centru stânga
+	Center Right	Centru dreapta
+	Center align text	Centrare text
+	Change Mask	Schimbare mască
+	Clear All Events	Golire toate evenimentele
+	Clear Edit Point Selection	Ștergere selecție puncte de editare
+	Clear Finished Exports	Golire exporturi finalizate
+	Clear Poster Frame	Ștergere cadru reprezentativ
+	Close Bin	Închidere coș
+	Close Sequence	Închidere secvență
+	Contains	Conține
+	Cut to Camera 1	Tăietură la camera 1
+	Cut to Camera 2	Tăietură la camera 2
+	Cut to Camera 3	Tăietură la camera 3
+	Cut to Camera 4	Tăietură la camera 4
+	Cut to Camera 5	Tăietură la camera 5
+	Cut to Camera 6	Tăietură la camera 6
+	Cut to Camera 7	Tăietură la camera 7
+	Cut to Camera 8	Tăietură la camera 8
+	Cut to Camera 9	Tăietură la camera 9
+	D1/DV NTSC (0.9091)	D1/DV NTSC (0,9091)
+	D1/DV PAL (1.0940)	D1/DV PAL (1,0940)
+	DVCPRO HD (1.5)	DVCPRO HD (1,5)
+	Darkens outside a feathered oval mask	Întunecă exteriorul unei măști ovale cu margini estompate
+	Decrease Audio Tracks Height	Micșorare înălțime piste audio
+	Decrease Clip Volume	Reducere volum clip
+	Decrease Clip Volume Many	Reducere mare volum clip
+	Decrease Font Size by Five Units	Micșorare font cu cinci unități
+	Decrease Font Size by One Unit	Micșorare font cu o unitate
+	Decrease Leading by Five Units	Reducere spațiere rânduri cu cinci unități
+	Decrease Leading by One Unit	Reducere spațiere rânduri cu o unitate
+	Decrease Video Tracks Height	Micșorare înălțime piste video
+	Delete Captions	Ștergere subtitrări
+	Delete Graphic Layer	Ștergere strat grafic
+	Delete Guide Template	Ștergere șablon de ghidaje
+	Delete Media Cache Files	Ștergere fișiere cache media
+	Discard Unsaved Changes	Renunțare la modificările nesalvate
+	Does Not Contain	Nu conține
+	Download Speech Model	Descărcare model de vorbire
+	Dynamic Trim Stop	Oprire ajustare dinamică
+	Edit Caption Text	Editare text subtitrare
+	Ellipse Tool	Instrumentul Elipsă
+	Ends With	Se termină cu
+	Entire Source	Toată sursa
+	EssentialSound	EssentialSound
+	Export Frame	Export cadru
+	Extend Next Edit To Playhead	Extindere tăietura următoare până la capul de redare
+	Extend Previous Edit To Playhead	Extindere tăietura anterioară până la capul de redare
+	Extend Selected Edit to Playhead	Extindere tăietura selectată până la capul de redare
+	Extend Selection Down	Extindere selecție în jos
+	Extend Selection Left	Extindere selecție la stânga
+	Extend Selection Right	Extindere selecție la dreapta
+	Extend Selection Up	Extindere selecție în sus
+	Fade In	Apariție treptată
+	Gaussian Blur from 0 to 60 over the last second	Estompare gaussiană de la 0 la 60 în ultima secundă
+	Gaussian Blur from 60 to 0 over the first second	Estompare gaussiană de la 60 la 0 în prima secundă
+	Generate Ducking Keyframes	Generare cadre cheie de atenuare automată
+	Go to Next Edit Point	Salt la punctul de editare următor
+	Go to Next Edit Point on Any Track	Salt la punctul de editare următor pe orice pistă
+	Go to Previous Edit Point	Salt la punctul de editare anterior
+	Go to Previous Edit Point on Any Track	Salt la punctul de editare anterior pe orice pistă
+	Go to Selected Clip End	Salt la sfârșitul clipului selectat
+	Go to Selected Clip Start	Salt la începutul clipului selectat
+	Go to Sequence End	Salt la sfârșitul secvenței
+	Go to Sequence Start	Salt la începutul secvenței
+	H.264	H.264
+	AV1	AV1
+	H.264 1920×1080 for video sharing sites, VBR 1 pass, 16 Mbps	H.264 1920×1080 pentru site-uri de partajare video, VBR 1 trecere, 16 Mbps
+	H.264 1920×1080, VBR 1 pass, 20 Mbps target, AAC 320 kbps	H.264 1920×1080, VBR 1 trecere, țintă 20 Mbps, AAC 320 kbps
+	H.264 1920×1080, VBR 2 pass, 18 Mbps	H.264 1920×1080, VBR 2 treceri, 18 Mbps
+	H.264 3840×2160 for video sharing sites, VBR 1 pass, 45 Mbps	H.264 3840×2160 pentru site-uri de partajare video, VBR 1 trecere, 45 Mbps
+	H.264 3840×2160, VBR 1 pass, 60 Mbps target, AAC 320 kbps	H.264 3840×2160, VBR 1 trecere, țintă 60 Mbps, AAC 320 kbps
+	H.264 3840×2160, VBR 2 pass, 50 Mbps	H.264 3840×2160, VBR 2 treceri, 50 Mbps
+	H.264 9:16 portrait for short-form social video, scaled to fill, 12 Mbps	H.264 9:16 portret pentru videoclipuri sociale scurte, scalat pentru umplere, 12 Mbps
+	H.264 at the sequence's frame size and rate; 0.05 bits per pixel	H.264 la dimensiunea și rata de cadre ale secvenței; 0,05 biți per pixel
+	H.264 at the sequence's frame size and rate; 0.1 bits per pixel	H.264 la dimensiunea și rata de cadre ale secvenței; 0,1 biți per pixel
+	H.264 at the sequence's frame size and rate; bitrate adapts to the frame size (0.2 bits per pixel)	H.264 la dimensiunea și rata de cadre ale secvenței; rata de biți se adaptează la dimensiunea cadrului (0,2 biți per pixel)
+	HD Anamorphic 1080 (1.333)	HD anamorfic 1080 (1,333)
+	Hand Tool	Instrumentul Mână
+	High Quality 1080p HD	Înaltă calitate 1080p HD
+	High Quality 2160p 4K	Înaltă calitate 2160p 4K
+	Image Sequence	Secvență de imagini
+	Increase Audio Tracks Height	Mărire înălțime piste audio
+	Increase Clip Volume	Creștere volum clip
+	Increase Clip Volume Many	Creștere mare volum clip
+	Increase Font Size by Five Units	Mărire font cu cinci unități
+	Increase Font Size by One Unit	Mărire font cu o unitate
+	Increase Leading by Five Units	Creștere spațiere rânduri cu cinci unități
+	Increase Leading by One Unit	Creștere spațiere rânduri cu o unitate
+	Increase Video Tracks Height	Mărire înălțime piste video
+	Large blocks resolving to the picture over the first second	Blocuri mari care se transformă în imagine în prima secundă
+	Left align text	Aliniere text la stânga
+	Looping GIF, 640×360 at 15 fps	GIF în buclă, 640×360 la 15 fps
+	Lower First	Câmpul inferior primul
+	MXF OP-Atom	MXF OP-Atom
+	MXF OP-Atom DNxHR (Avid)	MXF OP-Atom DNxHR (Avid)
+	MXF OP1a	MXF OP1a
+	MXF OP1a DNxHR HQ	MXF OP1a DNxHR HQ
+	MXF OP1a H.264	MXF OP1a H.264
+	MXF OP1a ProRes 422 HQ	MXF OP1a ProRes 422 HQ
+	MXF OP1a, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM, start timecode	MXF OP1a, DNxHR HQ (8 biți 4:2:2), PCM 24 de biți 48 kHz, cod temporal de început
+	MXF OP1a, H.264 High long GOP (0.3 bits per pixel), 24-bit 48 kHz PCM	MXF OP1a, H.264 High long GOP (0,3 biți per pixel), PCM 24 de biți 48 kHz
+	MXF OP1a, ProRes 422 HQ, 24-bit 48 kHz PCM, start timecode	MXF OP1a, ProRes 422 HQ, PCM 24 de biți 48 kHz, cod temporal de început
+	Main	Principal
+	Mark In (Hover Scrub)	Marcare intrare (parcurgere la trecerea mouse-ului)
+	Mark Out (Hover Scrub)	Marcare ieșire (parcurgere la trecerea mouse-ului)
+	Masks	Măști
+	Match Source – Adaptive High Bitrate	Potrivire cu sursa – rată de biți adaptivă mare
+	Match Source – Adaptive Low Bitrate	Potrivire cu sursa – rată de biți adaptivă mică
+	Match Source – Adaptive Medium Bitrate	Potrivire cu sursa – rată de biți adaptivă medie
+	Matches	Se potrivește cu
+	Maximize or Restore Active Frame	Maximizare sau restaurare cadru activ
+	Maximize or Restore Frame Under Cursor	Maximizare sau restaurare cadru de sub cursor
+	Media Browser Settings	Setări browser media
+	MediaBrowser	MediaBrowser
+	MediaCache	MediaCache
+	Merge Captions	Îmbinare subtitrări
+	Mixer	Mixer
+	Mosaic In	Apariție din mozaic
+	Move All Audio Targets Down	Mutare în jos a tuturor țintelor audio
+	Move All Audio Targets Up	Mutare în sus a tuturor țintelor audio
+	Move All Video Targets Down	Mutare în jos a tuturor țintelor video
+	Move All Video Targets Up	Mutare în sus a tuturor țintelor video
+	Move Selection Down	Mutare selecție în jos
+	Move Selection End	Mutare selecție la sfârșit
+	Move Selection Home	Mutare selecție la început
+	Move Selection Left	Mutare selecție la stânga
+	Move Selection Page Down	Mutare selecție o pagină în jos
+	Move Selection Page Up	Mutare selecție o pagină în sus
+	Move Selection Right	Mutare selecție la dreapta
+	Move Selection Up	Mutare selecție în sus
+	Multi-Camera Record On/Off Toggle	Comutare înregistrare cu mai multe camere pornit/oprit
+	Multicam	Mai multe camere (multicam)
+	Navigate to End of Segment	Navigare la sfârșitul segmentului
+	Navigate to Next Line	Navigare la rândul următor
+	Navigate to Next Word	Navigare la cuvântul următor
+	Navigate to Previous Line	Navigare la rândul anterior
+	Navigate to Previous Word	Navigare la cuvântul anterior
+	Navigate to Start of Segment	Navigare la începutul segmentului
+	Navigation	Navigare
+	Next Multi-Camera Page	Pagina următoare cu mai multe camere
+	Nudge Clip Selection Down	Deplasare fină a selecției de clipuri în jos
+	Nudge Clip Selection Left Five Frames	Deplasare fină a selecției de clipuri la stânga cu cinci cadre
+	Nudge Clip Selection Left One Frame	Deplasare fină a selecției de clipuri la stânga cu un cadru
+	Nudge Clip Selection Right Five Frames	Deplasare fină a selecției de clipuri la dreapta cu cinci cadre
+	Nudge Clip Selection Right One Frame	Deplasare fină a selecției de clipuri la dreapta cu un cadru
+	Nudge Clip Selection Up	Deplasare fină a selecției de clipuri în sus
+	Nudge Selected Object down by five	Deplasare fină a obiectului selectat în jos cu cinci
+	Nudge Selected Object down by one	Deplasare fină a obiectului selectat în jos cu unu
+	Nudge Selected Object to left by five	Deplasare fină a obiectului selectat la stânga cu cinci
+	Nudge Selected Object to left by one	Deplasare fină a obiectului selectat la stânga cu unu
+	Nudge Selected Object to right by five	Deplasare fină a obiectului selectat la dreapta cu cinci
+	Nudge Selected Object to right by one	Deplasare fină a obiectului selectat la dreapta cu unu
+	Nudge Selected Object up by five	Deplasare fină a obiectului selectat în sus cu cinci
+	Nudge Selected Object up by one	Deplasare fină a obiectului selectat în sus cu unu
+	Nudge Volume +1dB	Ajustare volum +1 dB
+	Nudge Volume +3dB	Ajustare volum +3 dB
+	Nudge Volume -1dB	Ajustare volum -1 dB
+	Nudge Volume -3dB	Ajustare volum -3 dB
+	Numbered BMP stills (24-bit)	Imagini BMP numerotate (24 de biți)
+	JPEG	JPEG
+	Targa	Targa
+	DPX	DPX
+	JPEG Sequence	Secvență JPEG
+	Targa Sequence	Secvență Targa
+	DPX Sequence	Secvență DPX
+	Numbered JPEG stills (quality 90)	Imagini JPEG numerotate (calitate 90)
+	Numbered Targa stills (24-bit, uncompressed)	Imagini Targa numerotate (24 de biți, necomprimate)
+	Numbered DPX stills (10-bit RGB)	Imagini DPX numerotate (RGB 10 biți)
+	OpenEXR	OpenEXR
+	OpenEXR Sequence	Secvență OpenEXR
+	Numbered OpenEXR stills (half float, linear, uncompressed)	Imagini OpenEXR numerotate (virgulă mobilă pe jumătate, liniare, necomprimate)
+	Numbered PNG stills at the sequence's frame size	Imagini PNG numerotate la dimensiunea cadrului secvenței
+	Numbered TIFF stills (RGB, 8-bit)	Imagini TIFF numerotate (RGB, 8 biți)
+	Opacity 0 → 100 % over the first second	Opacitate 0 → 100 % în prima secundă
+	Opacity 100 → 0 % over the last second	Opacitate 100 → 0 % în ultima secundă
+	Open Bin	Deschidere coș
+	Open Search	Deschidere căutare
+	PNG	PNG
+	PNG Sequence	Secvență PNG
+	Panel	Panou
+	Pen Tool	Instrumentul Peniță
+	PiP 35% Upper Right	PiP 35% dreapta sus
+	Picture-in-picture: 35 % scale in the upper right	Imagine în imagine: scalare 35 % în dreapta sus
+	Play Around	Redare în jur
+	Play In to Out with Preroll/Postroll	Redare de la intrare la ieșire cu interval înainte/după
+	Play from Playhead to Out Point	Redare de la capul de redare la punctul de ieșire
+	Play/Stop	Redare/oprire
+	Previous Multi-Camera Page	Pagina anterioară cu mai multe camere
+	Progressive	Progresiv
+	ProjectPanel	ProjectPanel
+	QuickTime (Motion JPEG)	QuickTime (Motion JPEG)
+	QuickTime, APV 422-10 (10-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-10 (10 biți 4:2:2), PCM 24 de biți 48 kHz
+	QuickTime, APV 422-12 (12-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, APV 422-12 (12 biți 4:2:2), PCM 24 de biți 48 kHz
+	QuickTime, DNxHR HQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR HQ (8 biți 4:2:2), PCM 24 de biți 48 kHz
+	QuickTime, DNxHR LB (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR LB (8 biți 4:2:2), PCM 24 de biți 48 kHz
+	QuickTime, DNxHR SQ (8-bit 4:2:2), 24-bit 48 kHz PCM	QuickTime, DNxHR SQ (8 biți 4:2:2), PCM 24 de biți 48 kHz
+	QuickTime, ProRes 422 HQ, 24-bit 48 kHz PCM	QuickTime, ProRes 422 HQ, PCM 24 de biți 48 kHz
+	QuickTime, ProRes 422 LT, 24-bit 48 kHz PCM	QuickTime, ProRes 422 LT, PCM 24 de biți 48 kHz
+	QuickTime, ProRes 422 Proxy, 24-bit 48 kHz PCM	QuickTime, ProRes 422 Proxy, PCM 24 de biți 48 kHz
+	QuickTime, ProRes 4444 (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4), PCM 24 de biți 48 kHz
+	QuickTime, ProRes 4444 (4:4:4) with alpha channel, 24-bit 48 kHz PCM	QuickTime, ProRes 4444 (4:4:4) cu canal alfa, PCM 24 de biți 48 kHz
+	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM	QuickTime, ProRes 4444 XQ (4:4:4), PCM 24 de biți 48 kHz
+	QuickTime, ProRes 422, 24-bit 48 kHz PCM	QuickTime, ProRes 422, PCM 24 de biți 48 kHz
+	Quit ADD Film	Ieșire din ADD Film
+	Rate Stretch Tool	Instrumentul Întindere a ratei
+	Razor Tool	Instrumentul Lamă
+	Rectangle Tool	Instrumentul Dreptunghi
+	Remix Tool	Instrumentul Remix
+	Right align text	Aliniere text la dreapta
+	Ripple Edit Tool	Instrumentul Editare cu ondulare
+	Ripple Trim Next Edit to Playhead	Ajustare cu ondulare a tăieturii următoare până la capul de redare
+	Ripple Trim Previous Edit to Playhead	Ajustare cu ondulare a tăieturii anterioare până la capul de redare
+	Rolling Edit Tool	Instrumentul Editare prin rulare
+	Select Camera 1	Selectare camera 1
+	Select Camera 2	Selectare camera 2
+	Select Camera 3	Selectare camera 3
+	Select Camera 4	Selectare camera 4
+	Select Camera 5	Selectare camera 5
+	Select Camera 6	Selectare camera 6
+	Select Camera 7	Selectare camera 7
+	Select Camera 8	Selectare camera 8
+	Select Camera 9	Selectare camera 9
+	Select Clip at Playhead	Selectare clip la capul de redare
+	Select Find Box	Selectare casetă de căutare
+	Select Next Clip	Selectare clipul următor
+	Select Next Panel	Selectare panoul următor
+	Select Previous Clip	Selectare clipul anterior
+	Select Previous Panel	Selectare panoul anterior
+	Select to Next Line	Selectare până la rândul următor
+	Select to Next Word	Selectare până la cuvântul următor
+	Select to Previous Line	Selectare până la rândul anterior
+	Select to Previous Word	Selectare până la cuvântul anterior
+	Select to Segment End	Selectare până la sfârșitul segmentului
+	Select to Segment Start	Selectare până la începutul segmentului
+	Selection Tool	Instrumentul Selecție
+	Set Comparison Reference	Setare referință de comparație
+	Set Creative Look	Setare aspect creativ
+	Set Input LUT	Setare LUT de intrare
+	Set Project Panel View	Setare vizualizare panou Proiect
+	Show Next Screen	Afișare ecranul următor
+	Show Previous Screen	Afișare ecranul anterior
+	Show Program Transcript	Afișare transcriere program
+	Shuttle Left	Derulare rapidă la stânga
+	Shuttle Right	Derulare rapidă la dreapta
+	Shuttle Slow Left	Derulare lentă la stânga
+	Shuttle Slow Right	Derulare lentă la dreapta
+	Shuttle Stop	Oprire derulare
+	Slide Clip Selection Left Five Frames	Alunecare selecție de clipuri la stânga cu cinci cadre
+	Slide Clip Selection Left One Frame	Alunecare selecție de clipuri la stânga cu un cadru
+	Slide Clip Selection Right Five Frames	Alunecare selecție de clipuri la dreapta cu cinci cadre
+	Slide Clip Selection Right One Frame	Alunecare selecție de clipuri la dreapta cu un cadru
+	Slide Tool	Instrumentul Alunecare
+	Slip Clip Selection Left Five Frames	Glisare selecție de clipuri la stânga cu cinci cadre
+	Slip Clip Selection Left One Frame	Glisare selecție de clipuri la stânga cu un cadru
+	Slip Clip Selection Right Five Frames	Glisare selecție de clipuri la dreapta cu cinci cadre
+	Slip Clip Selection Right One Frame	Glisare selecție de clipuri la dreapta cu un cadru
+	Slip Tool	Instrumentul Glisare
+	Social Vertical 1080×1920	Social vertical 1080×1920
+	Soft Vignette	Vinietă moale
+	Source In/Out	Intrare/ieșire sursă
+	Split Caption	Divizare subtitrare
+	Square Pixels (1.0)	Pixeli pătrați (1,0)
+	Stack Clips	Stivuire clipuri
+	Start Export Queue	Pornire coadă de export
+	Start Voice-over Recording	Pornire înregistrare voce
+	Step Back Five Frames	Cinci cadre înapoi
+	Step Back One Frame	Un cadru înapoi
+	Step Forward Five Frames	Cinci cadre înainte
+	Step Forward One Frame	Un cadru înainte
+	Stop Export Queue	Oprire coadă de export
+	Stop Multi-Camera Recording	Oprire înregistrare cu mai multe camere
+	Stop Voice-over Recording	Oprire înregistrare voce
+	Sync Voice-over Capture	Sincronizare captare voce
+	TIFF	TIFF
+	TIFF Sequence	Secvență TIFF
+	TextPanel	TextPanel
+	Thumbnail Size Next	Dimensiunea următoare a miniaturilor
+	Thumbnail Size Previous	Dimensiunea anterioară a miniaturilor
+	Toggle All Audio Targets	Comutare toate țintele audio
+	Toggle All Source Audio	Comutare tot audio sursă
+	Toggle All Source Video	Comutare tot video sursă
+	Toggle All Video Targets	Comutare toate țintele video
+	Toggle Audio During Scrubbing	Comutare audio în timpul parcurgerii
+	Toggle Full Screen	Comutare ecran complet
+	Toggle Mute for All Targeted Audio Tracks	Comutare fără sunet pentru toate pistele audio țintă
+	Toggle Solo for All Targeted Audio Tracks	Comutare solo pentru toate pistele audio țintă
+	Toggle Source/Program Monitor Focus	Comutare focalizare monitor sursă/program
+	Toggle Target Audio 1	Comutare țintă audio 1
+	Toggle Target Audio 2	Comutare țintă audio 2
+	Toggle Target Audio 3	Comutare țintă audio 3
+	Toggle Target Audio 4	Comutare țintă audio 4
+	Toggle Target Audio 5	Comutare țintă audio 5
+	Toggle Target Audio 6	Comutare țintă audio 6
+	Toggle Target Audio 7	Comutare țintă audio 7
+	Toggle Target Audio 8	Comutare țintă audio 8
+	Toggle Target Video 1	Comutare țintă video 1
+	Toggle Target Video 2	Comutare țintă video 2
+	Toggle Target Video 3	Comutare țintă video 3
+	Toggle Target Video 4	Comutare țintă video 4
+	Toggle Target Video 5	Comutare țintă video 5
+	Toggle Target Video 6	Comutare țintă video 6
+	Toggle Target Video 7	Comutare țintă video 7
+	Toggle Target Video 8	Comutare țintă video 8
+	Toggle Track Output for All Targeted Video Tracks	Comutare ieșire pistă pentru toate pistele video țintă
+	Toggle Trim Type	Comutare tip de ajustare
+	Toggle View	Comutare vizualizare
+	Track Select Backward Tool	Instrumentul Selecție pistă înapoi
+	Track Select Forward Tool	Instrumentul Selecție pistă înainte
+	Track Selected Mask	Urmărire mască selectată
+	Trim Next Edit to Playhead	Ajustare tăietura următoare până la capul de redare
+	Trim Previous Edit to Playhead	Ajustare tăietura anterioară până la capul de redare
+	Trimming	Ajustare tăieturi
+	Type Tool	Instrumentul Text
+	Unstack Clips	Desfacere stivă clipuri
+	Upper First	Câmpul superior primul
+	VBR, 1 pass	VBR, 1 trecere
+	VBR, 2 pass	VBR, 2 treceri
+	CRF (constant quality)	CRF (calitate constantă)
+	Vimeo 1080p Full HD	Vimeo 1080p Full HD
+	Vimeo 2160p 4K Ultra HD	Vimeo 2160p 4K Ultra HD
+	Voice-over Record	Înregistrare voce
+	Voiceover	Voce din off
+	WAV, stereo 48 kHz 16-bit PCM	WAV, stereo 48 kHz PCM pe 16 biți
+	WAV, stereo 48 kHz 24-bit PCM	WAV, stereo 48 kHz PCM pe 24 de biți
+	Warm Tint	Tentă caldă
+	Warm highlights, brown shadows	Lumini calde, umbre maro
+	Waveform Audio	Audio Waveform
+	Waveform Audio 48 kHz 16-bit	Audio Waveform 48 kHz 16 biți
+	Waveform Audio 48 kHz 24-bit	Audio Waveform 48 kHz 24 de biți
+	Web & Social	Web și rețele sociale
+	Work Area	Zonă de lucru
+	Write Automation	Scriere automatizare
+	YouTube 1080p Full HD	YouTube 1080p Full HD
+	YouTube 2160p 4K Ultra HD	YouTube 2160p 4K Ultra HD
+	Zoom Program Monitor to 100%	Zoom monitor de program la 100%
+	Zoom Program Monitor to Fit	Zoom monitor de program pentru încadrare
+	Zoom Source Monitor to 100%	Zoom monitor sursă la 100%
+	Zoom Source Monitor to Fit	Zoom monitor sursă pentru încadrare
+	Zoom Tool	Instrumentul Zoom
+	with:	cu:
+	Interface Language	Limba interfeței
+	System Language	Limba sistemului
+	Cinematic	Cinematic
+	Film Emulation	Emulare peliculă
+	Technical	Tehnic
+	Teal Shadows, Warm Skin	Umbre turcoaz, piele caldă
+	Night Exterior	Exterior de noapte
+	Golden Dusk	Amurg auriu
+	Steel Blue	Albastru oțel
+	Hard Sun	Soare puternic
+	Faded Print	Copie decolorată
+	Silver Retention	Retenție de argint
+	Cross Processed	Procesare încrucișată
+	Warm Negative	Negativ cald
+	Neutral Mono	Monocrom neutru
+	Hard Mono	Monocrom dur
+	Sepia Tone	Ton sepia
+	Cold Mono	Monocrom rece
+	Lift Shadows	Ridicare umbre
+	Protect Highlights	Protejare lumini
+	Half Saturation	Jumătate de saturație
+	Boost Vibrance	Amplificare vivacitate
+	Legal Range Squeeze	Comprimare în gama legală
+	A boxed label with a round pointer; move the label and the pointer follows.	O etichetă încadrată cu un indicator rotund; mutați eticheta și indicatorul o urmează.
+	A rounded tag that fits its text, with a status dot.	O etichetă rotunjită, potrivită textului, cu un punct de stare.
+	A title on a rounded card with a soft shadow.	Un titlu pe un card rotunjit, cu umbră moale.
+	Accent Color	Culoare de accent
+	Bar Color	Culoare bară
+	Box Color	Culoare casetă
+	Box Opacity	Opacitate casetă
+	Callout – Pointer	Indicator explicativ – săgeată
+	Callout – Tag	Indicator explicativ – etichetă
+	Callouts	Indicatoare explicative
+	Credits	Generic
+	Dot Color	Culoare punct
+	Heading	Titlu de secțiune
+	Large centred title, accent rule and subtitle.	Titlu mare centrat, linie de accent și subtitlu.
+	Lower Third – Rule	Banda inferioară – linie
+	Lower Third – Slab	Banda inferioară – placă
+	Lower Thirds	Benzi inferioare
+	Name Color	Culoare nume
+	Name Size	Dimensiune nume
+	Name and role on a coloured slab that widens with the name.	Nume și rol pe o placă colorată care se lărgește odată cu numele.
+	Name over a thin rule that always matches the name's width.	Nume deasupra unei linii subțiri care se potrivește întotdeauna cu lățimea numelui.
+	Pointer Color	Culoare indicator
+	Role	Rol
+	Rule Color	Culoare linie
+	Show Dot	Afișare punct
+	Show Role	Afișare rol
+	Slab Color	Culoare placă
+	Tag Color	Culoare etichetă
+	Title Color	Culoare titlu
+	Title Size	Dimensiune titlu
+	Title – Boxed	Titlu – încadrat
+	Title – Centered	Titlu – centrat
+	Titles	Titluri
+	Select an item to preview it	Selectați un element pentru a-l previzualiza
+	End Credits	Generic de final
+	End Credits – Roll	Generic de final – derulare
+	Ticker – Crawl	Bandă de știri – defilare
+	Centred credits that roll up from below the frame and leave at the top.	Generic centrat care urcă de sub cadru și iese prin partea de sus.
+	A news-style line that crawls in from the right and leaves at the left.	O linie în stil de știri care intră din dreapta și iese prin stânga.
+	out	ieșire
+	in	intrare
+	The language changed but could not be saved: {e}	Limba a fost schimbată, dar nu a putut fi salvată: {e}
+	no Chinese font is installed on this system; the interface stays in English	pe acest sistem nu este instalat niciun font chinezesc; interfața rămâne în engleză
+	no Korean font is installed on this system; the interface stays in English	pe acest sistem nu este instalat niciun font coreean; interfața rămâne în engleză
+	no Japanese font is installed on this system; the interface stays in English	pe acest sistem nu este instalat niciun font japonez; interfața rămâne în engleză
+	Show	Afișare
+	Sort	Sortare
+	Reverse the order	Inversare ordine
+	Grab bag	Amestec
+	Table	Tabel
+	No contributor data was built into this copy.	Această copie nu conține date despre contribuitori.
+	No model credits were built into this copy.	Această copie nu conține mențiuni despre modele.
+	Company	Companie
+	Model	Model
+	Version	Versiune
+	Commits	Commituri
+	% of all commits	% din toate commiturile
+	Lines +/−	Linii +/−
+	Audio output failed: playing without sound (check Settings > Audio Hardware)	Ieșirea audio a eșuat: redare fără sunet (verificați Setări > Hardware audio)
+	Audio output is not responding: playing without sound (check Settings > Audio Hardware)	Ieșirea audio nu răspunde: redare fără sunet (verificați Setări > Hardware audio)
+	Clip Speed / Duration	Viteză / durată clip
+	Speed:	Viteză:
+	Reverse Speed	Inversare viteză
+	Maintain Audio Pitch	Păstrare înălțime ton audio
+	Ripple Edit, Shifting Trailing Clips	Editare cu ondulare, cu deplasarea clipurilor următoare
+	About	Despre
+	Contributors	Contribuitori
+	Models	Modele
+	Main (8-bit)	Main (8 biți)
+	Main 10 (10-bit, HDR)	Main 10 (10 biți, HDR)
+	Main (8-bit; Main 10 for HDR sequences)	Main (8 biți; Main 10 pentru secvențele HDR)
+	Encoder	Codor
+	Hardware (H.265 has no software encoder)	Hardware (H.265 nu are codor software)
+	Hardware (AV1 has no software encoder)	Hardware (AV1 nu are codor software)
+	Text Properties	Proprietăți text
+	Text Box Height	Înălțime casetă text
+	Paragraph Text	Text de paragraf
+	Point Text	Text punctual
+	Text Layer Type	Tip strat de text
+	Text Styling	Stilizare text
+	New Color Matte	Fundal de culoare nou
+	Color Matte Color	Culoare fundal de culoare
+	Color:	Culoare:
+	 · {time} left	 · {time} rămas
+	Discard take	Renunțare la înregistrare
+	Voice-over take discarded	Înregistrarea vocii a fost eliminată
+	Binary assets added	Resurse binare adăugate
+	Binary assets removed	Resurse binare eliminate
+	Deselect All Project Items	Deselectare toate elementele proiectului
+	Display name	Nume afișat
+	First commit	Primul commit
+	H.265 (HEVC)	H.265 (HEVC)
+	Last commit	Ultimul commit
+	Line delta	Diferență de linii
+	Lines added	Linii adăugate
+	Lines deleted	Linii șterse
+	Merged PRs	PR-uri îmbinate
+	Name (A–Z)	Nume (A–Z)
+	Real name	Nume real
+	Select All Project Items	Selectare toate elementele proiectului
+	Username	Nume de utilizator
+	Vertical Type Tool	Instrumentul Text vertical
+	Go to previous keyframe	Salt la cadrul cheie anterior
+	Go to next keyframe	Salt la cadrul cheie următor
+	Add keyframe	Adăugare cadru cheie
+	Remove keyframe	Eliminare cadru cheie
+	Turn on animation and add keyframe	Activare animație și adăugare cadru cheie
+	Click to select, or click in empty space and drag to marquee select. Use Shift, Alt, and Ctrl for other options.	Faceți clic pentru a selecta sau faceți clic într-un spațiu gol și trageți pentru a selecta prin încadrare. Folosiți Shift, Alt și Ctrl pentru alte opțiuni.
+	Click to zoom in; Alt-click to zoom out.	Faceți clic pentru mărire; Alt-clic pentru micșorare.
+	Drag: move · Alt-click: smooth/corner · Ctrl-click: delete	Tragere: mutare · Alt-clic: neted/colț · Ctrl-clic: ștergere
+	Drag inward to round the corners	Trageți spre interior pentru a rotunji colțurile
+	Include Alpha Channel	Includere canal alfa
+	Sequence Settings	Setări secvență
+	Color Management	Gestionare culori
+	VR Properties	Proprietăți VR
+	Editing Mode:	Mod de editare:
+	Timebase:	Bază de timp:
+	Frame Size:	Dimensiune cadru:
+	Pixel Aspect Ratio:	Raport de aspect pixel:
+	Fields:	Câmpuri:
+	Channel Format:	Format canale:
+	Number of Channels:	Număr de canale:
+	Preview File Format:	Format fișier de previzualizare:
+	Working Color Space:	Spațiu de culoare de lucru:
+	Projection:	Proiecție:
+	Layout:	Aspect:
+	Captured View:	Vizualizare captată:
+	Video Previews	Previzualizări video
+	No Fields (Progressive Scan)	Fără câmpuri (scanare progresivă)
+	Custom ({ratio})	Personalizat ({ratio})
+	{rate} frames/second	{rate} cadre/secundă
+	{rate} fps Drop-Frame Timecode	Cod temporal {rate} fps cu omitere de cadre
+	{rate} fps Non Drop-Frame Timecode	Cod temporal {rate} fps fără omitere de cadre
+	{rate} fps Timecode	Cod temporal {rate} fps
+	horizontal	orizontal
+	vertical	vertical
+	Scale motion effects proportionally when changing frame size	Scalare proporțională a efectelor de mișcare la schimbarea dimensiunii cadrului
+	Maximum Bit Depth	Adâncime maximă de biți
+	Maximum Render Quality	Calitate maximă de randare
+	Composite in Linear Color	Compunere în culoare liniară
+	Auto Tone Map Media (HDR and log into SDR)	Mapare automată a tonurilor media (HDR și log în SDR)
+	Configure…	Configurare…
+	Not supported in ADD Film yet	Neacceptat încă în ADD Film
+	ADD Film always composites in linear light	ADD Film compune întotdeauna în lumină liniară
+	Loop marked range	Redare în buclă a intervalului marcat
+	Play Source	Redare sursă
+	Source Play/Stop	Redare/oprire sursă
+	Stop Source	Oprire sursă
+	New Sequence	Secvență nouă
+	Tracks	Piste
+	tracks	piste
+	Clear Transition	Ștergere tranziție
+	Set Transition Duration	Setare durată tranziție
+	Active	Activ
+	Appearance Mode	Mod de aspect
+	Dark Theme	Temă întunecată
+	Light Theme	Temă luminoasă
+	Next Appearance Mode	Modul de aspect următor
+	Sync with system	Sincronizare cu sistemul
+	UI Scale	Scalare interfață
+	Auto (system)	Automat (sistem)
+	In	Intrare
+	Out	Ieșire
+	Export Markers as CSV…	Export marcaje ca CSV…
+	Fill Type	Tip umplere
+	Gradient Angle	Unghi gradient
+	Linear Gradient	Gradient liniar
+	Solid	Uniform
+	GPU Rendering	Randare pe GPU
+	Composite on the GPU when available	Compunere pe GPU, când este disponibil
+	Text to Speech	Text în vorbire
+	Edit Narration	Editare narațiune
+	Dock Panel	Andocare panou
+	Undock Panel	Detașare panou
+	Docking Action	Acțiune de andocare
+	Resize floating panel	Redimensionare panou flotant
+	Project Notes	Note proiect
+	Get Project Notes	Obținere note proiect
+	Edit Project Notes	Editare note proiect
+	Notes for this project: to-dos, instructions, frame numbers… Saved with the project.	Note pentru acest proiect: sarcini, instrucțiuni, numere de cadre… Se salvează împreună cu proiectul.
+	Use Effect Shutter Angle	Folosire unghi obturator al efectului
+	Appearance Settings…	Setări aspect…
+	Add to favorites	Adăugare la favorite
+	Remove from favorites	Eliminare din favorite
+	Compression	Compresie
+	ZIP (1 scan line)	ZIP (1 linie de scanare)
+	ZIP (16 scan lines)	ZIP (16 linii de scanare)
+	Safe graphics mode: {mode}	Mod grafic sigur: {mode}
+	An earlier start failed with the default graphics. Updating the graphics driver usually fixes this.	O pornire anterioară a eșuat cu setările grafice implicite. De obicei, actualizarea driverului grafic rezolvă problema.
+	Use Default Graphics	Folosire setări grafice implicite
+	The default graphics are used from the next start.	Setările grafice implicite se folosesc de la următoarea pornire.
+	DirectX 12 only	Doar DirectX 12
+	software rendering	randare software
+	integrated GPU	GPU integrat
+	Label Color Presets	Presetări culori etichete
+	{name} (Modified)	{name} (modificat)
+	Revert to the preset's colors and names	Revenire la culorile și numele presetării
+	Import a preset file…	Import fișier de presetare…
+	Export the labels to a preset file…	Export etichete într-un fișier de presetare…
+	Show the presets folder	Afișare dosar de presetări
+	Delete this preset	Ștergere această presetare
+	Saves this session's log and shows it in your file manager.	Salvează jurnalul acestei sesiuni și îl afișează în managerul de fișiere.
+	Shows a report on this computer.	Afișează un raport despre acest computer.
+	Shows the version, community links and credits in an ADD Film window.	Afișează versiunea, linkurile comunității și mențiunile într-o fereastră ADD Film.
+	Couldn't open your web browser	Browserul web nu a putut fi deschis
+	Open this address in your browser yourself:	Deschideți singur această adresă în browser:
+	Reset Interface Zoom	Resetare zoom interfață
+	Track Color	Culoare pistă
+	Open a sequence to search its graphics	Deschideți o secvență pentru a-i căuta grafica
+	No text graphics in this sequence. Add text with the Type tool.	Nu există grafică text în această secvență. Adăugați text cu instrumentul Text.
+	No matching text.	Niciun text corespunzător.
+	Set Playhead	Setare cap de redare
+	Edit Marker…	Editare marcaj…
+	In:	Intrare:
+	Marker Color:	Culoare marcaj:
+	Options:	Opțiuni:
+	Comment Marker	Marcaj de comentariu
+	Chapter Marker	Marcaj de capitol
+	Segmentation Marker	Marcaj de segmentare
+	Web Link	Link web
+	Flash Cue Point	Punct de reper Flash
+	Invalid duration: {error}	Durată nevalidă: {error}
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and ADD Film has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) necesită un codor hardware (NVENC pe plăcile NVIDIA, VideoToolbox pe macOS); pe acest computer nu s-a găsit niciunul, iar ADD Film nu are încă un codor H.265 software. Alegeți în schimb H.264 sau ProRes.
+	AV1 needs a hardware encoder; none was found on this machine, and ADD Film has no software AV1 encoder yet.	AV1 necesită un codor hardware; pe acest computer nu s-a găsit niciunul, iar ADD Film nu are încă un codor AV1 software.
+	Enter a positive duration within the supported speed range.	Introduceți o durată pozitivă în intervalul de viteză acceptat.
+	Show Video Names	Afișare nume video
+	Show Audio Names	Afișare nume audio
+	Video Names	Nume video
+	Audio Names	Nume audio
+	The control server is disabled: ADD_FILM_CONTROL_TOKEN must contain 64 random hex characters (see docs/control-protocol.md)	Serverul de control este dezactivat: ADD_FILM_CONTROL_TOKEN trebuie să conțină 64 de caractere hexazecimale aleatorii (vedeți docs/control-protocol.md)
+	Clip Mismatch Warning	Avertisment de nepotrivire a clipului
+	This clip does not match the sequence settings.	Acest clip nu se potrivește cu setările secvenței.
+	Clip: {settings}	Clip: {settings}
+	Sequence: {settings}	Secvență: {settings}
+	Change the sequence to match the clip's settings?	Modificați secvența pentru a se potrivi cu setările clipului?
+	Change Sequence Settings	Modificare setări secvență
+	Keep Existing Settings	Păstrare setări existente
+	Temporal Interpolation	Interpolare în timp
+	Select items to clear	Selectați elementele de golit
+	Opens in your web browser: {url}	Se deschide în browserul web: {url}
+	A range marker needs a positive duration	Un marcaj de interval necesită o durată pozitivă
+	Add Custom Color	Adăugare culoare personalizată
+	Add and apply	Adăugare și aplicare
+	Add color	Adăugare culoare
+	Add custom color	Adăugați culoare personalizată
+	Add custom color…	Adăugați culoare personalizată…
+	Author	Autor
+	Chapter	Capitol
+	Choose Color…	Alegere culoare…
+	Choose color with system picker	Alegere culoare cu selectorul sistemului
+	Color picker	Selector de culori
+	Color selected markers	Colorare marcaje selectate
+	Custom Color…	Culoare personalizată…
+	Delete Marker	Ștergere marcaj
+	Delete selected markers	Ștergere marcaje selectate
+	Edit Custom Color	Editare culoare personalizată
+	Edit Marker	Editare marcaj
+	Edit color	Editare culoare
+	Editing or removing a swatch leaves assigned colors unchanged.	Editarea sau eliminarea unei mostre nu schimbă culorile deja atribuite.
+	Enter six hex digits, for example FF80C0.	Introduceți șase cifre hexazecimale, de exemplu FF80C0.
+	Hex	Hex
+	Hex color	Culoare hex
+	Manage Colors	Gestionare culori salvate
+	Manage Colors…	Gestionare culori salvate…
+	Marker owner is unavailable	Proprietarul marcajului nu este disponibil
+	No markers	Niciun marcaj
+	No matching markers	Niciun marcaj corespunzător
+	No saved colors	Nicio culoare salvată
+	No sequence open	Nicio secvență deschisă
+	No source clip open	Niciun clip sursă deschis
+	Notes	Note
+	Project Colors	Culori proiect
+	Range marker	Marcaj de interval
+	Remove saved color	Eliminare culoare salvată
+	Save color	Salvare culoare
+	Search markers	Căutare marcaje
+	Search name, notes, author	Căutare după nume, note, autor
+	Select all	Selectare totală
+	Select all visible markers	Selectare toate marcajele vizibile
+	Sequence: {name}	Secvență: {name}
+	Source: {name}	Sursă: {name}
+	Source: {name} (shared source markers)	Sursă: {name} (marcaje de sursă partajate)
+	System color picker unavailable: {error}	Selectorul de culori al sistemului nu este disponibil: {error}
+	Time is outside the supported range	Timpul este în afara intervalului acceptat
+	{count} selected	{count} selectate
+	Remove Custom Color	Eliminare culoare personalizată
+	Edit Markers	Editare marcaje
+	Delete Markers	Ștergere marcaje
+	Marker changed or was removed. Reopen it to continue.	Marcajul a fost modificat sau eliminat. Redeschideți-l pentru a continua.
+	URL	URL
+	Open Link	Deschidere link
+	Opens this address in your web browser	Deschide această adresă în browserul web
+	Enter a valid HTTP or HTTPS URL without credentials	Introduceți un URL HTTP sau HTTPS valid, fără date de autentificare
+	Previous	Anterior
+	Next	Următor
+	Enter a valid HH:MM:SS:FF timecode	Introduceți un cod temporal valid HH:MM:SS:FF
+	Open Presets Folder	Deschidere dosar de presetări
+	Scan Presets Folder	Scanare dosar de presetări
+	From preset file:	Din fișierul de presetare:
+	No presets folder: the app has no data directory	Niciun dosar de presetări: aplicația nu are un director de date
+	Imported {n} preset(s)	S-au importat {n} presetare(ări)
+	Imported {n} preset(s); {skipped} skipped	S-au importat {n} presetare(ări); {skipped} omise
+	Imported {n} preset(s); {warnings} with unsupported parameters	S-au importat {n} presetare(ări); {warnings} cu parametri neacceptați
+	Imported {n} preset(s); {skipped} skipped, {warnings} with unsupported parameters	S-au importat {n} presetare(ări); {skipped} omise, {warnings} cu parametri neacceptați
+	Imported {n} preset(s); not imported: {error}	S-au importat {n} presetare(ări); neimportate: {error}
+	Preset library updated: {imported} loaded, {removed} removed	Biblioteca de presetări a fost actualizată: {imported} încărcate, {removed} eliminate
+	Preset library updated	Biblioteca de presetări a fost actualizată
+	Preset library is up to date	Biblioteca de presetări este la zi
+	High 10	High 10
+	10-bit color	Culoare pe 10 biți
+	All Intra	Toate intra
+	Every frame a keyframe (edit-friendly, larger files)	Fiecare cadru este cadru cheie (ușor de editat, fișiere mai mari)
+	H.264 High 10 Master	Master H.264 High 10
+	H.264 High 10 Intra	H.264 High 10 Intra
+	H.264 High 10 (10-bit 4:2:0) at the sequence's size, constant quality CRF 16, AAC 320 kbps; a 10-bit master	H.264 High 10 (10 biți 4:2:0) la dimensiunea secvenței, calitate constantă CRF 16, AAC 320 kbps; un master pe 10 biți
+	H.264 High 10 Intra (10-bit 4:2:0, every frame a keyframe), CRF 12, AAC 320 kbps; an edit-friendly intermediate	H.264 High 10 Intra (10 biți 4:2:0, fiecare cadru este cadru cheie), CRF 12, AAC 320 kbps; un format intermediar ușor de editat
+	List Color Grading Presets	Listare presetări de corecție de culoare creativă
+	Apply Color Grading Preset	Aplicare presetare de corecție de culoare creativă
+	Color Grading Preset Thumbnails	Miniaturi presetări de corecție de culoare creativă
+	Toggle Color Grading Section	Comutare secțiune de corecție de culoare creativă
+	Color Grading Section	Secțiune de corecție de culoare creativă
+	Read Video Scopes	Citire osciloscoape video
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API for H.264 and HEVC on Linux) for the streams it supports, and ADD Film's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	Decodare hardware: modul Automat folosește decodorul video al sistemului (VideoToolbox pe macOS, Media Foundation pe Windows, VA-API pentru H.264 și HEVC pe Linux) pentru fluxurile pe care le acceptă și decodorul propriu al ADD Film pentru restul sau dacă hardware-ul eșuează. Media deja deschisă își păstrează decodorul până la redeschidere.
+	1/2	1/2
+	Audio output failed: playing without sound (check Settings ▸ Audio Hardware)	Ieșirea audio a eșuat: redare fără sunet (verificați Setări ▸ Hardware audio)
+	Audio output is not responding: playing without sound (check Settings ▸ Audio Hardware)	Ieșirea audio nu răspunde: redare fără sunet (verificați Setări ▸ Hardware audio)
+	Check for Updates…	Căutare actualizări…
+	Checking for updates…	Se caută actualizări…
+	Could not check for updates:\n{error}	Nu s-au putut căuta actualizări:\n{error}
+	ADD Film Updates	Actualizări ADD Film
+	ADD Film {version} is currently the newest version available.	ADD Film {version} este în prezent cea mai nouă versiune disponibilă.
+	Looks for a newer ADD Film release and offers to update.	Caută o versiune mai nouă de ADD Film și oferă actualizarea.
+	Set Work Area Bar In Point	Setare punct de intrare al barei zonei de lucru
+	Set Work Area Bar Out Point	Setare punct de ieșire al barei zonei de lucru
+	1 frame ({seconds} s)	1 cadru ({seconds} s)
+	Add Track	Adăugare pistă
+	Caption Export Settings	Setări de export al subtitrărilor
+	Delete Track	Ștergere pistă
+	Duration (frames):	Durată (cadre):
+	Exported {path} as {format}, from its file extension	S-a exportat {path} ca {format}, după extensia fișierului
+	Responsive Design – Time remaps the graphic's layer keyframes; clip effects like Opacity and Motion keep media time	Design adaptiv – timp remapează cadrele cheie ale straturilor graficii; efectele clipului, precum Opacitate și Mișcare, păstrează timpul media
+	Set as Default Transition	Setare ca tranziție implicită
+	Source In/Out is only 1 frame. Choose Entire Source to export the whole sequence.	Intrarea/ieșirea sursei are doar 1 cadru. Alegeți Toată sursa pentru a exporta întreaga secvență.
+	When enabled, GIF transparency is on/off: alpha below 128 is transparent; 128 and above is opaque.	Când este activată, transparența GIF este pornit/oprit: alfa sub 128 este transparent; 128 și peste este opac.
+	{frames} frames ({seconds} s)	{frames} cadre ({seconds} s)
+	{name} already exists, so nothing was exported. To replace it, choose it in the save dialog.	{name} există deja, așa că nu s-a exportat nimic. Pentru a-l înlocui, alegeți-l în fereastra de salvare.
+	A clean-room, pure-Rust non-linear video editor by ADD Individual Solutions Ltd, based on FilmCraft by the ArtCraft Team.	Un editor video neliniar clean-room, scris integral în Rust, de ADD Individual Solutions Ltd, bazat pe FilmCraft de echipa ArtCraft.

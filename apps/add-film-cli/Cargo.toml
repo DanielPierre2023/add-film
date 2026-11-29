@@ -1,0 +1,37 @@
+[package]
+name = "add-film-cli"
+description = "ADD Film headless CLI and MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "add-film-cli"
+path = "src/main.rs"
+
+[features]
+default = []
+# Speech-to-text (Text panel ▸ Transcribe) with Whisper on the CPU, and model downloads.
+whisper = ["add-film-engine/whisper", "add-film-engine/speech-download"]
+
+[dependencies]
+add-film-engine = { workspace = true }
+add-film-export = { workspace = true }
+add-film-project = { workspace = true }
+add-film-render = { workspace = true }
+add-film-time = { workspace = true }
+add-film-gpu = { workspace = true }
+add-film-media = { workspace = true }
+add-film-codecs = { workspace = true }
+add-film-platform = { workspace = true }
+craft-media = { workspace = true, features = ["mpegts", "mxf", "ogg"] }
+add-film-automation = { workspace = true }
+serde_json = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+
+[dev-dependencies]
+add-film-testkit = { workspace = true }
+tempfile = "3"

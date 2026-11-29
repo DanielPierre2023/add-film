@@ -1,26 +1,26 @@
 {
-  "id": "filmcraft",
-  "name": "FilmCraft",
-  "upgradeCode": "31E6FB14-9DBC-41DD-B24B-26B71FB31B62",
+  "id": "add-film",
+  "name": "ADD Film",
+  "upgradeCode": "618692BA-A746-4C8E-A541-D8ADAB60F068",
   "sources": [
-    "filmcraft.wxs"
+    "add-film.wxs"
   ],
-  "icon": "assets/app-icon/filmcraft.ico",
+  "icon": "assets/app-icon/add-film.ico",
   "localization": [],
   "extensions": [
     "UI"
   ],
   "payloads": [
     "NOTICE",
-    "filmcraft-cli.exe",
-    "filmcraft.exe"
+    "add-film-cli.exe",
+    "add-film.exe"
   ],
   "registry": [
     [
       "-1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\filmcraft.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\add-film.exe",
       "",
-      "[#FilmcraftExe]"
+      "[#AddFilmExe]"
     ]
   ],
   "mode": "dualScope"

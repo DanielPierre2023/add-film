@@ -18,7 +18,7 @@ Clips dragged from the Project panel can be dropped across the entire Script can
 
 Offline or deleted-source candles and thumbnails accept recovery drops before new-setup creation. Their menus also offer **Rebind to Selected Project Clip**. Recovery reconnects matching candles across scripts using the original Project source ID or retained footage fingerprint, never a filename match, in one Undo step. Matching footage preserves marks and styling; incompatible footage or a source span excluding existing marks requires review before a whole-batch replacement can clear marks. Without a retained source ID or fingerprint, only the targeted candle can be identified safely. Ordinary candle rebinding without a row selection retains its review safeguards.
 
-| Control | FilmCraft state |
+| Control | ADD Film state |
 | --- | --- |
 | Font and size | Text-size control in the gear menu; font-family choice pending. |
 | Left margin, text width | Gear controls and draggable ruler markers. |
@@ -30,7 +30,7 @@ Offline or deleted-source candles and thumbnails accept recovery drops before ne
 | Show Line Number | Gear toggle. |
 | Interpolate Position | Double-clicking a candle cues Source at its start when unmarked, or interpolates between surrounding script marks by row. Continuous playback behavior remains pending. |
 | Hold Slates Onscreen | Pending; requires scroll behavior design. |
-| Script Window Background / White Background | Uses FilmCraft theme; white override pending. |
+| Script Window Background / White Background | Uses ADD Film theme; white override pending. |
 | Show Row Colors | Gear toggle. |
 
-Possible context actions include Play, Delete, Find in Project, Add Script Mark, Apply/Clear Color to Range, Set Font, Script Settings, Show Script in Project, and Hide Sidebar. FilmCraft currently exposes mark, color-range, and Find in Project actions through its Script and Project controls. The other context actions are not implemented by this inventory.
+Possible context actions include Play, Delete, Find in Project, Add Script Mark, Apply/Clear Color to Range, Set Font, Script Settings, Show Script in Project, and Hide Sidebar. ADD Film currently exposes mark, color-range, and Find in Project actions through its Script and Project controls. The other context actions are not implemented by this inventory.

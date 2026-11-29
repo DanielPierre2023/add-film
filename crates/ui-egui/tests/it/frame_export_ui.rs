@@ -1,40 +1,40 @@
 use super::support::step_repaint as step;
 use egui_kittest::Harness;
-use filmcraft_engine::Session;
-use filmcraft_time::{FrameRate, Tick};
-use filmcraft_ui_egui::{FilmcraftApp, dock::PanelKind, menus};
+use add_film_engine::Session;
+use add_film_time::{FrameRate, Tick};
+use add_film_ui_egui::{AddFilmApp, dock::PanelKind, menus};
 use serde_json::json;
 use std::sync::{Arc, Mutex};
 
-fn harness() -> Harness<'static, FilmcraftApp> {
+fn harness() -> Harness<'static, AddFilmApp> {
     let mut s = Session::default();
     s.execute("file.newSequence", json!({"name":"Program clip","width":128,"height":72,"fps":24})).unwrap();
-    let item = filmcraft_engine::demo::add_generator(
+    let item = add_film_engine::demo::add_generator(
         Arc::make_mut(&mut s.project),
         &s.media,
-        filmcraft_media::generators::GeneratorSource::new(
-            filmcraft_media::Generator::Demo(filmcraft_media::DemoScene::Aurora),
+        add_film_media::generators::GeneratorSource::new(
+            add_film_media::Generator::Demo(add_film_media::DemoScene::Aurora),
             128,
             72,
             FrameRate::FPS_24,
             Tick::from_seconds_f64(5.0),
         ),
         "Source clip",
-        filmcraft_project::Label::Iris,
+        add_film_project::Label::Iris,
         None,
     );
     s.execute("source.open", json!({"item":item.0})).unwrap();
     let mut h = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).build_eframe(move |cc| {
-        filmcraft_ui_egui::framework::install_headless(&cc.egui_ctx);
-        FilmcraftApp::new(s)
+        add_film_ui_egui::framework::install_headless(&cc.egui_ctx);
+        AddFilmApp::new(s)
     });
     for _ in 0..3 {
         step(&mut h);
     }
     h
 }
-fn click(h: &mut Harness<'static, FilmcraftApp>, id: &str) {
-    fn center(h: &Harness<'static, FilmcraftApp>, id: &str) -> egui::Pos2 {
+fn click(h: &mut Harness<'static, AddFilmApp>, id: &str) {
+    fn center(h: &Harness<'static, AddFilmApp>, id: &str) -> egui::Pos2 {
         let e = h.state().auto.elements.iter().find(|e| e.id == id).or_else(|| h.state().auto.find(id)).unwrap_or_else(|| {
             panic!(
                 "missing {id}; available {:?}",
@@ -56,7 +56,7 @@ fn click(h: &mut Harness<'static, FilmcraftApp>, id: &str) {
     }
     step(h);
 }
-fn has(h: &Harness<'static, FilmcraftApp>, id: &str) -> bool {
+fn has(h: &Harness<'static, AddFilmApp>, id: &str) -> bool {
     h.state().auto.elements.iter().any(|e| e.id == id)
 }
 
@@ -274,7 +274,7 @@ fn clicking_outside_dismisses_without_export_and_dropdowns_stay_open() {
         assert_eq!(h.state().auto.elements.iter().find(|e| e.id == "exportFrame.depth").unwrap().label, "16 Bit");
         click(&mut h, "header.mode.export");
         assert!(!has(&h, "exportFrame.name"));
-        assert_eq!(h.state().ui.mode, filmcraft_ui_egui::state::Mode::Export);
+        assert_eq!(h.state().ui.mode, add_film_ui_egui::state::Mode::Export);
         assert_eq!(h.state().session.project.items.len(), count);
     }
     let mut h = harness();

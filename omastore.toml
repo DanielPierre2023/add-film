@@ -1,11 +1,11 @@
 kind = "app"
 categories = ["AudioVideo", "Video", "AudioVideoEditing"]
-icon = "assets/app-icon/hicolor/256x256/apps/ai.storyteller.filmcraft.png"
+icon = "assets/app-icon/hicolor/256x256/apps/com.addindividualsolutions.add-film.png"
 
 [linux.x86_64]
-asset = "filmcraft-{version}-linux-x86_64.tar.gz"
-exec = "filmcraft-{version}-linux-x86_64/bin/filmcraft"
+asset = "add-film-{version}-linux-x86_64.tar.gz"
+exec = "add-film-{version}-linux-x86_64/bin/add-film"
 
 [linux.aarch64]
-asset = "filmcraft-{version}-linux-aarch64.tar.gz"
-exec = "filmcraft-{version}-linux-aarch64/bin/filmcraft"
+asset = "add-film-{version}-linux-aarch64.tar.gz"
+exec = "add-film-{version}-linux-aarch64/bin/add-film"

@@ -20,8 +20,8 @@ use std::io::Cursor;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, LazyLock};
 
-use filmcraft_frame::{AudioBuffer, VideoFrame};
-use filmcraft_time::{FrameRate, TICKS_PER_SECOND, Tick};
+use add_film_frame::{AudioBuffer, VideoFrame};
+use add_film_time::{FrameRate, TICKS_PER_SECOND, Tick};
 use image::codecs::gif::GifDecoder;
 use image::codecs::png::PngDecoder;
 use image::{AnimationDecoder, Delay, Frames, ImageDecoder, Limits};
@@ -250,7 +250,7 @@ impl AnimatedSource {
                 par: (1, 1),
                 codec: format.codec().into(),
                 pixel_format: if has_alpha { "RGBA 8-bit".into() } else { "RGB 8-bit".into() },
-                color: filmcraft_color::ColorInfo::SRGB_FULL,
+                color: add_film_color::ColorInfo::SRGB_FULL,
                 has_alpha,
                 bitrate: None,
                 hdr: None,

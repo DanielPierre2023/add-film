@@ -18,11 +18,11 @@
 
 use crate::widgets::CenteredDialog as _;
 use egui::{Align2, RichText};
-use filmcraft_project::{FindOp, find::COLUMNS};
+use add_film_project::{FindOp, find::COLUMNS};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 
-use crate::FilmcraftApp;
+use crate::AddFilmApp;
 use crate::dock::PanelKind;
 use crate::native_dialogs::FileDialog;
 use crate::state::ClipDialogDraft;
@@ -100,25 +100,25 @@ fn dialog_command(id: &str) -> Option<&'static str> {
     })
 }
 
-fn enabled(app: &FilmcraftApp, id: &str) -> Result<(), String> {
-    filmcraft_engine::find_command(id).map_or(Ok(()), |c| (c.enabled)(&app.session))
+fn enabled(app: &AddFilmApp, id: &str) -> Result<(), String> {
+    add_film_engine::find_command(id).map_or(Ok(()), |c| (c.enabled)(&app.session))
 }
 
 /// Checkmark state of this module's toggles in the menus.
-pub fn checked(app: &FilmcraftApp, id: &str) -> Option<bool> {
+pub fn checked(app: &AddFilmApp, id: &str) -> Option<bool> {
     (id == "view.dynamicAudioWaveforms").then_some(app.ui.extras.dynamic_waveforms)
 }
 
 /// Project Settings ▸ General ▸ Renderer is "Software Only": the Program monitor composites on
 /// the CPU.
-pub fn software_renderer(app: &FilmcraftApp) -> bool {
-    app.session.project.settings.renderer == filmcraft_engine::project_tools::RENDERER_SOFTWARE
+pub fn software_renderer(app: &AddFilmApp) -> bool {
+    app.session.project.settings.renderer == add_film_engine::project_tools::RENDERER_SOFTWARE
 }
 
 /// Hand a path to the operating system (open it in its default application, or reveal it in the
 /// file manager). The host hook does it on the desktop; otherwise the path is opened as a
 /// `file://` URL.
-pub fn open_path(app: &mut FilmcraftApp, ctx: &egui::Context, path: &str, reveal: bool) -> Result<(), String> {
+pub fn open_path(app: &mut AddFilmApp, ctx: &egui::Context, path: &str, reveal: bool) -> Result<(), String> {
     app.ui.extras.opened.push(path.to_string());
     if app.ui.extras.opened.len() > 50 {
         app.ui.extras.opened.remove(0);
@@ -134,15 +134,15 @@ pub fn open_path(app: &mut FilmcraftApp, ctx: &egui::Context, path: &str, reveal
 }
 
 /// Where Reveal Log Files points: `<data dir>/Logs` (a private folder in the temp folder without a data directory).
-pub fn logs_dir(app: &FilmcraftApp) -> Result<std::path::PathBuf, String> {
+pub fn logs_dir(app: &AddFilmApp) -> Result<std::path::PathBuf, String> {
     match app.session.prefs_path.as_ref().and_then(|p| p.parent()) {
         Some(d) => Ok(d.join("Logs")),
-        None => filmcraft_engine::private_temp_dir().map(|d| d.join("Logs")).map_err(|e| format!("no private temporary folder: {e}")),
+        None => add_film_engine::private_temp_dir().map(|d| d.join("Logs")).map_err(|e| format!("no private temporary folder: {e}")),
     }
 }
 
 /// Write this session's log (system report and the command journal) into [`logs_dir`].
-fn write_session_log(app: &FilmcraftApp) -> Result<std::path::PathBuf, String> {
+fn write_session_log(app: &AddFilmApp) -> Result<std::path::PathBuf, String> {
     let dir = logs_dir(app)?;
     std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     let path = dir.join(format!("session-{}.log", std::process::id()));
@@ -155,8 +155,8 @@ fn write_session_log(app: &FilmcraftApp) -> Result<std::path::PathBuf, String> {
 }
 
 /// The engine's report plus the GPU adapter (wgpu) when the GPU compositor is on.
-pub fn system_report(app: &FilmcraftApp) -> Value {
-    let mut r = filmcraft_engine::project_tools::system_report();
+pub fn system_report(app: &AddFilmApp) -> Value {
+    let mut r = add_film_engine::project_tools::system_report();
     let gpu = app.gpu.as_ref().map(|g| {
         let i = g.render_state.adapter.get_info();
         json!({"name": i.name, "backend": format!("{:?}", i.backend), "type": format!("{:?}", i.device_type), "driver": i.driver, "driverInfo": i.driver_info})
@@ -175,7 +175,7 @@ pub fn system_report(app: &FilmcraftApp) -> Value {
 /// `dialogs`: whether a command sent without parameters may open its dialog (a menu, a shortcut,
 /// `ui.menu.invoke`); from `engine.execute` it may not (#1540), and the command goes on to the
 /// engine instead. The UI commands above the dialogs answer either way.
-pub fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, params: &Value, dialogs: bool) -> Option<Result<Value, String>> {
+pub fn route(app: &mut AddFilmApp, ctx: &egui::Context, id: &str, params: &Value, dialogs: bool) -> Option<Result<Value, String>> {
     // New Item sends the bin it was clicked in (null = root); the Color Matte dialog takes it
     let carried = if id == "file.newColorMatte" { crate::panels::project::bin_only(params) } else { None };
     let empty = params.as_object().is_none_or(|m| m.is_empty()) || carried.is_some();
@@ -212,7 +212,7 @@ pub fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, params: &Val
             if let Ok(v) = &r {
                 let mut peaks = app.tl.peaks.lock().unwrap_or_else(|e| e.into_inner());
                 for i in v["items"].as_array().cloned().unwrap_or_default() {
-                    let item = filmcraft_engine::project::ItemId(i.as_u64().unwrap_or_default());
+                    let item = add_film_engine::project::ItemId(i.as_u64().unwrap_or_default());
                     peaks.retain(|(it, _), _| *it != item);
                 }
             }
@@ -226,7 +226,7 @@ pub fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, params: &Val
             let (filter, ext, name) = if id == "file.exportAle" {
                 (tl!("Avid Log Exchange"), "ale", format!("{}.ale", app.session.project.name))
             } else {
-                (tl!("FilmCraft Project"), "fcproj", tlf!("{name} Selection.fcproj", name = app.session.project.name))
+                (tl!("ADD Film Project"), "fcproj", tlf!("{name} Selection.fcproj", name = app.session.project.name))
             };
             let mut p = params.clone();
             if !p.is_object() {
@@ -245,12 +245,12 @@ pub fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, params: &Val
                 return Some(Err(e));
             }
             // the clip is fixed now, not when the dialog closes
-            let has_lumetri = |c: &filmcraft_project::ClipId| {
+            let has_lumetri = |c: &add_film_project::ClipId| {
                 let (_, it) = app.session.active_sequence()?.find_item(*c)?;
                 it.effects.iter().any(|e| e.enabled && e.effect == "lumetri").then(|| (c.0, it.name.clone()))
             };
             let found = match params.get("clip").and_then(Value::as_u64) {
-                Some(c) => has_lumetri(&filmcraft_project::ClipId(c)),
+                Some(c) => has_lumetri(&add_film_project::ClipId(c)),
                 None => app.session.state.selection.iter().find_map(has_lumetri),
             };
             let Some((clip, stem)) = found.map(|(c, n)| (c, Some(n))) else { return Some(Err("select a clip with Color Grading".into())) };
@@ -275,7 +275,7 @@ pub fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, params: &Val
         }
         "file.mediaPropertiesFile" if params.get("path").is_none() && dialogs => {
             let exts: Vec<&str> =
-                filmcraft_media::VIDEO_EXTENSIONS.iter().chain(filmcraft_media::AUDIO_EXTENSIONS).chain(filmcraft_media::STILL_EXTENSIONS).copied().collect();
+                add_film_media::VIDEO_EXTENSIONS.iter().chain(add_film_media::AUDIO_EXTENSIONS).chain(add_film_media::STILL_EXTENSIONS).copied().collect();
             let id = id.to_string();
             return Some(app.pick(FileDialog::open_file(tl!("Media"), &exts), move |app, paths| {
                 let Some(path) = paths.into_iter().next() else { return Ok(Value::Null) };
@@ -306,7 +306,7 @@ pub fn route(app: &mut FilmcraftApp, ctx: &egui::Context, id: &str, params: &Val
 }
 
 /// Initial parameters (and display info) of a dialog.
-fn defaults(app: &mut FilmcraftApp, cmd: &str, id: &str, bin: Option<Option<u64>>) -> Result<(Value, Value), String> {
+fn defaults(app: &mut AddFilmApp, cmd: &str, id: &str, bin: Option<Option<u64>>) -> Result<(Value, Value), String> {
     let shown_bin = bin.unwrap_or_else(|| crate::panels::project::shown_bin(app));
     let s = &mut app.session;
     Ok(match cmd {
@@ -337,7 +337,7 @@ fn defaults(app: &mut FilmcraftApp, cmd: &str, id: &str, bin: Option<Option<u64>
             };
             let st = s.project.settings.clone();
             let general = s.execute("file.projectSettings.general", json!({})).map_err(|e| e.to_string())?;
-            let scratch = filmcraft_engine::project_tools::scratch_paths(s);
+            let scratch = add_film_engine::project_tools::scratch_paths(s);
             let ingest = serde_json::to_value(&st.ingest).unwrap_or_default();
             let sc = &st.scratch;
             (
@@ -361,7 +361,7 @@ fn defaults(app: &mut FilmcraftApp, cmd: &str, id: &str, bin: Option<Option<u64>
             if let Some(it) = item {
                 p["item"] = json!(it.id.0);
                 p["mediaName"] = json!(it.name);
-                for (k, key) in filmcraft_engine::project_tools::OFFLINE_FIELDS {
+                for (k, key) in add_film_engine::project_tools::OFFLINE_FIELDS {
                     p[k] = json!(it.metadata.get(key).cloned().unwrap_or_default());
                 }
             }
@@ -398,8 +398,8 @@ fn defaults(app: &mut FilmcraftApp, cmd: &str, id: &str, bin: Option<Option<u64>
         "project.matteColor" => {
             let matte = match s.state.project_selection.as_slice() {
                 [id] => s.project.item(*id).and_then(|it| match &it.kind {
-                    filmcraft_engine::project::ItemKind::Media(m) => match &m.media {
-                        filmcraft_engine::project::MediaRef::Generator(filmcraft_media::Generator::ColorMatte { color }) => Some((it.id, *color)),
+                    add_film_engine::project::ItemKind::Media(m) => match &m.media {
+                        add_film_engine::project::MediaRef::Generator(add_film_media::Generator::ColorMatte { color }) => Some((it.id, *color)),
                         _ => None,
                     },
                     _ => None,
@@ -407,7 +407,7 @@ fn defaults(app: &mut FilmcraftApp, cmd: &str, id: &str, bin: Option<Option<u64>
                 _ => None,
             };
             let (id, color) = matte.ok_or("select one Color Matte")?;
-            (json!({"item": id.0, "color": filmcraft_color::to_hex(color)}), Value::Null)
+            (json!({"item": id.0, "color": add_film_color::to_hex(color)}), Value::Null)
         }
         _ => (json!({}), Value::Null),
     })
@@ -486,7 +486,7 @@ fn combo(ui: &mut egui::Ui, elems: &mut Elems, id: &str, label: &str, value: &mu
 fn color(ui: &mut egui::Ui, elems: &mut Elems, pre: &str, p: &mut Value, key: &str, label: &str) {
     ui.horizontal(|ui| {
         ui.label(label);
-        let c = p.get(key).and_then(Value::as_str).and_then(filmcraft_color::parse_hex).unwrap_or([0.0, 0.0, 0.0, 1.0]);
+        let c = p.get(key).and_then(Value::as_str).and_then(add_film_color::parse_hex).unwrap_or([0.0, 0.0, 0.0, 1.0]);
         let mut rgb = [c[0], c[1], c[2]].map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8);
         let r = egui::color_picker::color_edit_button_srgb(ui, &mut rgb);
         push(elems, format!("{pre}.{key}"), &r, label);
@@ -502,7 +502,7 @@ fn pairs(v: &[&str]) -> Vec<(String, String)> {
 }
 
 /// Draw the open dialog, if any.
-pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
+pub fn show(app: &mut AddFilmApp, ctx: &egui::Context) {
     let Some(mut d) = app.ui.extras.dialog.clone() else { return };
     crate::widgets::revert_drag_on_escape(ctx, egui::Id::unique("menu-dialog-before-drag"), &mut d);
     let Some((title, pre, ok_text)) = meta(&d.command) else {
@@ -646,13 +646,13 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
                     _ => {
                         ui.label(RichText::new(tl!("Video Rendering and Playback")).strong());
                         let rs = vec![
-                            (filmcraft_engine::project_tools::RENDERER_GPU.to_string(), filmcraft_engine::project_tools::RENDERER_GPU.to_string()),
-                            (filmcraft_engine::project_tools::RENDERER_SOFTWARE.to_string(), filmcraft_engine::project_tools::RENDERER_SOFTWARE.to_string()),
+                            (add_film_engine::project_tools::RENDERER_GPU.to_string(), add_film_engine::project_tools::RENDERER_GPU.to_string()),
+                            (add_film_engine::project_tools::RENDERER_SOFTWARE.to_string(), add_film_engine::project_tools::RENDERER_SOFTWARE.to_string()),
                         ];
                         combo(ui, &mut elems, "projectSettings.renderer", tl!("Renderer:"), &mut p["renderer"], &rs);
                         ui.label(RichText::new(tl!("Video")).strong());
                         let vd: Vec<(String, String)> =
-                            filmcraft_time::TimeDisplay::ALL.iter().map(|t| (t.label().to_string(), t.label().to_string())).collect();
+                            add_film_time::TimeDisplay::ALL.iter().map(|t| (t.label().to_string(), t.label().to_string())).collect();
                         combo(ui, &mut elems, "projectSettings.videoDisplay", tl!("Display Format:"), &mut p["videoDisplay"], &vd);
                         ui.label(RichText::new(tl!("Audio")).strong());
                         combo(
@@ -917,7 +917,7 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
 }
 
 /// Run the dialog's command(s). `Ok(Some(text))` keeps the dialog open with a message (Find).
-fn run(app: &mut FilmcraftApp, d: &ClipDialogDraft) -> Result<Option<String>, String> {
+fn run(app: &mut AddFilmApp, d: &ClipDialogDraft) -> Result<Option<String>, String> {
     let s = &mut app.session;
     let p = &d.params;
     match d.command.as_str() {
@@ -973,11 +973,11 @@ fn run(app: &mut FilmcraftApp, d: &ClipDialogDraft) -> Result<Option<String>, St
 /// Search bins in the Project panel's list view: one row per search bin (`project.searchBin.<id>`),
 /// expanded to its live matches. Right-click: Delete.
 pub fn search_bin_rows(
-    app: &mut FilmcraftApp,
+    app: &mut AddFilmApp,
     ui: &mut egui::Ui,
     row: &mut usize,
     actions: &mut Vec<(String, Value)>,
-    draw_items: &mut dyn FnMut(&mut FilmcraftApp, &mut egui::Ui, &filmcraft_project::Bin, &mut usize, &mut Vec<(String, Value)>),
+    draw_items: &mut dyn FnMut(&mut AddFilmApp, &mut egui::Ui, &add_film_project::Bin, &mut usize, &mut Vec<(String, Value)>),
 ) {
     let t = app.tokens;
     for sb in app.session.project.search_bins.clone() {
@@ -1024,7 +1024,7 @@ pub fn search_bin_rows(
         });
         if open {
             let bin =
-                filmcraft_project::Bin { id: sb.id, name: sb.name.clone(), children: matches.into_iter().map(filmcraft_project::BinEntry::Item).collect() };
+                add_film_project::Bin { id: sb.id, name: sb.name.clone(), children: matches.into_iter().map(add_film_project::BinEntry::Item).collect() };
             draw_items(app, ui, &bin, row, actions);
         }
     }

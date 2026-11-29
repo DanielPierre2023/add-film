@@ -25,7 +25,7 @@ mod tests;
 #[cfg(target_os = "linux")]
 pub use linux::VaDecoder;
 
-use filmcraft_frame::VideoFrame;
+use add_film_frame::VideoFrame;
 
 /// The hardware a front end ([`h264::Front`], [`hevc::Front`]) drives: a fixed set of surfaces,
 /// picture decoding into one of them, and reading one back or filling it.
@@ -60,9 +60,9 @@ pub trait Accel: Send {
 
 #[cfg(target_os = "linux")]
 mod linux {
-    use filmcraft_bitstream::unescape_rbsp;
-    use filmcraft_codecs::hw::{NalCodec, NalStreamInfo};
-    use filmcraft_codecs::{CodecError, DecodedFrame, Result, VideoDecoder};
+    use add_film_bitstream::unescape_rbsp;
+    use add_film_codecs::hw::{NalCodec, NalStreamInfo};
+    use add_film_codecs::{CodecError, DecodedFrame, Result, VideoDecoder};
 
     use super::va::Session;
     use super::{ffi, h264, hevc};

@@ -6,8 +6,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use crate::support::demo_session;
 use egui_kittest::Harness;
-use filmcraft_time::Tick;
-use filmcraft_ui_egui::{AudioOut, FilmcraftApp};
+use add_film_time::Tick;
+use add_film_ui_egui::{AudioOut, AddFilmApp};
 
 /// An output whose stream opens, then plays `per_poll` frames each time the clock is read
 /// (0 = a stalled device that never calls back).
@@ -42,10 +42,10 @@ impl AudioOut for FakeOut {
 fn play_with(per_poll: u64, steps: usize) -> (f64, bool) {
     let mut s = demo_session();
     s.set_playhead(Tick::ZERO);
-    let mut app = FilmcraftApp::new(s);
+    let mut app = AddFilmApp::new(s);
     app.audio = Some(Box::new(FakeOut { played: Arc::new(AtomicU64::new(0)), per_poll, started: false, note: None }));
     let mut h = Harness::builder().with_size(egui::vec2(1280.0, 800.0)).with_step_dt(0.25).build_eframe(move |cc| {
-        filmcraft_ui_egui::framework::install_headless(&cc.egui_ctx);
+        add_film_ui_egui::framework::install_headless(&cc.egui_ctx);
         app
     });
     h.step();
@@ -81,10 +81,10 @@ fn a_fallback_note_from_the_audio_device_reaches_the_status_bar() {
     let mut s = demo_session();
     s.set_playhead(Tick::ZERO);
     let note = "Audio hardware: the default output device cannot be opened; using 'sofhdadsp'".to_string();
-    let mut app = FilmcraftApp::new(s);
+    let mut app = AddFilmApp::new(s);
     app.audio = Some(Box::new(FakeOut { played: Arc::new(AtomicU64::new(0)), per_poll: 4_800, started: false, note: Some(note.clone()) }));
     let mut h = Harness::builder().with_size(egui::vec2(1280.0, 800.0)).with_step_dt(0.25).build_eframe(move |cc| {
-        filmcraft_ui_egui::framework::install_headless(&cc.egui_ctx);
+        add_film_ui_egui::framework::install_headless(&cc.egui_ctx);
         app
     });
     h.step();

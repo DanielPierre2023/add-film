@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=ADD Film
+GenericName=Video Editor
+Comment=Edit video, color and sound
+Exec=add-film %F
+TryExec=add-film
+Icon=com.addindividualsolutions.add-film
+Terminal=false
+StartupNotify=true
+StartupWMClass=com.addindividualsolutions.add-film
+Categories=AudioVideo;Video;AudioVideoEditing;
+MimeType=application/x-add-film;video/mp4;video/x-m4v;video/quicktime;video/x-matroska;video/webm;video/vnd.avi;video/x-msvideo;application/mxf;video/mp2t;video/mpeg;video/3gpp;
+Keywords=video;editor;film;timeline;color;grading;nle;

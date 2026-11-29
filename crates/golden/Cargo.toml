@@ -1,5 +1,5 @@
 [package]
-name = "filmcraft-golden"
+name = "add-film-golden"
 description = "Golden-image tests for the CPU renderer/compositor and GPU-vs-CPU parity (test-only crate)"
 version.workspace = true
 edition.workspace = true
@@ -15,14 +15,14 @@ workspace = true
 [dependencies]
 
 [dev-dependencies]
-filmcraft-testkit = { workspace = true }
-filmcraft-color = { workspace = true }
-filmcraft-frame = { workspace = true }
-filmcraft-time = { workspace = true }
-filmcraft-geom = { workspace = true }
-filmcraft-media = { workspace = true }
-filmcraft-project = { workspace = true }
-filmcraft-render = { workspace = true }
-filmcraft-gpu = { workspace = true }
+add-film-testkit = { workspace = true }
+add-film-color = { workspace = true }
+add-film-frame = { workspace = true }
+add-film-time = { workspace = true }
+add-film-geom = { workspace = true }
+add-film-media = { workspace = true }
+add-film-project = { workspace = true }
+add-film-render = { workspace = true }
+add-film-gpu = { workspace = true }
 pollster = "1"
 wgpu = { version = "30", features = ["wgsl", "metal", "vulkan", "dx12", "gles"] }

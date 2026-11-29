@@ -1,6 +1,6 @@
 [package]
-name = "filmcraft-ui-egui"
-description = "The FilmCraft egui frontend (swappable): panels, docking, timeline, monitors, control channel"
+name = "add-film-ui-egui"
+description = "The ADD Film egui frontend (swappable): panels, docking, timeline, monitors, control channel"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -16,22 +16,22 @@ craft-host = { workspace = true }
 craft-window = { workspace = true }
 craft-keymap = { workspace = true }
 craft-theme = { workspace = true }
-filmcraft-time = { workspace = true }
-filmcraft-geom = { workspace = true }
-filmcraft-color = { workspace = true }
-filmcraft-frame = { workspace = true }
-filmcraft-media = { workspace = true }
-filmcraft-project = { workspace = true }
-filmcraft-tts = { workspace = true }
-filmcraft-edit = { workspace = true }
-filmcraft-render = { workspace = true }
-filmcraft-text = { workspace = true }
-filmcraft-captions = { workspace = true }
-filmcraft-audio-dsp = { workspace = true }
-filmcraft-engine = { workspace = true }
-filmcraft-export = { workspace = true }
-filmcraft-gpu = { workspace = true }
-filmcraft-scopes = { workspace = true }
+add-film-time = { workspace = true }
+add-film-geom = { workspace = true }
+add-film-color = { workspace = true }
+add-film-frame = { workspace = true }
+add-film-media = { workspace = true }
+add-film-project = { workspace = true }
+add-film-tts = { workspace = true }
+add-film-edit = { workspace = true }
+add-film-render = { workspace = true }
+add-film-text = { workspace = true }
+add-film-captions = { workspace = true }
+add-film-audio-dsp = { workspace = true }
+add-film-engine = { workspace = true }
+add-film-export = { workspace = true }
+add-film-gpu = { workspace = true }
+add-film-scopes = { workspace = true }
 egui = { workspace = true }
 egui_extras = { workspace = true }
 eframe = { workspace = true, features = ["default_fonts", "wgpu", "accesskit", "clipboard"] }
@@ -54,12 +54,12 @@ cpu-time = "1"
 
 [dev-dependencies]
 pollster = "1"
-filmcraft-audio-dsp = { workspace = true, features = ["test-util"] }
-filmcraft-codecs = { workspace = true }
+add-film-audio-dsp = { workspace = true, features = ["test-util"] }
+add-film-codecs = { workspace = true }
 # the bench registers OS hardware decoders as the desktop app does (dev-dependency only: ui-egui
 # itself stays OS-independent and web-portable)
-filmcraft-platform = { workspace = true }
-filmcraft-interchange = { workspace = true }
+add-film-platform = { workspace = true }
+add-film-interchange = { workspace = true }
 # A dependency's dev-dependencies do not propagate through egui_kittest: name the fonts this
 # test root needs explicitly so glyph and accessibility assertions run against the bundled faces.
 egui = { workspace = true, features = ["default_fonts", "monochrome_emoji_fonts"] }

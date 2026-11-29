@@ -1,4 +1,4 @@
-# Contributing to FilmCraft
+# Contributing to ADD Film
 
 Thanks for helping. Before you start:
 

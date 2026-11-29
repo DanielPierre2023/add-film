@@ -1,0 +1,8 @@
+asset:        ro.tsv
+title:        Romanian interface translation catalog
+author:       ADD Individual Solutions Ltd
+source:       original work
+license:      MIT OR Apache-2.0
+license-file: LICENSE-MIT and LICENSE-APACHE
+added:        2026-11-29 by Claude (agent) for Daniel Dobos (ADD Individual Solutions Ltd)
+notes:        Original English-to-Romanian interface translations (formal address, comma-below ș and ț) using clean-room video-editing vocabulary; AI-assisted, not yet proofread by a second native speaker.

@@ -1,7 +1,7 @@
 //! Synchronized script rows, setup thumbnails, candles, and mark interactions.
 
 use super::{
-    Action, Align2, Arc, CANDLE_CAP_H, Color32, DEFAULT_TEXT_INSET, FilmcraftApp, HashMap, ItemId, MIN_ROW_H, Rect, SCRIPT_FONT_SIZE, SLATE_GAP, ScriptColor,
+    Action, Align2, Arc, CANDLE_CAP_H, Color32, DEFAULT_TEXT_INSET, AddFilmApp, HashMap, ItemId, MIN_ROW_H, Rect, SCRIPT_FONT_SIZE, SLATE_GAP, ScriptColor,
     ScriptDocument, ScriptLine, ScriptTake, Sense, Stroke, TAKE_HEADER_H, TAKE_NUMBER_H, TAKE_W, Tick, Tokens, candle_row_bounds, coverage_rows, first_visible,
     json, pos2, recovery, row_layout, script_color, select_line, selected_range, selected_take_lines, shift_click, thumbnail_height, thumbnail_width,
     toggle_offscreen, truncate, vec2,
@@ -24,7 +24,7 @@ enum ProjectDropTarget {
     Thumbnail { slate: u64, start: u64, end: u64 },
 }
 
-pub(super) fn content(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect, doc: &Arc<ScriptDocument>, actions: &mut Vec<Action>) {
+pub(super) fn content(app: &mut AddFilmApp, ui: &mut egui::Ui, rect: Rect, doc: &Arc<ScriptDocument>, actions: &mut Vec<Action>) {
     let t = app.tokens;
     let thumb_w = thumbnail_width(&app.ui.script);
     let min_left = 180.0_f32.min((rect.width() - 85.0).max(100.0));
@@ -39,7 +39,7 @@ pub(super) fn content(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect, doc
     // A coverage trim keeps annotations in the model, but a previously selected or
     // dragged mark must stop being interactive as soon as its row is hidden.
     let visible_mark = |take_id: u64, mark_id: u64| {
-        doc.take(filmcraft_project::ScriptTakeId(take_id)).is_some_and(|take| {
+        doc.take(add_film_project::ScriptTakeId(take_id)).is_some_and(|take| {
             let Some((&start, &end)) = line_indices.get(&take.start_line.0).zip(line_indices.get(&take.end_line.0)) else { return false };
             take.marks.iter().any(|mark| mark.id.0 == mark_id && line_indices.get(&mark.line.0).is_some_and(|row| (start..=end).contains(row)))
         })
@@ -423,7 +423,7 @@ pub(super) fn content(app: &mut FilmcraftApp, ui: &mut egui::Ui, rect: Rect, doc
 /// Topmost thumbnails own their rectangle, including when they overlap a candle.
 #[allow(clippy::too_many_arguments)]
 fn project_object_drop_target(
-    app: &FilmcraftApp,
+    app: &AddFilmApp,
     pointer: egui::Pos2,
     body: Rect,
     base_y: f32,
@@ -460,7 +460,7 @@ fn project_object_drop_target(
     None
 }
 
-fn take_scrollbar(app: &mut FilmcraftApp, ui: &mut egui::Ui, bar: Rect, visible: f32, total: f32, max_scroll: f32) {
+fn take_scrollbar(app: &mut AddFilmApp, ui: &mut egui::Ui, bar: Rect, visible: f32, total: f32, max_scroll: f32) {
     // Match the Timeline's rounded track and thumb, with standard egui scrolling
     // and no zoom handles. Only take columns move; script text stays fixed.
     let mut scroll_ui = ui.new_child(egui::UiBuilder::new().max_rect(bar));
@@ -501,7 +501,7 @@ fn take_scrollbar(app: &mut FilmcraftApp, ui: &mut egui::Ui, bar: Rect, visible:
 
 #[allow(clippy::too_many_arguments)]
 fn margin_ruler(
-    app: &mut FilmcraftApp,
+    app: &mut AddFilmApp,
     ui: &mut egui::Ui,
     rect: Rect,
     left_w: f32,
@@ -555,7 +555,7 @@ fn thumbnail_rect(right_x: f32, row_y: f32, header: &SlateHeader<'_>, scroll: f3
 /// script row leaves visible seams at the zigzag joins.
 #[allow(clippy::too_many_arguments)]
 fn paint_offscreen_paths(
-    app: &FilmcraftApp,
+    app: &AddFilmApp,
     ui: &egui::Ui,
     doc: &ScriptDocument,
     columns: &[(u64, Option<&ScriptTake>, &str)],
@@ -600,7 +600,7 @@ fn paint_offscreen_paths(
 
 #[allow(clippy::too_many_arguments)]
 fn row_view(
-    app: &mut FilmcraftApp,
+    app: &mut AddFilmApp,
     ui: &mut egui::Ui,
     row: Rect,
     left_w: f32,
@@ -795,7 +795,7 @@ fn row_view(
 
 #[allow(clippy::too_many_arguments)]
 fn endpoint_interaction(
-    app: &mut FilmcraftApp,
+    app: &mut AddFilmApp,
     ui: &mut egui::Ui,
     take: &ScriptTake,
     row: Rect,
@@ -863,7 +863,7 @@ fn endpoint_interaction(
 
 #[allow(clippy::too_many_arguments)]
 fn thumbnail_interaction(
-    app: &mut FilmcraftApp,
+    app: &mut AddFilmApp,
     ui: &mut egui::Ui,
     header: &SlateHeader<'_>,
     thumbnail: Rect,
@@ -968,7 +968,7 @@ fn thumbnail_interaction(
     });
 }
 
-fn thumbnail_paint(app: &mut FilmcraftApp, ui: &egui::Ui, header: &SlateHeader<'_>, thumbnail: Rect, clip: Rect) {
+fn thumbnail_paint(app: &mut AddFilmApp, ui: &egui::Ui, header: &SlateHeader<'_>, thumbnail: Rect, clip: Rect) {
     let t = app.tokens;
     let shown = if app.ui.script.drag_slate == Some(header.id) { thumbnail.translate(vec2(0.0, app.ui.script.drag_slate_delta.y)) } else { thumbnail };
     let picture = Rect::from_min_size(shown.min, vec2(shown.width(), shown.width() * 9.0 / 16.0));
@@ -997,7 +997,7 @@ fn thumbnail_paint(app: &mut FilmcraftApp, ui: &egui::Ui, header: &SlateHeader<'
 
 /// Each candle's take number hangs from the shared setup thumbnail, even when the
 /// thumbnail floats above or below the candle's first script line.
-fn take_metadata_paint(app: &mut FilmcraftApp, ui: &egui::Ui, doc: &ScriptDocument, header: &SlateHeader<'_>, centers: &[f32], thumbnail: Rect, clip: Rect) {
+fn take_metadata_paint(app: &mut AddFilmApp, ui: &egui::Ui, doc: &ScriptDocument, header: &SlateHeader<'_>, centers: &[f32], thumbnail: Rect, clip: Rect) {
     let Some(slate) = doc.slates.iter().find(|slate| slate.id.0 == header.id) else { return };
     let preview_y = if app.ui.script.drag_slate == Some(header.id) { app.ui.script.drag_slate_delta.y } else { 0.0 };
     let bottom = thumbnail.bottom() + preview_y;
@@ -1023,7 +1023,7 @@ fn take_metadata_rect(cx: f32, thumbnail_bottom: f32) -> Rect {
     Rect::from_min_size(pos2(cx - 8.0, thumbnail_bottom), vec2(16.0, TAKE_NUMBER_H))
 }
 
-fn take_menu(app: &mut FilmcraftApp, ui: &mut egui::Ui, take: &ScriptTake, actions: &mut Vec<Action>) {
+fn take_menu(app: &mut AddFilmApp, ui: &mut egui::Ui, take: &ScriptTake, actions: &mut Vec<Action>) {
     if let Some(doc) = app.ui.script.item.and_then(|id| app.session.project.item(ItemId(id))).and_then(|item| item.as_script())
         && let Some(slate) = doc.slates.iter().find(|slate| slate.takes.iter().any(|candidate| candidate.id == take.id))
         && slate.takes.len() > 1
@@ -1068,7 +1068,7 @@ fn take_menu(app: &mut FilmcraftApp, ui: &mut egui::Ui, take: &ScriptTake, actio
     }
 }
 
-fn row_text_editor(app: &mut FilmcraftApp, ui: &mut egui::Ui, line: &ScriptLine, index: usize, edit_rect: Rect, actions: &mut Vec<Action>) {
+fn row_text_editor(app: &mut AddFilmApp, ui: &mut egui::Ui, line: &ScriptLine, index: usize, edit_rect: Rect, actions: &mut Vec<Action>) {
     let edit_id = ui.scope_id().with(("script.line.edit", line.id.0));
     let pasted = if ui.memory(|memory| memory.has_focus(edit_id)) {
         ui.input_mut(|input| {
@@ -1137,7 +1137,7 @@ struct ConnectorLayout<'a> {
     body: Rect,
 }
 
-fn paint_take_connectors(app: &FilmcraftApp, ui: &egui::Ui, doc: &ScriptDocument, slate_headers: &[SlateHeader<'_>], layout: ConnectorLayout<'_>) {
+fn paint_take_connectors(app: &AddFilmApp, ui: &egui::Ui, doc: &ScriptDocument, slate_headers: &[SlateHeader<'_>], layout: ConnectorLayout<'_>) {
     let ConnectorLayout { column_centers, line_indices, tops, base_y, body } = layout;
     let t = app.tokens;
     // Each take has its own connector from its number box to its candle.
@@ -1172,7 +1172,7 @@ struct RowLabelLayout {
     index: usize,
 }
 
-fn row_labels(app: &mut FilmcraftApp, ui: &mut egui::Ui, line: &ScriptLine, layout: RowLabelLayout, foreground_click: &mut bool, actions: &mut Vec<Action>) {
+fn row_labels(app: &mut AddFilmApp, ui: &mut egui::Ui, line: &ScriptLine, layout: RowLabelLayout, foreground_click: &mut bool, actions: &mut Vec<Action>) {
     let RowLabelLayout { left, text_inset, index } = layout;
     let t = app.tokens;
     let label_y = left.center().y;

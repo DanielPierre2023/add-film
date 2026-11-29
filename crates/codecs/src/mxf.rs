@@ -13,10 +13,10 @@
 use std::sync::Arc;
 
 use craft_media::mxf::{Codec, MxfFile, Timecode, TrackKind};
-use filmcraft_frame::{AudioBuffer, VideoFrame};
-use filmcraft_isobmff::{FourCc, SampleEntry};
-use filmcraft_media::{AudioStreamInfo, FrameRequest, MediaError, MediaInfo, MediaKind, MediaSource, SharedSource, VideoStreamInfo};
-use filmcraft_time::{FrameRate, Tick};
+use add_film_frame::{AudioBuffer, VideoFrame};
+use add_film_isobmff::{FourCc, SampleEntry};
+use add_film_media::{AudioStreamInfo, FrameRequest, MediaError, MediaInfo, MediaKind, MediaSource, SharedSource, VideoStreamInfo};
+use add_film_time::{FrameRate, Tick};
 
 use crate::gop::{GopCache, VideoSamples};
 use crate::video::VideoDecoder;
@@ -58,7 +58,7 @@ pub struct MxfSource {
 pub fn avc_presentation_order<H: AsRef<[u8]>>(heads: impl IntoIterator<Item = H>) -> Option<Vec<i64>> {
     use craft_video::h264::decode::params::{Pps, Sps};
     use craft_video::h264::decode::slice::{NalHeader, SliceHeader};
-    use filmcraft_bitstream::{annexb_nals, unescape_rbsp};
+    use add_film_bitstream::{annexb_nals, unescape_rbsp};
     let mut spss: Vec<Option<Sps>> = vec![None; 32];
     let mut ppss: Vec<Option<Pps>> = vec![None; 256];
     let (mut prev_msb, mut prev_lsb) = (0i64, 0i64);
@@ -189,9 +189,9 @@ fn start_frames(tc: &Timecode, rate: FrameRate) -> i64 {
 
 /// [`avc_presentation_order`] over the first `cap` bytes of every picture, read lazily one at a
 /// time. A failed read is an error; `Ok(None)` means only that a slice header was unreadable.
-fn avc_order_from_samples(r: &dyn filmcraft_media::ByteReader, samples: &[craft_media::mxf::Sample], cap: usize) -> crate::Result<Option<Vec<i64>>> {
+fn avc_order_from_samples(r: &dyn add_film_media::ByteReader, samples: &[craft_media::mxf::Sample], cap: usize) -> crate::Result<Option<Vec<i64>>> {
     let mut failed = None;
-    let heads = samples.iter().map_while(|s| match filmcraft_media::reader::read_range(r, s.offset, (s.size as usize).min(cap)) {
+    let heads = samples.iter().map_while(|s| match add_film_media::reader::read_range(r, s.offset, (s.size as usize).min(cap)) {
         Ok(h) => Some(h),
         Err(e) => {
             failed = Some(CodecError::Container(format!("MXF: reading the picture at offset {}: {e}", s.offset)));
@@ -213,11 +213,11 @@ const AVC_ORDER_HEAD_MAX: usize = 16 << 10;
 
 impl MxfSource {
     pub fn open(name: &str, bytes: Arc<[u8]>) -> crate::Result<Self> {
-        Self::open_reader(name, Arc::new(filmcraft_media::reader::MemReader(bytes)))
+        Self::open_reader(name, Arc::new(add_film_media::reader::MemReader(bytes)))
     }
 
     /// Open from a random-access reader: only the KLV headers, metadata and index are read now.
-    pub fn open_reader(name: &str, reader: filmcraft_media::SharedReader) -> crate::Result<Self> {
+    pub fn open_reader(name: &str, reader: add_film_media::SharedReader) -> crate::Result<Self> {
         let bytes = crate::Src(reader);
         let file = craft_media::mxf::open(&bytes).map_err(|e| match e {
             craft_media::mxf::Error::Unsupported(s) => CodecError::Unsupported(format!("MXF: {s}")),
@@ -300,7 +300,7 @@ impl MxfSource {
                 c @ Codec::Avc { .. } => c.name().into(),
                 Codec::Mpeg2 if mpeg.is_some() => mpeg.as_ref().map(|m| m.0.codec_name()).unwrap_or_default(),
                 other => {
-                    let why = format!("{} video in MXF (FilmCraft has no {} decoder)", other.name(), other.name());
+                    let why = format!("{} video in MXF (ADD Film has no {} decoder)", other.name(), other.name());
                     unsupported = Some(why);
                     format!("{} (unsupported)", other.name())
                 }
@@ -325,9 +325,9 @@ impl MxfSource {
                 pixel_format = crate::video::mpeg2_pixel_format(info, fo);
                 mpeg2_header = header.clone();
             }
-            let mut color = filmcraft_color::ColorInfo { matrix: filmcraft_frame::default_matrix(w, h), ..filmcraft_color::ColorInfo::REC709 };
+            let mut color = add_film_color::ColorInfo { matrix: add_film_frame::default_matrix(w, h), ..add_film_color::ColorInfo::REC709 };
             if p.full_range() {
-                color.range = filmcraft_color::Range::Full;
+                color.range = add_film_color::Range::Full;
                 explicit_color = Some(color);
             }
             let secs = vcount as f64 / rate.as_f64().max(1e-9);
@@ -343,7 +343,7 @@ impl MxfSource {
                 has_alpha: p.alpha_depth > 0,
                 bitrate: (secs > 0.0).then(|| (bytes_total as f64 * 8.0 / (t.samples.len().max(1) as f64 / rate.as_f64().max(1e-9))) as u64),
                 hdr: None,
-                color_assumed: Some(filmcraft_color::ColorAssumed::ALL),
+                color_assumed: Some(add_film_color::ColorAssumed::ALL),
             });
         }
         // Audio: all PCM sound tracks of the first track's rate, channels in track order
@@ -367,14 +367,14 @@ impl MxfSource {
                 aframes = aframes.min(presented);
                 let next =
                     channels.checked_add(si.channels.max(1)).ok_or_else(|| CodecError::Unsupported("MXF: combined audio channel count overflows".into()))?;
-                if next > filmcraft_media::MAX_AUDIO_CHANNELS {
-                    return Err(CodecError::Unsupported(format!("MXF: combined audio exceeds {} channels", filmcraft_media::MAX_AUDIO_CHANNELS)));
+                if next > add_film_media::MAX_AUDIO_CHANNELS {
+                    return Err(CodecError::Unsupported(format!("MXF: combined audio exceeds {} channels", add_film_media::MAX_AUDIO_CHANNELS)));
                 }
                 channels = next;
                 combined.push((ai, first));
             }
             let sr = if rate.is_valid() { (rate.num as f64 / rate.den as f64).round() as u32 } else { 48_000 };
-            if let Ok((sr, channels)) = filmcraft_media::bounded_audio_dimensions(sr, channels) {
+            if let Ok((sr, channels)) = add_film_media::bounded_audio_dimensions(sr, channels) {
                 audio = Some(AudioStreamInfo { sample_rate: sr, channels, codec: file.tracks[a0].codec.name().into(), bits_per_sample: Some(si0.bits) });
             }
         }
@@ -482,7 +482,7 @@ impl MediaSource for MxfSource {
         }
         let rate = self.info.frame_rate();
         let f = rate.frame_at(req.time.max(Tick::ZERO)).clamp(0, self.vcount - 1);
-        let late = filmcraft_media::cancel::catch_up().map(|m| self.vfirst + rate.frame_at(req.time - m));
+        let late = add_film_media::cancel::catch_up().map(|m| self.vfirst + rate.frame_at(req.time - m));
         let frame = self.video.frame_late(&MxfVideo { src: self, track: ti }, self.vfirst + f, late)?;
         Ok(frame)
     }
@@ -492,11 +492,11 @@ impl MediaSource for MxfSource {
         let src_rate = ainfo.sample_rate;
         let ch = ainfo.channels.max(1) as usize;
         let exact = src_rate == sample_rate;
-        let source_frames = if exact { frames } else { filmcraft_media::resample_source_frames(frames, src_rate, sample_rate)? };
+        let source_frames = if exact { frames } else { add_film_media::resample_source_frames(frames, src_rate, sample_rate)? };
         let need =
             if exact { source_frames } else { source_frames.checked_add(2).ok_or_else(|| MediaError::Decode("audio source window overflows".into()))? };
-        filmcraft_media::validate_audio_buffer_shape(ch, need)?;
-        filmcraft_media::validate_audio_buffer_shape(ch, frames)?;
+        add_film_media::validate_audio_buffer_shape(ch, need)?;
+        add_film_media::validate_audio_buffer_shape(ch, frames)?;
         let mut out = AudioBuffer::silence(sample_rate, ch, frames);
         let ratio = src_rate as f64 / sample_rate as f64;
         let s0 = if exact { start } else { (start as f64 * ratio).floor() as i64 };
@@ -522,7 +522,7 @@ impl MediaSource for MxfSource {
             out.channels = src;
             return Ok(out);
         }
-        filmcraft_media::resample_window_into(&src, s0, src_rate, start, sample_rate, &mut out.channels);
+        add_film_media::resample_window_into(&src, s0, src_rate, start, sample_rate, &mut out.channels);
         Ok(out)
     }
 }
@@ -534,8 +534,8 @@ pub fn opener(name: &str, bytes: Arc<[u8]>) -> Option<Result<SharedSource, Media
     Some(MxfSource::open(name, bytes).map(|s| Arc::new(s) as SharedSource).map_err(Into::into))
 }
 
-/// [`filmcraft_media::ReaderOpener`] for MXF.
-pub fn reader_opener(name: &str, head: &[u8], reader: &filmcraft_media::SharedReader) -> Option<Result<SharedSource, MediaError>> {
+/// [`add_film_media::ReaderOpener`] for MXF.
+pub fn reader_opener(name: &str, head: &[u8], reader: &add_film_media::SharedReader) -> Option<Result<SharedSource, MediaError>> {
     if !sniff(head) {
         return None;
     }
@@ -562,7 +562,7 @@ mod tests {
     }
 
     struct Failing;
-    impl filmcraft_media::ByteReader for Failing {
+    impl add_film_media::ByteReader for Failing {
         fn len(&self) -> u64 {
             1 << 20
         }
@@ -588,7 +588,7 @@ mod cut_tests {
     #[test]
     fn resampled_audio_does_not_depend_on_the_read_cuts() {
         let samples: Vec<i32> =
-            filmcraft_testkit::cuts::signs(filmcraft_testkit::cuts::SOURCE_SAMPLES, 4).into_iter().map(|v| (v * 8_000_000.0) as i32).collect();
+            add_film_testkit::cuts::signs(add_film_testkit::cuts::SOURCE_SAMPLES, 4).into_iter().map(|v| (v * 8_000_000.0) as i32).collect();
         let opts = craft_media::mxf::OpAtomPcm {
             sample_rate: 48_000,
             bits: 24,
@@ -599,8 +599,8 @@ mod cut_tests {
         };
         let bytes = craft_media::mxf::write_opatom_pcm(&opts, &samples).unwrap();
         let src = MxfSource::open("cuts.mxf", bytes.into()).unwrap();
-        filmcraft_testkit::cuts::assert_cut_independent("MXF 24-bit 48 kHz at 1999 Hz", 1_000, filmcraft_testkit::cuts::FRAMES, |s, n| {
-            src.audio(s, n, filmcraft_testkit::cuts::RATE).unwrap().channels
+        add_film_testkit::cuts::assert_cut_independent("MXF 24-bit 48 kHz at 1999 Hz", 1_000, add_film_testkit::cuts::FRAMES, |s, n| {
+            src.audio(s, n, add_film_testkit::cuts::RATE).unwrap().channels
         });
     }
 }

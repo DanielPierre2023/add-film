@@ -149,7 +149,9 @@ fn future_schema_is_refused_with_a_clear_error() {
     v["version"] = 99.into();
     let e = decode(&serde_json::to_vec(&v).unwrap()).unwrap_err();
     assert!(matches!(e, FormatError::TooNew { found: 99, .. }), "{e}");
-    assert!(e.to_string().contains("Update ADD Film"));
+    // The file format, and this message, come from craft-fcproj-format (shared craft-libs crate, not
+    // renamed): ADD Film reads and writes FilmCraft project files unchanged.
+    assert!(e.to_string().contains("Update FilmCraft"));
 }
 
 /// Build a project with `n` clips (half video, half linked audio) on 4+4 tracks.

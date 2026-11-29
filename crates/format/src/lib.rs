@@ -3,7 +3,7 @@
 //! A project file is UTF-8 JSON with an explicit schema version:
 //!
 //! ```json
-//! { "format": "add-film.project", "schema_version": 2, "generator": "ADD Film 0.1.0", "project": { … } }
+//! { "format": "filmcraft.project", "schema_version": 2, "generator": "ADD Film 0.1.0", "project": { … } }
 //! ```
 //!
 //! - **Versioning.** [`SCHEMA_VERSION`] is the version this build writes. Older files are upgraded on
@@ -452,7 +452,9 @@ mod tests {
         v["schema_version"] = Value::from(SCHEMA_VERSION + 1);
         let e = decode(&serde_json::to_vec(&v).unwrap()).unwrap_err();
         assert!(matches!(e, FormatError::TooNew { .. }));
-        assert!(e.to_string().contains("newer version of ADD Film"), "{e}");
+        // The file format, and this message, come from craft-fcproj-format (shared craft-libs crate, not
+        // renamed): ADD Film reads and writes FilmCraft project files unchanged.
+        assert!(e.to_string().contains("newer version of FilmCraft"), "{e}");
     }
 
     #[test]

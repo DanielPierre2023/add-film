@@ -1,5 +1,5 @@
 {
- "format": "add-film.project",
+ "format": "filmcraft.project",
  "schema_version": 8,
  "generator": "ADD Film 0.1.0",
  "project": {

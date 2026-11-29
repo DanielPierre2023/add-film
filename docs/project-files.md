@@ -7,7 +7,7 @@ writing them is `crates/format` (`add-film-format`); the engine's `file.*` comma
 
 ```json
 {
-  "format": "add-film.project",
+  "format": "filmcraft.project",
   "schema_version": 19,
   "generator": "ADD Film 0.12.0",
   "project": { "name": "…", "settings": { … }, "root": { … }, "items": { … }, "next_id": 48 },

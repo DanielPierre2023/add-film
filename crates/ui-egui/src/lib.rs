@@ -1,18 +1,22 @@
-//! The FilmCraft egui frontend.
+//! The ADD Film egui frontend.
 //!
-//! Thin by design: all project changes go through `filmcraft_engine::Session::execute`; this crate
+//! Thin by design: all project changes go through `add_film_engine::Session::execute`; this crate
 //! owns only presentation state ([`state::UiState`]), GPU textures, the playback clock and the
 //! control-channel handlers. Swap it for another toolkit without touching the engine.
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
-/// FilmCraft as craft-update knows it, with its 128 px icon and accent colour: the update
+/// ADD Film as craft-update knows it, with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
-    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.filmcraft.png")),
-    accent: Some([0x8b, 0x5c, 0xf6]),
-    ..craft_update::suite::FILMCRAFT
+    icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/com.addindividualsolutions.add-film.png")),
+    // ADD brand navy.
+    accent: Some([0x05, 0x04, 0xaa]),
+    developer: "ADD Individual Solutions Ltd",
+    bundle_id_override: Some("com.addindividualsolutions.add-film"),
+    // Releases come only from this fork, never from storytold/filmcraft.
+    ..craft_update::app::App::new("add-film", "ADD Film", "Video editing, color and sound", "DanielPierre2023/add-film")
 };
 
 /// A literal UI string in the language the interface is drawn in (`i18n::t`). Only literals: the
@@ -87,8 +91,8 @@ use std::sync::mpsc::{Receiver, Sender};
 
 use egui::ime_context::ImeTarget;
 use egui::{TextureHandle, TextureOptions};
-use filmcraft_engine::{Services, Session};
-use filmcraft_time::Tick;
+use add_film_engine::{Services, Session};
+use add_film_time::Tick;
 use serde_json::{Value, json};
 
 pub use control::{ControlRequest, ControlStatus};
@@ -196,7 +200,7 @@ pub(crate) enum ImeComposition {
 /// `control_server::DisabledWhy` onto this.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ControlNotice {
-    /// `FILMCRAFT_CONTROL_TOKEN` is missing or malformed.
+    /// `ADD_FILM_CONTROL_TOKEN` is missing or malformed.
     Token,
     /// The port could not be bound — usually another program is already listening on it (#3313).
     Bind { port: u16, error: String },
@@ -209,7 +213,7 @@ struct NativeTimelineDrop {
     viewport: egui::ViewportId,
 }
 
-pub struct FilmcraftApp {
+pub struct AddFilmApp {
     pub session: Session,
     pub ui: UiState,
     pub tokens: Tokens,
@@ -225,7 +229,7 @@ pub struct FilmcraftApp {
     /// The sequence sample rate `scrub_out` was last configured for (`sync_scrub_output`).
     pub(crate) scrub_rate: Option<u32>,
     /// The sequence the open scrub stream's fill was built for (`sync_scrub_output`).
-    pub(crate) scrub_sequence: Option<filmcraft_project::ItemId>,
+    pub(crate) scrub_sequence: Option<add_film_project::ItemId>,
     /// Audio during scrubbing (#211).
     pub scrub: scrub::ScrubAudio,
     pub hooks: HostHooks,
@@ -257,7 +261,7 @@ pub struct FilmcraftApp {
     /// Project document generation last seen by the UI (the engine bumps it on replacement).
     ime_document_epoch: u64,
     /// Active sequence last seen by the UI; `sequence.close` need not emit `OpenSequence`.
-    ime_active_sequence: Option<filmcraft_project::ItemId>,
+    ime_active_sequence: Option<add_film_project::ItemId>,
     /// Viewports the Program monitor's editor published in, released when the app exits.
     ime_viewports: Vec<egui::ViewportId>,
     /// Named textures (monitors, thumbnails) with the key they show.
@@ -267,8 +271,8 @@ pub struct FilmcraftApp {
     thumb_used: HashMap<String, u64>,
     control_rx: Option<Receiver<ControlRequest>>,
     /// Why the control server is not serving although `--control` was given (a malformed
-    /// `FILMCRAFT_CONTROL_TOKEN`, a port that cannot be bound): shown whenever the status bar is
-    /// idle (#3436). It is also in `filmcraft.log`; `None` when the server is running.
+    /// `ADD_FILM_CONTROL_TOKEN`, a port that cannot be bound): shown whenever the status bar is
+    /// idle (#3436). It is also in `add-film.log`; `None` when the server is running.
     pub(crate) control_notice: Option<ControlNotice>,
     /// How the `--control` listener came up (set by the host): `ui.inspect` reports it under
     /// `control`, so a port that failed to bind is visible to agents, not just stderr (#3313).
@@ -331,12 +335,12 @@ pub struct FilmcraftApp {
     test_now: Option<f64>,
     /// The mouse press in progress (its start time) and the undo history when it began, for Escape
     /// to take back what the press changed (#580).
-    value_press: Option<(f64, filmcraft_engine::UndoMark)>,
+    value_press: Option<(f64, add_film_engine::UndoMark)>,
     /// Escape was pressed during the current press in pass 0; apply the rollback after the final
     /// non-discarded UI pass (pass 1+ has no key event to re-read).
     escape_cancel: bool,
     /// BS.1770 loudness of the programme as it plays, and the next sample position to feed.
-    pub(crate) loudness: Option<(filmcraft_audio_dsp::LoudnessMeter, i64)>,
+    pub(crate) loudness: Option<(add_film_audio_dsp::LoudnessMeter, i64)>,
     /// Status message last shown and when it first appeared (messages expire after a few seconds).
     status_seen: (String, f64),
     /// Admitted `ui.screenshot` requests and their completion slots.
@@ -376,10 +380,10 @@ pub struct FilmcraftApp {
     pub last_timeline_width: f32,
     /// The sequence whose view `ui.timeline` holds, and that view as it was last exchanged with
     /// `session.state.timeline_views` (see `sync_timeline_view`).
-    timeline_view_of: Option<filmcraft_engine::project::ItemId>,
+    timeline_view_of: Option<add_film_engine::project::ItemId>,
     /// Items imported by an OS file drop, to place on the Timeline at the drop point this frame
     /// (in the coordinates of the viewport the files were dropped on).
-    pending_timeline_drop: Option<(Vec<filmcraft_engine::project::ItemId>, egui::Pos2, egui::ViewportId)>,
+    pending_timeline_drop: Option<(Vec<add_film_engine::project::ItemId>, egui::Pos2, egui::ViewportId)>,
     /// The edit the Clip Mismatch Warning asks about (command, parameters); it runs with
     /// `matchSequence` once answered.
     clip_mismatch: Option<(String, serde_json::Value)>,
@@ -391,7 +395,7 @@ pub struct FilmcraftApp {
     /// Files the native Timeline accepted in its own viewport. Import only in root input
     /// handling, before any dock body draws: an import can open a different project.
     native_timeline_drops: VecDeque<NativeTimelineDrop>,
-    timeline_view_last: Option<filmcraft_engine::project::SequenceView>,
+    timeline_view_last: Option<add_film_engine::project::SequenceView>,
     pub fps: f32,
     last_time: f64,
     bindings: Vec<menus::KeyBinding>,
@@ -419,7 +423,7 @@ pub struct FilmcraftApp {
     /// Running jobs' texts in the export queue and the Progress panel as last shown.
     steady_texts: panels::SteadyTexts,
     /// Settings last applied to the UI (theme, tooltips, frame cache, audio device).
-    applied_prefs: Option<filmcraft_engine::autosave::Preferences>,
+    applied_prefs: Option<add_film_engine::autosave::Preferences>,
     /// Settings ▸ Appearance ▸ UI Scale last applied, with the system scale it was applied for.
     applied_ui_scale: Option<(Option<f32>, f32)>,
     workspace_restored: bool,
@@ -431,7 +435,7 @@ pub struct FilmcraftApp {
 
 pub struct GpuState {
     pub render_state: eframe::egui_wgpu::RenderState,
-    pub compositor: filmcraft_gpu::GpuCompositor,
+    pub compositor: add_film_gpu::GpuCompositor,
     pub texture: Option<egui::TextureId>,
     pub last_key: Option<FrameKey>,
     pub size: (u32, u32),

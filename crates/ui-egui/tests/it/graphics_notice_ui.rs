@@ -6,9 +6,9 @@ use std::rc::Rc;
 use std::sync::mpsc::channel;
 
 use crate::support::{Drive, build, builder, driver, start};
-use filmcraft_engine::Session;
-use filmcraft_ui_egui::FilmcraftApp;
-use filmcraft_ui_egui::graphics_notice::GraphicsNotice;
+use add_film_engine::Session;
+use add_film_ui_egui::AddFilmApp;
+use add_film_ui_egui::graphics_notice::GraphicsNotice;
 use serde_json::json;
 
 driver!(Driver);
@@ -16,7 +16,7 @@ driver!(Driver);
 impl Driver {
     fn new(notice: Option<GraphicsNotice>) -> Self {
         let (tx, rx) = channel();
-        let mut app = FilmcraftApp::new(Session::default()).with_control(rx);
+        let mut app = AddFilmApp::new(Session::default()).with_control(rx);
         app.graphics_notice = notice;
         let harness = build(builder(), app);
         start(Driver { harness, tx })
@@ -86,11 +86,11 @@ fn a_reset_that_cannot_be_saved_says_why_and_keeps_the_button() {
 fn the_notice_follows_the_interface_language() {
     let notice = GraphicsNotice::new("software rendering", Box::new(|| Ok(())));
     let mut d = Driver::new(Some(notice));
-    let es = filmcraft_ui_egui::i18n::Language::Es;
+    let es = add_film_ui_egui::i18n::Language::Es;
     d.app().ui.language = es;
     d.frames(3);
-    let title = filmcraft_ui_egui::i18n::fmt(es.tr("Safe graphics mode: {mode}"), &[("mode", es.tr("software rendering"))]);
+    let title = add_film_ui_egui::i18n::fmt(es.tr("Safe graphics mode: {mode}"), &[("mode", es.tr("software rendering"))]);
     assert_eq!(d.label("graphics.notice"), title);
     assert_eq!(d.label("graphics.notice.reset"), es.tr("Use Default Graphics"));
-    filmcraft_ui_egui::i18n::set_current(filmcraft_ui_egui::i18n::Language::En);
+    add_film_ui_egui::i18n::set_current(add_film_ui_egui::i18n::Language::En);
 }

@@ -6,9 +6,9 @@ use std::sync::mpsc::{Sender, channel};
 
 use crate::support::demo_session;
 use egui_kittest::Harness;
-use filmcraft_engine::Session;
-use filmcraft_ui_egui::FilmcraftApp;
-use filmcraft_ui_egui::control::ControlRequest;
+use add_film_engine::Session;
+use add_film_ui_egui::AddFilmApp;
+use add_film_ui_egui::control::ControlRequest;
 use serde_json::{Value, json};
 
 /// What the tests give the native windows and what the windows publish. A test drives at most
@@ -77,7 +77,7 @@ fn native_host() {
 }
 
 struct Driver {
-    harness: Harness<'static, FilmcraftApp>,
+    harness: Harness<'static, AddFilmApp>,
     tx: Sender<ControlRequest>,
     /// The OS stand-in's desktop pointer, which a panel's own OS window reads during a drag
     /// that started in the main window.
@@ -93,12 +93,12 @@ impl Driver {
         s.prefs.timeline.clip_mismatch_warning = false;
         s.execute("source.open", json!({"item": source})).unwrap();
         let (tx, rx) = channel();
-        let app = FilmcraftApp::new(s).with_control(rx);
+        let app = AddFilmApp::new(s).with_control(rx);
         let system = std::sync::Arc::new(craft_window::system::FakeSystem::new());
         let installed = system.clone();
         let harness = Harness::builder().with_size(egui::vec2(1600.0, 980.0)).with_max_steps(10_000).build_eframe(move |cc| {
-            filmcraft_ui_egui::framework::install_headless_with(&cc.egui_ctx, installed);
-            filmcraft_ui_egui::install_ime_reset_callbacks(&cc.egui_ctx);
+            add_film_ui_egui::framework::install_headless_with(&cc.egui_ctx, installed);
+            add_film_ui_egui::install_ime_reset_callbacks(&cc.egui_ctx);
             app
         });
         let mut d = Driver { harness, tx, system };
@@ -170,7 +170,7 @@ impl Driver {
         self.elements(id).into_iter().find(|e| e["id"] == id).unwrap_or_else(|| panic!("no element {id}"))
     }
 
-    fn app(&self) -> &FilmcraftApp {
+    fn app(&self) -> &AddFilmApp {
         self.harness.state()
     }
 

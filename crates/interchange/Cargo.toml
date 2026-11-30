@@ -1,6 +1,6 @@
 [package]
-name = "filmcraft-interchange"
-description = "FilmCraft interchange: CMX 3600 EDL, Final Cut Pro 7 XML (xmeml), FCPXML and OpenTimelineIO import/export"
+name = "add-film-interchange"
+description = "ADD Film interchange: CMX 3600 EDL, Final Cut Pro 7 XML (xmeml), FCPXML and OpenTimelineIO import/export"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -11,12 +11,12 @@ workspace = true
 
 [dependencies]
 craft-timeline = { workspace = true, features = ["xml", "otio"] }
-filmcraft-time = { workspace = true }
-filmcraft-geom = { workspace = true }
-filmcraft-color = { workspace = true }
-filmcraft-media = { workspace = true }
-filmcraft-project = { workspace = true }
-filmcraft-cfb = { workspace = true }
+add-film-time = { workspace = true }
+add-film-geom = { workspace = true }
+add-film-color = { workspace = true }
+add-film-media = { workspace = true }
+add-film-project = { workspace = true }
+add-film-cfb = { workspace = true }
 craft-audio = { workspace = true, features = ["pcm-encode"] }
 craft-aaf = { workspace = true }
 serde = { workspace = true }

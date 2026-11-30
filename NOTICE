@@ -1,11 +1,15 @@
-FilmCraft
-Copyright (c) 2026 ArtCraft Team and the FilmCraft contributors.
+ADD Film
+Copyright (c) 2026 ADD Individual Solutions Ltd (modifications).
+
+ADD Film is a modified version of FilmCraft (https://github.com/storytold/filmcraft).
+FilmCraft: Copyright (c) 2026 ArtCraft Team and the FilmCraft contributors.
+Changes by ADD Individual Solutions Ltd: renamed the product and its programs, folders and
+identifiers to ADD Film; replaced the app icon with an original one; removed the ArtCraft brand
+assets, wordmark and community links; added a Romanian translation; replaced the build workflows.
+ADD Film is not made or endorsed by the ArtCraft Team.
+
 Licensed under the MIT License or the Apache License, Version 2.0, at your option
 (LICENSE-MIT, LICENSE-APACHE).
-
-The ArtCraft name, wordmark and logos in docs/brand/ are trademarks of the ArtCraft Team. They are
-not open source and are not covered by the license above; their terms are in
-docs/brand/LICENSE-brand.txt.
 
 Third-party material
 

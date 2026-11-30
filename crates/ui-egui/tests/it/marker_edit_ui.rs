@@ -14,14 +14,14 @@ impl Driver {
         self.ok("ui.elements", json!({"prefix": id})).as_array().is_some_and(|v| v.iter().any(|e| e["id"] == id))
     }
 
-    fn marker(&self, id: u64) -> filmcraft_project::Marker {
+    fn marker(&self, id: u64) -> add_film_project::Marker {
         self.harness.state().session.active_sequence().unwrap().markers.iter().find(|m| m.id.0 == id).unwrap().clone()
     }
 
     /// One new marker at 2 s (the demo has others), and the Timeline focused.
     fn setup(&mut self) -> u64 {
         self.ok("ui.set", json!({"focused": "Timeline"}));
-        let id = self.exec("markers.add", json!({"time": filmcraft_time::Tick::from_seconds_f64(2.0).0, "name": "First"}))["marker"].as_u64().unwrap();
+        let id = self.exec("markers.add", json!({"time": add_film_time::Tick::from_seconds_f64(2.0).0, "name": "First"}))["marker"].as_u64().unwrap();
         self.frames(4);
         id
     }
@@ -77,7 +77,7 @@ fn ok_keeps_a_duration_that_was_not_edited() {
         let mut d = Driver::demo();
         let id = d.setup();
         let frame = d.harness.state().session.sequence_rate().tick_of(1).0;
-        let want = filmcraft_time::Tick(ticks(frame));
+        let want = add_film_time::Tick(ticks(frame));
         d.harness
             .state_mut()
             .session

@@ -1,13 +1,13 @@
 //! Script toolbar, settings, and keyboard coverage controls.
 
 use super::{
-    Action, Arc, DEFAULT_TEXT_INSET, FilmcraftApp, ItemId, MAX_THUMB_W, MIN_THUMB_W, PanelKind, Rect, SCRIPT_FONT_SIZE, ScriptColor, ScriptDocument, Stroke,
+    Action, Arc, DEFAULT_TEXT_INSET, AddFilmApp, ItemId, MAX_THUMB_W, MIN_THUMB_W, PanelKind, Rect, SCRIPT_FONT_SIZE, ScriptColor, ScriptDocument, Stroke,
     current_line, guide_contents, json, pos2, script_color, select_line, select_source_match, selected_take_lines, source_matches, take_by_id, thumbnail_width,
     vec2,
 };
 
 pub(super) fn header(
-    app: &mut FilmcraftApp,
+    app: &mut AddFilmApp,
     ui: &mut egui::Ui,
     rect: Rect,
     scripts: &[(ItemId, String)],
@@ -126,7 +126,7 @@ pub(super) fn header(
                 updated.retain(|entry| !ids.contains(&entry.line));
                 for line in ids {
                     if app.ui.script.paint_color != take.color {
-                        updated.push(filmcraft_project::ScriptLineColor { line, color: app.ui.script.paint_color });
+                        updated.push(add_film_project::ScriptLineColor { line, color: app.ui.script.paint_color });
                     }
                 }
                 actions.push(Action::Command(
@@ -323,7 +323,7 @@ pub(super) fn header(
 }
 
 /// The selected take's keyboard coverage commands stay active without a second toolbar row.
-pub(super) fn coverage_hotkeys(app: &mut FilmcraftApp, ui: &egui::Ui, doc: &ScriptDocument, actions: &mut Vec<Action>) {
+pub(super) fn coverage_hotkeys(app: &mut AddFilmApp, ui: &egui::Ui, doc: &ScriptDocument, actions: &mut Vec<Action>) {
     if app.ui.focused == PanelKind::Script
         && !ui.ctx().text_edit_focused()
         && let Some(take) = take_by_id(doc, app.ui.script.selected_take)

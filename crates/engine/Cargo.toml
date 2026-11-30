@@ -1,6 +1,6 @@
 [package]
-name = "filmcraft-engine"
-description = "FilmCraft engine façade: session, command registry, history, media pool"
+name = "add-film-engine"
+description = "ADD Film engine façade: session, command registry, history, media pool"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -12,32 +12,32 @@ workspace = true
 [features]
 default = []
 # Speech-to-text with Whisper (candle, CPU). Off by default and in wasm builds.
-whisper = ["filmcraft-speech/whisper"]
+whisper = ["add-film-speech/whisper"]
 # Speech-model downloads over HTTPS.
-speech-download = ["filmcraft-speech/download"]
+speech-download = ["add-film-speech/download"]
 # Natural voices for Text to Speech: Kokoro-82M on candle (CPU) and their download.
-neural-voices = ["filmcraft-tts/kokoro", "speech-download"]
+neural-voices = ["add-film-tts/kokoro", "speech-download"]
 
 [dependencies]
-filmcraft-time = { workspace = true }
-filmcraft-geom = { workspace = true }
-filmcraft-color = { workspace = true }
-filmcraft-frame = { workspace = true }
-filmcraft-media = { workspace = true }
+add-film-time = { workspace = true }
+add-film-geom = { workspace = true }
+add-film-color = { workspace = true }
+add-film-frame = { workspace = true }
+add-film-media = { workspace = true }
 craft-media = { workspace = true, features = ["mxf"] }
-filmcraft-codecs = { workspace = true }
-filmcraft-project = { workspace = true }
-filmcraft-edit = { workspace = true }
-filmcraft-render = { workspace = true }
-filmcraft-scopes = { workspace = true }
-filmcraft-text = { workspace = true }
-filmcraft-audio-dsp = { workspace = true }
-filmcraft-export = { workspace = true }
-filmcraft-format = { workspace = true }
-filmcraft-interchange = { workspace = true }
-filmcraft-captions = { workspace = true }
-filmcraft-speech = { workspace = true }
-filmcraft-tts = { workspace = true }
+add-film-codecs = { workspace = true }
+add-film-project = { workspace = true }
+add-film-edit = { workspace = true }
+add-film-render = { workspace = true }
+add-film-scopes = { workspace = true }
+add-film-text = { workspace = true }
+add-film-audio-dsp = { workspace = true }
+add-film-export = { workspace = true }
+add-film-format = { workspace = true }
+add-film-interchange = { workspace = true }
+add-film-captions = { workspace = true }
+add-film-speech = { workspace = true }
+add-film-tts = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
@@ -49,9 +49,9 @@ web-time = "1"
 image = { version = "0.25", default-features = false, features = ["png", "gif"] }
 
 [dev-dependencies]
-filmcraft-testkit = { workspace = true }
+add-film-testkit = { workspace = true }
 tempfile = "3"
-filmcraft-audio-dsp = { workspace = true, features = ["test-util"] }
+add-film-audio-dsp = { workspace = true, features = ["test-util"] }
 rayon = { workspace = true }
-filmcraft-dng = { workspace = true, features = ["writer"] }
-filmcraft-isobmff = { workspace = true }
+add-film-dng = { workspace = true, features = ["writer"] }
+add-film-isobmff = { workspace = true }

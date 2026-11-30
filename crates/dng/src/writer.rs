@@ -526,6 +526,7 @@ pub fn try_write(samples: &[u16], o: &Options) -> Result<Vec<u8>, String> {
     }
     // later entries replace earlier ones with the same tag
     merge_tags(&mut raw, &o.raw_tags);
+    // Kept as upstream wrote it: the parity hashes (tests/it/parity.rs) pin these bytes.
     let mut main = vec![(tags::DNG_VERSION, Value::Byte(vec![1, 4, 0, 0])), (tags::UNIQUE_CAMERA_MODEL, Value::Ascii("FilmCraft Synthetic".into()))];
     let ifd0 = if o.preview {
         let raw_at = put_ifd(&mut buf, raw, be);

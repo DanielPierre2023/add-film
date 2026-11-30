@@ -1,77 +1,36 @@
-# FilmCraft app icon
+# ADD Film app icon
 
-**Creature:** an owl with ear tufts, in a frontal head-and-shoulders portrait. It is the template the
-other Crafting App icons follow.
+The ADD brand mark for ADD Film, made by ADD Individual Solutions Ltd: the letters "ADD" in white
+over a gold bar, on a rounded navy tile, in the ADD brand colours (navy `#0504AA`, gold `#E8A731`
+fading to `#C48A18`), with the app's own label, **FILM**, in gold capitals under the bar so the ADD
+apps can be told apart in ADD Launcher. Every ADD app uses the same mark with its own label. It
+replaces FilmCraft's owl icon, which is not part of this fork.
 
-## Palette
+The letters ("ADD" and the label) are outlines of glyphs from **Fraunces** ExtraBold (800), converted
+to paths so no font is embedded or needed at runtime. Fraunces is Copyright 2020 The Fraunces Project
+Authors (github.com/undercasetype/Fraunces) and licensed under the SIL Open Font License 1.1, which
+allows its glyphs to be used in artwork such as logos and icons. The icon itself is covered by the
+repository's MIT OR Apache-2.0 license; the ADD name and mark are ADD Individual Solutions Ltd's.
 
-Exactly three colours:
+## Label
 
-| Colour | Hex | Used for |
-|---|---|---|
-| Ink | `#0b0b0c` | line work and the figure's contour |
-| Paper | `#efe9dc` | the figure (the owl) |
-| FilmCraft violet (app colour) | `#8b5cf6` | the full-bleed field behind the figure |
-
-## Geometry and style
-
-- A 512-unit viewBox tile, rounded square `rx=112`, with the app colour full bleed (no frame or border).
-- An engraving-style portrait in the owl-template framing: the top of the head near y 80–100, the
-  eyes at about 40 % of the height, and the shoulders running off the bottom edge.
-- macOS renders (`filmcraft.icns`, `filmcraft-macos-512.png`) put the tile in Apple's grid (824 of
-  1024 px, transparent margin). Windows, Linux and the web use the full-bleed tile.
-
-## Provenance
-
-The owner drew it in ArtCraft as a 2880 px engraving-style image, vectorised with potrace, which keys
-the drawing to the three-colour palette and traces the ink. Licence: [LICENSE.txt](LICENSE.txt) (MIT OR Apache-2.0).
+The label is drawn from Fraunces ExtraBold outlines (overlaps removed with fontTools), cap height
+46 units, letter spacing 0.14 em, baseline at y = 374, centred, at most 300 units wide (longer
+labels shrink to fit), fill `#E8A731`. The mark ("ADD" and the bar) is moved up 44 units so the
+whole group stays centred on the tile. At 16–24 px a label is unreadable, so those sizes use the
+plain mark.
 
 ## Files
 
-| File | What |
-|---|---|
-| `filmcraft.svg` | canonical artwork, traced at 2048 px (about 1 MB) |
-| `filmcraft-small.svg` | lighter trace at 1024 px (about 450 KB), for when size matters |
-| `filmcraft-1024.png` | 1024 px render |
-| `filmcraft-macos-512.png` | runtime Dock icon on macOS (embedded by `apps/filmcraft/src/main.rs`) |
-| `filmcraft.icns` | macOS bundle icon (`CFBundleIconFile`) |
-| `filmcraft.ico` | Windows icon, 16–256 px (embedded in `filmcraft.exe` by `apps/filmcraft/build.rs`) |
-| `hicolor/<size>/apps/ai.storyteller.filmcraft.png`, `hicolor/scalable/…svg` | Linux icon theme, used by `packaging/linux/ai.storyteller.filmcraft.desktop` |
+- `add-film.svg`: the master SVG with the FILM label (512 grid, corner radius 110), also the
+  hicolor scalable icon.
+- `add-film-small.svg`: the plain ADD mark without a label, rendered for the 16–24 px sizes.
+- `add-film-1024.png`, `add-film.ico` (16–256 px), `add-film.icns`: renders for the platforms.
+- `add-film-macos-512.png`: the runtime macOS Dock icon, on Apple's icon grid (tile body 824 of
+  1024 px).
+- `hicolor/<size>/apps/com.addindividualsolutions.add-film.png`: Linux theme icons, 16–512 px.
+- `add-film-nightly*`: the Nightly channel's variant, the same labelled mark on a darker navy
+  tile (`#02015C`).
+- `apps/add-film-web/web/favicon.png`: the web app's favicon, 128 px.
 
-The web app's `apps/filmcraft-web/web/favicon.png` (128 px) comes from the same artwork.
-
-## How the icon reaches each OS
-
-- **macOS:** the window icon set at startup (`ViewportBuilder::with_icon`) is the Dock and app-switcher
-  icon when the app runs unbundled. A future `.app` bundle points `CFBundleIconFile` at `filmcraft.icns`.
-- **Windows:** `build.rs` embeds `filmcraft.ico` as the exe's resource icon (Explorer, Start menu,
-  pinned taskbar), and the runtime icon covers the window, taskbar and Alt-Tab.
-- **Linux:** the runtime icon plus `with_app_id("ai.storyteller.filmcraft")`, which Wayland matches to
-  the `.desktop` file. Install the `hicolor/` tree under `/usr/share/icons/hicolor/` and the desktop
-  file under `/usr/share/applications/`.
-
-## Regenerate
-
-`packaging/icons.sh` (needs `resvg`; `iconutil` on macOS for the `.icns`; the `.ico` is packed by
-`cargo xtask ico`). To change the artwork, replace `filmcraft.svg` and `filmcraft-small.svg`, then run the script. Every derived file needs its `.attribution` sidecar
-and a row in `ATTRIBUTION.md`.
-
-## Nightly channel
-
-The nightly derivatives keep the foreground artwork, alpha and macOS padding unchanged. Only the
-background contribution changes, from the FilmCraft violet (`#8b5cf6`) to the deeper Nightly field
-(`#3c2a63`). There is no letter badge or crescent; the app and the Launcher also say the channel in
-text.
-
-| File | What |
-|---|---|
-| `filmcraft-nightly.png` | 256 px native icon: the Linux tar member and the runtime icon on Windows/Linux |
-| `filmcraft-nightly.ico` | Windows icon, 16–256 px, embedded in `filmcraft.exe` by `build.rs` for the nightly channel only |
-| `filmcraft-nightly-1024.png` | 1024 px master for the `.icns` slots |
-| `filmcraft-nightly.icns` | macOS bundle icon (`CFBundleIconFile`) of `FilmCraft Nightly.app` |
-| `filmcraft-nightly-macos-512.png` | Runtime Dock icon on macOS |
-
-Input/output hashes and the palette recipe are recorded in
-[`nightly-provenance.json`](nightly-provenance.json). Stable source files are not recoloured:
-`packaging/macos/nightly.sh`, `packaging/linux/nightly.sh` and `packaging/windows/nightly.ps1`
-select these files, and nothing in the stable package does.
+All renders come from the same geometry as the SVG (`packaging/icons.sh`).

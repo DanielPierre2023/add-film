@@ -1,14 +1,14 @@
 //! Headless UI tests of the Audio Track Mixer, Audio Clip Mixer and timeline track keyframes: the
-//! real `FilmcraftApp` under `egui_kittest`, driven by automation id and by frame-by-frame pointer
+//! real `AddFilmApp` under `egui_kittest`, driven by automation id and by frame-by-frame pointer
 //! input (a fader drag spans several frames, as with a mouse).
 //!
-//! Set `FILMCRAFT_UI_SNAPSHOT_DIR=<dir>` to also render the window offscreen with wgpu and write PNGs
+//! Set `ADD_FILM_UI_SNAPSHOT_DIR=<dir>` to also render the window offscreen with wgpu and write PNGs
 //! there (`mixer-*.png`); without it no GPU is needed.
 
 use std::sync::mpsc::channel;
 
 use crate::support::{Drive, build, builder, demo_session, driver, start, with_snapshots};
-use filmcraft_ui_egui::FilmcraftApp;
+use add_film_ui_egui::AddFilmApp;
 use serde_json::{Value, json};
 
 driver!(Driver);
@@ -21,7 +21,7 @@ impl Driver {
     fn demo_with_step_dt(step_dt: Option<f32>) -> Self {
         let session = demo_session();
         let (tx, rx) = channel();
-        let app = FilmcraftApp::new(session).with_control(rx);
+        let app = AddFilmApp::new(session).with_control(rx);
         let mut b = builder();
         if let Some(dt) = step_dt {
             b = b.with_step_dt(dt);
@@ -452,7 +452,7 @@ fn timeline_mix_level_sets_the_master() {
 /// automation when the pass ends and returns from where it was let go.
 #[test]
 fn timeline_mix_drag_during_playback_is_one_gesture() {
-    use filmcraft_project::mixer::{LANE_VOLUME, MASTER_STRIP};
+    use add_film_project::mixer::{LANE_VOLUME, MASTER_STRIP};
     let mut d = Driver::demo();
     let mix = |d: &mut Driver| d.harness.state().session.active_sequence().unwrap().master_volume_db;
     d.frames(2);

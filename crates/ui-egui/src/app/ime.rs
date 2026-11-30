@@ -1,6 +1,6 @@
-use super::{FilmcraftApp, ImeComposition, PanelKind, ime_reset, panels};
+use super::{AddFilmApp, ImeComposition, PanelKind, ime_reset, panels};
 
-impl FilmcraftApp {
+impl AddFilmApp {
     /// Start a new replacement epoch for the Program monitor's text edit target.
     ///
     /// The owner key names the sequence, clip and component. A recreated edit session on the

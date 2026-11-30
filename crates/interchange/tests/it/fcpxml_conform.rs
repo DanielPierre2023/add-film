@@ -3,9 +3,9 @@
 
 use crate::support;
 
-use filmcraft_interchange::{ExportOptions, Format, Report, import};
-use filmcraft_project::{Project, TrackKind};
-use filmcraft_time::FrameRate;
+use add_film_interchange::{ExportOptions, Format, Report, import};
+use add_film_project::{Project, TrackKind};
+use add_film_time::FrameRate;
 use support::*;
 
 fn doc(conform: &str) -> String {

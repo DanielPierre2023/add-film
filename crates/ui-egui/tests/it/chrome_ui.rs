@@ -1,22 +1,22 @@
 //! Headless UI tests of the window chrome flags: `UiState::show_header` and
-//! `UiState::show_status_bar` default to on, and an app that embeds FilmCraft can turn them off
+//! `UiState::show_status_bar` default to on, and an app that embeds ADD Film can turn them off
 //! to give the panels the whole window.
 
 use crate::support::demo_session;
 use egui_kittest::Harness;
-use filmcraft_ui_egui::FilmcraftApp;
-use filmcraft_ui_egui::state::UiState;
+use add_film_ui_egui::AddFilmApp;
+use add_film_ui_egui::state::UiState;
 
 const W: f32 = 1600.0;
 const H: f32 = 980.0;
 
-fn harness(show_header: bool, show_status_bar: bool) -> Harness<'static, FilmcraftApp> {
+fn harness(show_header: bool, show_status_bar: bool) -> Harness<'static, AddFilmApp> {
     let s = demo_session();
-    let mut app = FilmcraftApp::new(s);
+    let mut app = AddFilmApp::new(s);
     app.ui.show_header = show_header;
     app.ui.show_status_bar = show_status_bar;
     let mut harness = Harness::builder().with_size(egui::vec2(W, H)).with_max_steps(10_000).build_eframe(move |cc| {
-        filmcraft_ui_egui::framework::install_headless(&cc.egui_ctx);
+        add_film_ui_egui::framework::install_headless(&cc.egui_ctx);
         app
     });
     for _ in 0..4 {
@@ -27,7 +27,7 @@ fn harness(show_header: bool, show_status_bar: bool) -> Harness<'static, Filmcra
 
 /// Top and bottom edge of every registered element outside the header (the menu bar, `menu.*`, is part of it)
 /// and the status bar (`status.*`).
-fn body_extent(h: &Harness<'static, FilmcraftApp>) -> (f32, f32) {
+fn body_extent(h: &Harness<'static, AddFilmApp>) -> (f32, f32) {
     let els = h.state().auto.query("");
     let body: Vec<_> = els.iter().filter(|e| !e.id.starts_with("header.") && !e.id.starts_with("menu.") && !e.id.starts_with("status.")).collect();
     assert!(!body.is_empty(), "no panel elements registered");

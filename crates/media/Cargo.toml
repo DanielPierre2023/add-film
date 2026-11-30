@@ -1,5 +1,5 @@
 [package]
-name = "filmcraft-media"
+name = "add-film-media"
 description = "Media sources: probing, decoding traits, frame cache, generators, stills"
 version.workspace = true
 edition.workspace = true
@@ -16,13 +16,13 @@ craft-psd = { workspace = true }
 craft-tiff-ycbcr = { workspace = true }
 craft-tga = { workspace = true }
 craft-sniff = { workspace = true }
-filmcraft-time = { workspace = true }
-filmcraft-color = { workspace = true }
-filmcraft-frame = { workspace = true }
+add-film-time = { workspace = true }
+add-film-color = { workspace = true }
+add-film-frame = { workspace = true }
 craft-audio = { workspace = true, features = ["pcm-encode"] }
 craft-media = { workspace = true }
 craft-media-source = { workspace = true }
-filmcraft-dng = { workspace = true }
+add-film-dng = { workspace = true }
 craft-dpx = { workspace = true }
 rayon = { workspace = true }
 serde = { workspace = true }
@@ -30,7 +30,7 @@ thiserror = { workspace = true }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "tiff", "bmp"] }
 
 [dev-dependencies]
-filmcraft-testkit = { workspace = true }
-filmcraft-dng = { workspace = true, features = ["writer"] }
+add-film-testkit = { workspace = true }
+add-film-dng = { workspace = true, features = ["writer"] }
 # APNG fixtures for the animated-image tests (the image crate does not encode APNG)
 png = "0.18"

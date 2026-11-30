@@ -7,9 +7,9 @@ use std::sync::mpsc::{Sender, channel};
 use std::sync::{Arc, Mutex};
 
 use crate::support::{Drive, Launch, driver};
-use filmcraft_engine::project::{ClipId, Label};
-use filmcraft_ui_egui::native_dialogs::FileDialog;
-use filmcraft_ui_egui::state::Mode;
+use add_film_engine::project::{ClipId, Label};
+use add_film_ui_egui::native_dialogs::FileDialog;
+use add_film_ui_egui::state::Mode;
 use serde_json::{Value, json};
 
 driver! {

@@ -2,7 +2,7 @@
 
 use serde_json::Value;
 
-use crate::FilmcraftApp;
+use crate::AddFilmApp;
 
 #[cfg(not(target_arch = "wasm32"))]
 use craft_ui::dialog::DialogHost;
@@ -51,7 +51,7 @@ impl Default for Runtime {
     }
 }
 
-impl FilmcraftApp {
+impl AddFilmApp {
     /// Whether the app asks for a newer release when it starts (off until the desktop app turns it on).
     #[cfg(not(target_arch = "wasm32"))]
     pub fn set_startup_update_check(&mut self, on: bool) {
@@ -67,7 +67,7 @@ impl FilmcraftApp {
     }
 }
 
-pub(crate) fn check(app: &mut FilmcraftApp) -> Result<Value, String> {
+pub(crate) fn check(app: &mut AddFilmApp) -> Result<Value, String> {
     #[cfg(not(target_arch = "wasm32"))]
     {
         if app.updates_rt.disabled {
@@ -87,7 +87,7 @@ pub(crate) fn check(app: &mut FilmcraftApp) -> Result<Value, String> {
     }
 }
 
-pub(crate) fn tick(app: &mut FilmcraftApp, ctx: &egui::Context) {
+pub(crate) fn tick(app: &mut AddFilmApp, ctx: &egui::Context) {
     #[cfg(not(target_arch = "wasm32"))]
     {
         let rt = &mut app.updates_rt;
@@ -106,7 +106,7 @@ pub(crate) fn tick(app: &mut FilmcraftApp, ctx: &egui::Context) {
     let _ = (app, ctx);
 }
 
-pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
+pub(crate) fn show(app: &mut AddFilmApp, ui: &mut egui::Ui) {
     let ctx = ui.ctx().clone();
     #[cfg(not(target_arch = "wasm32"))]
     {
@@ -165,7 +165,7 @@ pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
     #[cfg(target_arch = "wasm32")]
     if app.updates_rt.manual_window_open {
         let mut open = true;
-        egui::Window::new(crate::i18n::t("FilmCraft Updates"))
+        egui::Window::new(crate::i18n::t("ADD Film Updates"))
             .open(&mut open)
             .collapsible(false)
             .resizable(false)
@@ -216,7 +216,7 @@ fn sync_check_dialog(rt: &mut Runtime) {
 
 /// Starts an update that waits for the app to exit. Called from `on_exit`; dropping the updater
 /// does the same, and later calls do nothing.
-pub(crate) fn exiting(app: &mut FilmcraftApp) {
+pub(crate) fn exiting(app: &mut AddFilmApp) {
     #[cfg(not(target_arch = "wasm32"))]
     app.updates_rt.updater.start_pending_update();
     #[cfg(target_arch = "wasm32")]
@@ -253,12 +253,12 @@ mod tests {
         use std::{cell::RefCell, rc::Rc};
         let opened = Rc::new(RefCell::new(Vec::<String>::new()));
         let record = opened.clone();
-        let mut app = FilmcraftApp::new(filmcraft_engine::Session::default());
+        let mut app = AddFilmApp::new(add_film_engine::Session::default());
         app.hooks.open_url = Some(Box::new(move |url| {
             record.borrow_mut().push(url.to_owned());
             Ok(())
         }));
-        let url = "https://github.com/storytold/filmcraft/releases/tag/v99.0.0";
+        let url = "https://github.com/DanielPierre2023/add-film/releases/tag/v99.0.0";
         offer_and_wait(
             &mut app.updates_rt.updater,
             craft_update::Release { tag: "v99.0.0".into(), version: craft_update::parse_version("99.0.0"), html_url: url.into(), ..Default::default() },
@@ -266,7 +266,7 @@ mod tests {
         let ctx = egui::Context::default();
         crate::framework::install_headless(&ctx);
         ctx.global_style_mut(|style| style.animation_time = 0.0);
-        let frame = |app: &mut FilmcraftApp, events| {
+        let frame = |app: &mut AddFilmApp, events| {
             crate::framework::before_input(&ctx, app);
             let mut output = ctx.run_ui(
                 egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1000.0, 700.0))), events, ..Default::default() },
@@ -308,13 +308,13 @@ mod tests {
     #[test]
     #[cfg(not(target_arch = "wasm32"))]
     fn startup_prompt_shows_and_closes() {
-        let mut app = FilmcraftApp::new(filmcraft_engine::Session::default());
+        let mut app = AddFilmApp::new(add_film_engine::Session::default());
         let ctx = egui::Context::default();
         let release = craft_update::Release {
             tag: "v99.0.0".into(),
             version: craft_update::parse_version("99.0.0"),
-            name: "FilmCraft 99.0.0".into(),
-            html_url: "https://github.com/storytold/filmcraft/releases/tag/v99.0.0".into(),
+            name: "ADD Film 99.0.0".into(),
+            html_url: "https://github.com/DanielPierre2023/add-film/releases/tag/v99.0.0".into(),
             ..Default::default()
         };
         offer_and_wait(&mut app.updates_rt.updater, release);
@@ -357,7 +357,7 @@ mod nightly_tests {
     /// manual check says so instead of offering a release from another channel.
     #[test]
     fn a_nightly_app_never_asks_the_stable_updater() {
-        let mut app = crate::FilmcraftApp::new(filmcraft_engine::Session::default());
+        let mut app = crate::AddFilmApp::new(add_film_engine::Session::default());
         app.set_startup_update_check(true);
         app.disable_updates();
         assert!(super::check(&mut app).unwrap_err().contains("ArtCraft Launcher"));

@@ -22,10 +22,10 @@
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 
-use filmcraft_audio_dsp::stretch::Wsola;
-use filmcraft_frame::AudioBuffer;
-use filmcraft_project::TrackItem;
-use filmcraft_time::Tick;
+use add_film_audio_dsp::stretch::Wsola;
+use add_film_frame::AudioBuffer;
+use add_film_project::TrackItem;
+use add_film_time::Tick;
 
 use crate::audio::SourceAudio;
 

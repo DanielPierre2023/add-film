@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
-# Regenerate every derived app icon from assets/app-icon/add-film.svg (the ADD brand mark; a
-# 512-unit full-bleed tile with rx=110). add-film-small.svg is a copy of it and is copied, not
-# generated. The add-film-nightly.* variants are the same file with the tile fill #0504AA changed
-# to #02015C, rendered the same way.
+# Regenerate every derived app icon from the two committed sources in assets/app-icon (512-unit
+# full-bleed tiles, rx=110):
+#   add-film.svg        the ADD brand mark with this app's label (FILM) under the gold bar; used
+#                       for every size from 32 px up and as the scalable Linux icon
+#   add-film-small.svg  the plain ADD mark without a label, for 16-24 px, where a label is
+#                       unreadable
+# The add-film-nightly.* variants are the same files with the tile fill #0504AA changed to
+# #02015C. assets/app-icon/README.md says how the label was drawn.
 #
 # Needs: resvg (brew install resvg / cargo install resvg). On macOS, iconutil also writes the
 # .icns. The outputs are committed, so builds and packaging never need these tools.
@@ -12,6 +16,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIR="$ROOT/assets/app-icon"
 SVG="$DIR/add-film.svg"
+SMALL="$DIR/add-film-small.svg"
 APP_ID="com.addindividualsolutions.add-film"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -20,45 +25,59 @@ command -v resvg >/dev/null || { echo "error: resvg not found (brew install resv
 
 # macOS icons follow Apple's grid: the tile body is 824 of 1024 px with a transparent margin, so
 # the Dock shows it at the same size as other apps. 512 * 1024 / 824 = 636.27 units, margin 62.14.
-MAC="$TMP/mac.svg"
-sed 's/viewBox="0 0 512 512"/viewBox="-62.14 -62.14 636.27 636.27"/' "$SVG" >"$MAC"
-grep -q 'viewBox="-62.14' "$MAC" || { echo "error: unexpected viewBox in $SVG" >&2; exit 1; }
+mac() { sed 's/viewBox="0 0 512 512"/viewBox="-62.14 -62.14 636.27 636.27"/' "$1" >"$2"
+  grep -q 'viewBox="-62.14' "$2" || { echo "error: unexpected viewBox in $1" >&2; exit 1; }; }
+nightly() { sed 's/fill="#0504AA"/fill="#02015C"/' "$1" >"$2"
+  grep -q '#02015C' "$2" || { echo "error: no #0504AA tile in $1" >&2; exit 1; }; }
+MAC="$TMP/mac.svg"; MAC_SMALL="$TMP/mac-small.svg"; mac "$SVG" "$MAC"; mac "$SMALL" "$MAC_SMALL"
+N="$TMP/n.svg"; N_SMALL="$TMP/n-small.svg"; nightly "$SVG" "$N"; nightly "$SMALL" "$N_SMALL"
+N_MAC="$TMP/n-mac.svg"; N_MAC_SMALL="$TMP/n-mac-small.svg"; mac "$N" "$N_MAC"; mac "$N_SMALL" "$N_MAC_SMALL"
 
 render() { local input="$1" size="$2" output="$3"; resvg -w "$size" -h "$size" "$input" "$output" </dev/null; }
+# The labelled source from 32 px up, the plain mark below.
+pick() { if [ "$2" -le 24 ]; then echo "$3"; else echo "$1"; fi; }
 
 render "$SVG" 1024 "$DIR/add-film-1024.png"
 # Runtime window/Dock icon on macOS (apps/add-film/src/main.rs embeds it).
 render "$MAC" 512 "$DIR/add-film-macos-512.png"
+render "$N" 1024 "$DIR/add-film-nightly-1024.png"
+render "$N_MAC" 512 "$DIR/add-film-nightly-macos-512.png"
+render "$N" 256 "$DIR/add-film-nightly.png"
 
 # Linux hicolor theme. Windows and Linux use the full-bleed tile.
 for s in 16 24 32 48 64 128 256 512; do
   mkdir -p "$DIR/hicolor/${s}x${s}/apps"
-  render "$SVG" "$s" "$DIR/hicolor/${s}x${s}/apps/$APP_ID.png"
+  render "$(pick "$SVG" "$s" "$SMALL")" "$s" "$DIR/hicolor/${s}x${s}/apps/$APP_ID.png"
 done
 mkdir -p "$DIR/hicolor/scalable/apps"
-cp "$DIR/add-film-small.svg" "$DIR/hicolor/scalable/apps/$APP_ID.svg"
+cp "$SVG" "$DIR/hicolor/scalable/apps/$APP_ID.svg"
 
 # Web app favicon and loading image.
 render "$SVG" 128 "$ROOT/apps/add-film-web/web/favicon.png"
 
-# Windows .ico.
-ICO_PNGS=()
+# Windows .ico (and the Nightly one).
+ICO_PNGS=(); N_ICO_PNGS=()
 for s in 16 20 24 32 40 48 64 128 256; do
-  render "$SVG" "$s" "$TMP/ico-$s.png"
-  ICO_PNGS+=("$TMP/ico-$s.png")
+  render "$(pick "$SVG" "$s" "$SMALL")" "$s" "$TMP/ico-$s.png"
+  render "$(pick "$N" "$s" "$N_SMALL")" "$s" "$TMP/n-ico-$s.png"
+  ICO_PNGS+=("$TMP/ico-$s.png"); N_ICO_PNGS+=("$TMP/n-ico-$s.png")
 done
 (cd "$ROOT" && cargo run -q -p xtask -- ico "$DIR/add-film.ico" "${ICO_PNGS[@]}")
+(cd "$ROOT" && cargo run -q -p xtask -- ico "$DIR/add-film-nightly.ico" "${N_ICO_PNGS[@]}")
 
 # macOS .icns.
 if command -v iconutil >/dev/null; then
-  SET="$TMP/add-film.iconset"
-  mkdir -p "$SET"
-  for s in 16 32 128 256 512; do
-    render "$MAC" "$s" "$SET/icon_${s}x${s}.png"
-    render "$MAC" $((s * 2)) "$SET/icon_${s}x${s}@2x.png"
+  for v in "" "-nightly"; do
+    if [ -z "$v" ]; then BIG="$MAC"; LITTLE="$MAC_SMALL"; else BIG="$N_MAC"; LITTLE="$N_MAC_SMALL"; fi
+    SET="$TMP/add-film$v.iconset"
+    mkdir -p "$SET"
+    for s in 16 32 128 256 512; do
+      render "$(pick "$BIG" "$s" "$LITTLE")" "$s" "$SET/icon_${s}x${s}.png"
+      render "$(pick "$BIG" $((s * 2)) "$LITTLE")" $((s * 2)) "$SET/icon_${s}x${s}@2x.png"
+    done
+    iconutil -c icns -o "$DIR/add-film$v.icns" "$SET"
   done
-  iconutil -c icns -o "$DIR/add-film.icns" "$SET"
 else
-  echo "warning: iconutil not found (macOS only); add-film.icns not regenerated" >&2
+  echo "warning: iconutil not found (macOS only); .icns files not regenerated" >&2
 fi
 echo "icons written to $DIR"
